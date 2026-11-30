@@ -7,7 +7,7 @@ import site from "@instance/site";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { routeHref } from "../app/router";
-import { LeanDot, LeanGlyph, TopicSwatch } from "./LeanGlyph";
+import { LeanGlyph, TopicSwatch } from "./LeanGlyph";
 import { Sample } from "./Sample";
 import { usesSource } from "./MapStrip";
 
@@ -61,13 +61,7 @@ export function KeyPopover({ onNotesHost, lean }: { onNotesHost(host: HTMLElemen
           </ul>
           <p className="map-keypop__h">Lean</p>
           <ul className="map-keypop__channels">
-            <li>
-              <LeanDot fill="whole" /> A filled dot: an AI agent linked this step to Lean that states and proves it, or defines it. A proof here is a theorem or lemma in {site.lean.ownerSource} with no <code>sorry</code> in its text.
-            </li>
-            <li>
-              <LeanDot fill="part" /> A ring: the linked Lean has some of it, or proves it in a different form.
-            </li>
-            <li>No dot: no Lean is linked.</li>
+            <li>Point at a card to see the Lean declarations an AI agent linked to it. A proof here is a theorem or lemma in {site.lean.ownerSource} with no <code>sorry</code> in its text.</li>
             <li>
               A card with no topic shows the same as a fill: <LeanGlyph fill="whole" /> proved, <LeanGlyph fill="part" /> some of it, <LeanGlyph fill="none" /> none.
             </li>

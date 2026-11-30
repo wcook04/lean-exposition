@@ -39,7 +39,8 @@ import { graphWheel } from "./graphWheel";
 import { clampView, ensureVisible, fitBounds, frameBox, revealBox, travelMs, zoomPath, type Bounds, type View, type Viewport } from "./engine/camera";
 import { CAMERA_MS, MOVE_MS, easeMove, lerp } from "./engine/motion";
 import { METRICS, METRICS_COMPACT, METRICS_DENSE, type EngineEdge, type Layout, type Rect, type Size } from "./engine/types";
-import { COMPACT_FLOOR, DENSE_TITLE_SIZES, DENSE_H, DENSE_H_SECTION, DENSE_ROOT_H, DENSE_ROOT_W, DENSE_TILE, DENSE_W, LEAN_BREAK, MAX_K, READABLE_OVERVIEW_SIZES, REF_PX, STEPS_FLOOR, STEPS_K, TILE, fitPlate, fitTitle, floorK, repFor, titlePieces, type MapMode, type MeasuredTitle, type Rep, type TitleKind } from "./canvas/representation";
+import { CHIP_H, CHIP_W, COMPACT_FLOOR, DENSE_RAIL, DENSE_TITLE_SIZES, DENSE_H, DENSE_H_SECTION, DENSE_ROOT_H, DENSE_ROOT_W, DENSE_TILE, DENSE_W, KICKER_LINE, KICKER_MIN_TITLE, LEAN_BREAK, MAX_K, REF_PX, STEPS_FLOOR, STEPS_K, TILE, fitPlate, fitTitle, floorK, repFor, resultKicker, titlePieces, wrapLines, type MapMode, type MeasuredTitle, type Rep, type TitleKind } from "./canvas/representation";
+import { planOverview, type OverviewPlan } from "./canvas/overviewFill";
 import type { MapScene } from "./canvas/scene";
 import type { LeanMark } from "../model/leanStatus";
 import { leanFill, markWords } from "../model/leanStatus";
@@ -59,7 +60,8 @@ export interface Insets {
   left: number;
 }
 
-const READABLE_OVERVIEW_METRICS = { ...METRICS_DENSE, sepCard: 10, sepDummy: 5 };
+/** The overview's tiles sit close: the room goes to the tiles and their words. */
+const OVERVIEW_METRICS = { ...METRICS_DENSE, sepCard: 10, sepDummy: 5 };
 
 export interface MapViewHandle {
   fitAll(animate?: boolean): void;
@@ -149,13 +151,11 @@ export interface TreeProps {
   /** The dense layout's tile height, for names that need a third line. */
   tileHeight?: number;
   /**
-   * Fill the canvas: the dense layout spends the room its fitted drawing leaves empty. A map wider
-   * than the canvas gets taller tiles (titles wrap to more lines) and wider gaps between rows; a map
-   * taller than it gets wider tiles. Used where the whole argument is shown at once (the reader pane).
+   * Fill the canvas: the overview's tiles are sized so that, at the scale it opens at, the drawing
+   * spans the canvas and every tile shows its whole title at one shared size (canvas/overviewFill.ts).
+   * "gaps" keeps the tiles' size and only opens the gaps between rows.
    */
   fill?: boolean | "gaps";
-  /** A compact, legible view of a paper with a large proof map. */
-  readableOverview?: boolean;
   /**
    * A record's topic colour (any CSS colour). Dense tiles carry it as an edge; where a fill map is
    * too crowded to hold a title's first word, the tile becomes a chip of that colour, read on hover.
@@ -309,6 +309,8 @@ interface Built {
   implied: Set<string>;
   provisional: boolean;
   pin: string | null;
+  /** The overview's tiles as sized to the canvas, when it fills one. */
+  overview?: OverviewPlan | null;
 }
 
 /** The bounds of the painted cards, wires and arrowheads in world coordinates. */
@@ -357,6 +359,21 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   // The plate narrows on a small screen so it reads whole at k = 1.
   const [paneW, setPaneW] = useState(0);
   const [paneH, setPaneH] = useState(0);
+  /** Bumped when the web fonts arrive, so a canvas-filling overview is sized with their widths. */
+  const [fontEpoch, setFontEpoch] = useState(0);
+  useEffect(() => {
+    const fonts = typeof document !== "undefined" ? (document as Document & { fonts?: FontFaceSet }).fonts : undefined;
+    if (!fonts?.ready) return;
+    let alive = true;
+    void fonts.ready.then(() => {
+      if (!alive) return;
+      labelWidths.clear();
+      setFontEpoch((n) => n + 1);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const rootW = paneW > 0 && paneW < 760 ? Math.max(300, Math.min(720, Math.floor(paneW - 32))) : 720;
   const [hover, setHover] = useState<string | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -392,8 +409,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   const dense = !compact && mode === "overview";
   const denseRef = useRef(dense);
   denseRef.current = dense;
-  const readableOverview = dense && !!props.readableOverview;
-  const metrics = compact ? METRICS_COMPACT : readableOverview ? READABLE_OVERVIEW_METRICS : dense ? METRICS_DENSE : METRICS;
+  const metrics = compact ? METRICS_COMPACT : dense ? OVERVIEW_METRICS : METRICS;
   const fillOn = dense && !!props.fill;
   const fillRef = useRef(fillOn);
   fillRef.current = fillOn;
@@ -523,11 +539,14 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     // with nothing drawn below it is drawn under each of its consumers (a clone).
     const scope = layoutScope(goal, visible, skel.edges, (id) => graph.nodes.get(id)?.kind === "assumption");
     const split = props.copyLeaves === false ? { nodes: scope.nodes, edges: scope.edges, shared: new Map<string, number>() } : splitSharedLeaves(goal, scope.nodes, scope.edges);
+    // Every overview tile has one size; the main result's plate is wider and a little taller.
+    let tile: Size = { w: props.tileWidth ?? DENSE_W, h: props.tileHeight ?? (lens ? DENSE_H_SECTION : DENSE_H) };
+    let plate: Size | null = null;
     const size = (lid: string): Size => {
       const id = recordOf(lid);
       const node = graph.nodes.get(id) ?? fullGraph.nodes.get(id)!;
       const isRoot = lid === goal;
-      if (dense) return isRoot ? { w: DENSE_ROOT_W, h: props.tileHeight ? props.tileHeight + 30 : DENSE_ROOT_H } : { w: props.tileWidth ?? DENSE_W, h: props.tileHeight ?? (lens ? DENSE_H_SECTION : DENSE_H) };
+      if (dense) return isRoot ? plate ?? { w: DENSE_ROOT_W, h: props.tileHeight ? props.tileHeight + 30 : DENSE_ROOT_H } : tile;
       const h = heights.get(lid);
       if (h === undefined) provisional = true;
       if (lid !== id) return { w: compact ? 184 : 176, h: h ?? (compact ? 54 : 96) };
@@ -550,7 +569,36 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     const run = (sz: (lid: string) => Size, m: typeof metrics) =>
       layoutTree({ root: goal, nodes: split.nodes, edges: split.edges, size: sz, metrics: m, balanceOverview: dense, prev: prevLayout, pin, keepOrder: hold });
     let { layout, plan } = run(size, metrics);
-    const room = fillRoom(layout, fillOn && !layout.balanced ? { width: paneW - insets.left - insets.right, height: paneH - insets.top - insets.bottom } : null, props.fill === "gaps", readableOverview);
+    const canvas = fillOn ? { width: paneW - insets.left - insets.right, height: paneH - insets.top - insets.bottom } : null;
+    let overview: OverviewPlan | null = null;
+    const cards = [...layout.boxes.keys()].filter((lid) => lid !== goal);
+    if (canvas && props.fill !== "gaps" && canvas.width >= 200 && canvas.height >= 150 && cards.length && typeof document !== "undefined") {
+      // Tiles sized to the canvas: two trial layouts say how the drawing's width follows the tiles'
+      // width, the titles say how tall the tiles must be, and what height is left opens the row gaps.
+      const pad = 8;
+      const span = (l: Layout) => {
+        const b = layoutBounds(l);
+        return { W: b.x1 - b.x0 + 2 * pad, H: b.y1 - b.y0 + 2 * pad };
+      };
+      const w0 = tile.w;
+      const h0 = tile.h;
+      const first = span(layout);
+      tile = { w: Math.round(w0 * 1.5), h: h0 };
+      const wider = span(run(size, metrics).layout);
+      const texts = cards.map((lid) => cardTileText(recordOf(lid), graph.nodes.get(recordOf(lid)) ?? fullGraph.nodes.get(recordOf(lid))!));
+      overview = planOverview(
+        { w0, h0, W0: first.W, H0: first.H, slopeW: (wider.W - first.W) / Math.max(1, tile.w - w0), rows: layout.rowHeight.filter((r) => r > 0).length, sepX: metrics.sepCard },
+        canvas,
+        texts.map((t) => measureLabel(t.tile, t.lean ? "lean" : "card")),
+        DENSE_TILE,
+        DENSE_RAIL,
+        texts.some((t) => !!t.kicker),
+      );
+      tile = { w: Math.round(overview.w), h: Math.round(overview.h) };
+      plate = { w: Math.round(overview.rootW), h: Math.round(overview.rootH) };
+      ({ layout, plan } = run(size, { ...metrics, gapMin: metrics.gapMin + overview.gap }));
+    }
+    const room = !overview && canvas && props.fill === "gaps" && !layout.balanced ? fillRoom(layout, canvas, true) : null;
     if (room) {
       const grown = (lid: string): Size => {
         const s0 = size(lid);
@@ -559,9 +607,9 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       ({ layout, plan } = run(grown, { ...metrics, gapMin: metrics.gapMin + room.gap }));
     }
     const routed = route(plan, { boxes: layout.boxes, dummyX: (key) => layout.dummies.get(key)!.x });
-    return { layout, plan, routed, paintedBounds: drawingBounds(layout, routed), skeleton: split.edges, shared: split.shared, implied: skel.implied, provisional, pin };
+    return { layout, plan, routed, paintedBounds: drawingBounds(layout, routed), skeleton: split.edges, shared: split.shared, implied: skel.implied, provisional, pin, overview };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [graph, goal, visible, skel, heights, compact, metrics, rootW, dense, lens, fillOn, fillOn ? paneW : 0, fillOn ? paneH : 0, insets]);
+  }, [graph, goal, visible, skel, heights, compact, metrics, rootW, dense, lens, fillOn, fillOn ? paneW : 0, fillOn ? paneH : 0, insets, fontEpoch]);
   const layout = built.layout;
   /**
    * Each drawn card's topic colour: its own, or, for a step the paper never names (a Lean helper),
@@ -708,7 +756,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
    * flags are written only when they change.
    */
   const fitOf = useRef(new Map<string, string>());
-  const measured = useRef(new Map<string, { label: string; kind: TitleKind; title: HTMLElement; t: MeasuredTitle }>());
+  const measured = useRef(new Map<string, { label: string; kind: TitleKind; title: HTMLElement; t: MeasuredTitle; kicker: boolean }>());
   const lastLineInputs = useRef<{ layout: Layout; k: number; rep: Rep; statementH: number; cards: number } | null>(null);
   /** Tiles whose title is shorter than the full one: pointing at one shows it in the caption. */
   const shortened = useRef(new Set<string>());
@@ -727,6 +775,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     if (prev?.layout === layout && prev.k === k && prev.rep === rep && prev.statementH === statementH.current && prev.cards === cardVersion.current) return;
     lastLineInputs.current = { layout, k, rep, statementH: statementH.current, cards: cardVersion.current };
     const boxes = layout.boxes;
+    const tiles: { lid: string; el: HTMLElement; rect: Rect; m: { label: string; kind: TitleKind; title: HTMLElement; t: MeasuredTitle; kicker: boolean }; fitBox: typeof DENSE_TILE; section: number; kicker: boolean }[] = [];
     for (const [lid, el] of cardEls.current) {
       const rect = boxes.get(lid) ?? shown.current.get(lid)?.rect;
       if (!rect) continue;
@@ -736,23 +785,52 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       const kind: TitleKind = lid === goalRef.current ? "root" : title.classList.contains("lean") ? "lean" : "card";
       const label = title.textContent ?? "";
       if (!m || m.label !== label || m.kind !== kind) {
-        m = { label, kind, title, t: measureTitle(title, label, kind) };
+        m = { label, kind, title, t: measureTitle(title, label, kind), kicker: !!title.parentElement?.querySelector(".card__ckick") };
         measured.current.set(lid, m);
       }
-      // A narrow dense tile gives its words the padding: 10px at reading width, down to 3px.
-      const box = dense ? { ...DENSE_TILE, padX: Math.max(3, Math.min(DENSE_TILE.padX, Math.round(rect.w * k * 0.06))) } : TILE;
+      // A narrow dense tile gives its words the padding: 7px at reading width, down to 3px.
+      const box = dense ? { ...DENSE_TILE, padX: Math.max(3, Math.min(DENSE_TILE.padX, Math.round(rect.w * k * 0.05))) } : TILE;
       if (dense) el.style.setProperty("--pad-x", `${box.padX}px`);
-      // A coloured card's words start after its 5px bar (tree.css), so they have that much less room.
-      const fitBox = dense && el.hasAttribute("data-toned") ? { ...box, padX: box.padX + 2.5 } : box;
+      // A coloured card's words start after its bar (tree.css), so they have that much less room.
+      const fitBox = dense && el.hasAttribute("data-toned") ? { ...box, padX: box.padX + DENSE_RAIL / 2 } : box;
       const section = el.hasAttribute("data-section") ? 14 : 0;
-      const plate = kind === "root" && !denseRef.current ? fitPlate(m.t, rect.w, rect.h, k, statementH.current) : null;
-      const sizes = dense ? (props.readableOverview ? READABLE_OVERVIEW_SIZES : DENSE_TITLE_SIZES) : undefined;
-      const fit = plate ?? fitTitle(m.t, rect.w, rect.h, k, kind, fitBox, section, sizes);
+      tiles.push({ lid, el, rect, m, fitBox, section, kicker: m.kicker });
+    }
+    // An overview's tiles share one title size: the largest at which every title fits whole, so the
+    // map reads as one drawing. Printed names ("Lemma 1.3") sit above the titles while the titles can
+    // stay at a reading size beside them. Too small to read at all, every tile is a colour chip.
+    const table = DENSE_TITLE_SIZES.card;
+    const cards = dense ? tiles.filter((t) => t.m.kind === "card") : [];
+    const roomOf = (t: (typeof tiles)[number], reserve: number) => t.rect.h * k - 2 * t.fitBox.border - t.fitBox.padTop - t.fitBox.padBottom - t.section - (t.kicker ? reserve : 0);
+    const widthOf = (t: (typeof tiles)[number]) => t.rect.w * k - 2 * t.fitBox.border - 2 * t.fitBox.padX;
+    const shared = (reserve: number) => {
+      for (const size of table.sizes) {
+        if (cards.every((t) => wrapLines(t.m.t, size, widthOf(t)) <= Math.max(1, Math.floor((roomOf(t, reserve) + 0.5) / (size * table.lineH))))) return size;
+      }
+      return null;
+    };
+    const kickable = cards.some((t) => t.kicker);
+    let kick = false;
+    let size: number | null = null;
+    if (kickable) {
+      size = shared(KICKER_LINE);
+      kick = size !== null && size >= KICKER_MIN_TITLE;
+    }
+    if (!kick) size = cards.length ? shared(0) : null;
+    const smallest = table.sizes[table.sizes.length - 1];
+    const unit = cards[0]?.rect;
+    const chips = dense && !!unit && (unit.w * k < CHIP_W || unit.h * k < CHIP_H);
+    wrapRef.current?.toggleAttribute("data-kickers", dense && kick && !chips);
+    for (const { lid, el, rect, m, fitBox, section, kicker } of tiles) {
+      const { kind, label, title, t } = m;
+      const plate = kind === "root" && !denseRef.current ? fitPlate(t, rect.w, rect.h, k, statementH.current) : null;
+      const one = kind === "card" && dense ? { ...DENSE_TITLE_SIZES, card: { sizes: [size ?? smallest], lineH: table.lineH } } : dense ? DENSE_TITLE_SIZES : undefined;
+      const fit = plate ?? fitTitle(t, rect.w, rect.h, k, kind, fitBox, section + (kick && kicker ? KICKER_LINE : 0), one);
       const statement = plate?.statement ?? false;
-      // Tiles that can hold words show their fitted title. At far overview scales a tile
-      // becomes a topic chip and keeps its title and Lean names available on hover.
+      // Tiles that can hold words show their fitted title. At far overview scales the whole map
+      // becomes topic chips, and each keeps its title and Lean names available on hover.
       if (dense && kind === "root") el.toggleAttribute("data-title-only", rect.h * k < 44);
-      if (dense && kind !== "root") el.toggleAttribute("data-chip", rect.w * k < 48 || rect.h * k < 16);
+      if (dense && kind !== "root") el.toggleAttribute("data-chip", chips);
       if (fit.short || label !== el.dataset.full) shortened.current.add(lid);
       else shortened.current.delete(lid);
       const key = `${fit.size}|${fit.lines}|${statement}|${fit.short ?? ""}`;
@@ -765,7 +843,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       if (fit.short) title.dataset.short = fit.short;
       else delete title.dataset.short;
     }
-  }, [props.readableOverview]);
+  }, []);
   // The plate's sentence keeps one size on screen, so its height on screen changes only with its
   // text (it arrives once the papers load) and its fonts; each change refits the plate.
   const statementObserver = useRef<ResizeObserver | null>(null);
@@ -1365,10 +1443,10 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   const drawingView = useCallback((b: Built): View => {
     const vp = viewport();
     const { top, right, bottom, left } = vp.insets;
-    const pad = props.readableOverview ? 4 : 12;
+    const pad = denseRef.current ? 4 : 12;
     return fitBounds(b.paintedBounds, { ...vp, insets: { top: top + pad, right: right + pad, bottom: bottom + pad, left: left + pad } }, { min: 0, max: 1.15 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.readableOverview]);
+  }, []);
   const minK = Math.min(props.minScale ?? (dense ? DENSE_ZOOM_FLOOR : floorK(dense, compact)), drawingView(built).k);
   minKRef.current = minK;
 
@@ -2643,11 +2721,8 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
           const lean = hasLean(id, node);
           const section = lens ? props.sectionOf?.get(id) : undefined;
           // Plain words wherever they exist: a raw name shows only where nothing better does.
-          const plainTitle = node.tile ?? tileTitle(id, "");
-          const tileLean = node.kind === "declaration" && !(node.tilePlain ?? plainTitle);
-          const recordTitle = graphRecordTitle(id);
-          const fullTitle = recordTitle ?? node.label;
-          const tile = node.kind === "declaration" ? plainTitle || node.label.slice(node.label.lastIndexOf(".") + 1) : recordTitle ?? tileTitle(id, node.label);
+          const { tile, lean: tileLean, fullTitle, kicker: printed } = cardTileText(id, node);
+          const kicker = dense && !isRoot ? printed : undefined;
           const usedBy = built.shared.get(id) ?? 0;
           const mark = props.statusOf?.(id, node) ?? null;
           return (
@@ -2782,6 +2857,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
               </div>
               <div className="card__compact" aria-hidden="true">
                 {isRoot && <span className="card__cmain">{props.rootKicker ?? "Main result"}</span>}
+                {kicker && <span className="card__ckick">{kicker}</span>}
                 <span className={`card__ctitle${tileLean ? " lean" : ""}`}>{tileLean ? <LeanName name={tile} camel /> : isRoot ? <WholeWords text={tile} /> : tile}</span>
                 {section && <span className="card__csec">{section}</span>}
                 {isRoot && rootExcerpt && (
@@ -2992,6 +3068,40 @@ function measureTitle(el: HTMLElement, label: string, kind: TitleKind): Measured
     pieces: titlePieces(label, lean, kind === "root").map((p, i) => ({ w: width(p.text), gap: i > 0 && p.space ? space : 0, text: p.text })),
     ellipsis: width("…"),
   };
+}
+
+/** What a card shows: its tile title, whether that is a Lean name, its full title, and its printed name. */
+export function cardTileText(id: string, node: ArgNode): { tile: string; lean: boolean; fullTitle: string; kicker?: string } {
+  const plainTitle = node.tile ?? tileTitle(id, "");
+  const lean = node.kind === "declaration" && !(node.tilePlain ?? plainTitle);
+  const recordTitle = graphRecordTitle(id);
+  const fullTitle = recordTitle ?? node.label;
+  const tile = node.kind === "declaration" ? plainTitle || node.label.slice(node.label.lastIndexOf(".") + 1) : recordTitle ?? tileTitle(id, node.label);
+  return { tile, lean, fullTitle, kicker: node.kind === "declaration" ? undefined : resultKicker(node.label, tile) };
+}
+
+/** Title widths measured before a card is drawn, in the overview's bold sans, for sizing tiles. */
+const labelWidths = new Map<string, MeasuredTitle>();
+function measureLabel(label: string, kind: TitleKind): MeasuredTitle {
+  const key = `${kind}|${label}`;
+  const cached = labelWidths.get(key);
+  if (cached) return cached;
+  const ctx = measureContext();
+  const root = typeof document !== "undefined" ? getComputedStyle(document.documentElement) : null;
+  const family = (kind === "lean" ? root?.getPropertyValue("--font-mono") : root?.getPropertyValue("--font-sans"))?.trim() || (kind === "lean" ? "monospace" : "sans-serif");
+  const lean = kind === "lean";
+  const width = (text: string) => {
+    if (!ctx) return text.length * REF_PX * (lean ? 0.6 : 0.56);
+    ctx.font = `normal ${lean ? 400 : 600} ${REF_PX}px ${family}`;
+    return ctx.measureText(text).width * 1.04;
+  };
+  const space = width(" ");
+  const out: MeasuredTitle = {
+    pieces: titlePieces(label, lean).map((p, i) => ({ w: width(p.text), gap: i > 0 && p.space ? space : 0, text: p.text })),
+    ellipsis: width("…"),
+  };
+  labelWidths.set(key, out);
+  return out;
 }
 
 /** The plate's title breaks between words only: a hyphenated word ("zero-temperature") stays on one line. */

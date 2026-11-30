@@ -661,11 +661,10 @@ export function MapPage({ route }: { route: MapRoute }) {
             previewIds={preview}
             onSceneSettled={onSceneSettled}
             statusOf={recordMark}
-            tileWidth={FLUID_OVERVIEW ? 178 : laptop ? LAPTOP_TILE_W : undefined}
-            tileHeight={FLUID_OVERVIEW ? 76 : undefined}
-            copyLeaves={FLUID_OVERVIEW && mode === "overview" ? false : undefined}
-            readableOverview={FLUID_OVERVIEW}
-            fill={!!overviewWithin}
+            tileWidth={mode === "overview" ? 178 : laptop ? LAPTOP_TILE_W : undefined}
+            tileHeight={mode === "overview" ? 76 : undefined}
+            copyLeaves={mode === "overview" ? false : undefined}
+            fill={mode === "overview"}
             toneOf={toneOf}
             topicOf={topicOf}
           />

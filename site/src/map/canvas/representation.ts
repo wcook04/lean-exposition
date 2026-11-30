@@ -53,8 +53,10 @@ export interface TileBox {
 /** The compact tile's box on screen (tree.css .card__compact). */
 export const TILE: TileBox = { padTop: 10, padBottom: 7, padX: 8, border: 1 };
 
-/** The dense tile's box: thin at top and foot, with the source square in the left padding. */
-export const DENSE_TILE: TileBox = { padTop: 4, padBottom: 4, padX: 10, border: 1 };
+/** The dense tile's box: thin at top and foot, words close to the edges without touching them. */
+export const DENSE_TILE: TileBox = { padTop: 5, padBottom: 5, padX: 7, border: 1 };
+/** The topic bar down a coloured tile's left edge (tree.css --topic-rail); its words start after it. */
+export const DENSE_RAIL = 5;
 
 
 export type TitleKind = "card" | "lean" | "root";
@@ -70,20 +72,37 @@ export const TITLE_SIZES: Record<TitleKind, { sizes: number[]; lineH: number }> 
   root: { sizes: steps(24, MIN_TEXT), lineH: 1.2 },
 };
 
-/** Title sizes in the overview's dense tiles: read at the size of the reader's local graph (13.5px),
- * larger where the tile has room, never below 12px (smaller than that the tile becomes a chip). */
+/** Title sizes in the overview's dense tiles. Every tile of one map takes the same size: the
+ * largest at which every title fits whole, from 14px down to 10.5px on screen. */
 export const DENSE_TITLE_SIZES: Record<TitleKind, { sizes: number[]; lineH: number }> = {
-  card: { sizes: steps(15, 12), lineH: 1.25 },
-  lean: { sizes: steps(13, 12), lineH: 1.25 },
-  root: { sizes: steps(24, 12), lineH: 1.2 },
-};
-
-/** Whole-paper overviews make room for the card's complete short label. */
-export const READABLE_OVERVIEW_SIZES: typeof DENSE_TITLE_SIZES = {
-  card: { sizes: steps(13, 10.5), lineH: 1.22 },
-  lean: { sizes: steps(12, 10.5), lineH: 1.22 },
+  card: { sizes: steps(14, 10.5), lineH: 1.22 },
+  lean: { sizes: steps(13, 10.5), lineH: 1.22 },
   root: { sizes: steps(22, 12), lineH: 1.2 },
 };
+
+/** The small line above a tile's title that names the result ("Lemma 1.3"), on screen. */
+export const KICKER_PX = 10.5;
+export const KICKER_LINE = KICKER_PX * 1.2 + 1;
+/** Kickers are shown only while titles can stay at least this large beside them. */
+export const KICKER_MIN_TITLE = 11.5;
+
+/**
+ * Below this size on screen no tile of an overview can show words that read, so every tile
+ * becomes a chip of its topic's colour (the whole map at once, never some tiles and not others).
+ */
+export const CHIP_W = 52;
+export const CHIP_H = 20;
+
+/** "Lemma 1.3", "Theorem M.3", "Display (B.2)": the printed name at the start of a record's label. */
+const RESULT_NAME = /^(Theorem|Lemma|Proposition|Corollary|Definition|Remark|Claim|Conjecture|Example|Assumption|Hypothesis|Observation|Fact|Construction|Equation|Display|Figure|Algorithm)\s+(\(?[A-Z]?\.?\d+(?:\.\d+)*[a-z]?\)?)(?=[\s:.,(]|$)/;
+
+/** The printed name a tile shows above its title, unless the title already begins with it. */
+export function resultKicker(label: string | undefined, title: string): string | undefined {
+  const m = label ? RESULT_NAME.exec(label.trim()) : null;
+  if (!m) return undefined;
+  const name = `${m[1]} ${m[2]}`;
+  return title.trim().toLowerCase().startsWith(name.toLowerCase()) ? undefined : name;
+}
 
 /** The plate's compact form adds the theorem's first sentence, this wide on screen, this far under the title. */
 export const STATEMENT_W = 360;

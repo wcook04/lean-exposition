@@ -810,7 +810,26 @@
 .tree[data-dense] .card__compact {
   gap: calc(1px / var(--k));
   /* DENSE_TILE in canvas/representation.ts. */
-  padding: calc(4px / var(--k)) calc(var(--pad-x, 10px) / var(--k));
+  padding: calc(5px / var(--k)) calc(var(--pad-x, 7px) / var(--k));
+}
+
+/* The result's printed name above an overview tile's title ("Lemma 1.3"), shown for the whole map
+   while every title still reads beside it (data-kickers, set by the engine: KICKER_PX). */
+.card__ckick {
+  display: none;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: calc(10.5px / var(--k));
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-2, var(--ink));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tree[data-dense][data-kickers] .card__ckick {
+  display: block;
 }
 
 .tree[data-dense] .card--assumption {
@@ -1560,7 +1579,7 @@
 .tree[data-dense] .card[data-toned]:not(.card--root) .card__compact {
   align-items: flex-start;
   text-align: left;
-  padding-left: calc((var(--pad-x, 10px) + 5px) / var(--k));
+  padding-left: calc((var(--pad-x, 7px) + 5px) / var(--k));
 }
 
 /* Too small for words (zoomed out, or too narrow), a card is a chip filled with its topic's colour:
@@ -1583,26 +1602,8 @@
   visibility: hidden;
 }
 
-/* Argument cards carry Lean status in the top right corner, even before topic data loads.
-   The 7px dot is filled for whole and a ring for part. Small cards omit the dot. */
-.tree[data-dense]:not([data-world-text]) .card[data-lean]::before {
-  content: "";
-  position: absolute;
-  top: calc(5px / var(--k));
-  right: calc(5px / var(--k));
-  width: calc(7px / var(--k));
-  height: calc(7px / var(--k));
-  border-radius: 50%;
-  box-sizing: border-box;
-  border: calc(1.5px / var(--k)) solid var(--lean-fill-line, var(--ink));
-  pointer-events: none;
-}
-.tree[data-dense]:not([data-world-text]) .card[data-lean="whole"]::before {
-  background: var(--lean-fill-line, var(--ink));
-}
-.tree[data-dense]:not([data-world-text]) .card[data-chip]::before {
-  display: none;
-}
+/* Lean status is read in the card's hover note and the reader's Lean pane: an overview tile carries no
+   corner mark, which said the same thing on nearly every card. */
 
 /* The title, topic and exact Lean names of the card under the pointer or focus. */
 .tree__card-tip {
