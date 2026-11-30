@@ -60,6 +60,9 @@ export interface Insets {
   left: number;
 }
 
+/** The smallest size a title that does not fit at its map's size may take before it is cut. */
+const OVERFLOW_MIN = 9;
+
 /** The overview's tiles sit close: the room goes to the tiles and their words. */
 const OVERVIEW_METRICS = { ...METRICS_DENSE, sepCard: 10, sepDummy: 5 };
 
@@ -849,8 +852,13 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     for (const { lid, el, rect, m, fitBox, section, kicker } of tiles) {
       const { kind, label, title, t } = m;
       const plate = kind === "root" && !denseRef.current ? fitPlate(t, rect.w, rect.h, k, statementH.current) : null;
-      const one = kind === "card" && dense ? { ...DENSE_TITLE_SIZES, card: { sizes: [size ?? smallest], lineH: table.lineH } } : dense ? DENSE_TITLE_SIZES : undefined;
-      const fit = plate ?? fitTitle(t, rect.w, rect.h, k, kind, fitBox, section + (kick && kicker ? KICKER_LINE : 0), one);
+      // A title that does not fit at the map's size takes a smaller one of its own before it is cut.
+      const own = (size ?? smallest) > OVERFLOW_MIN ? table.sizes.filter((s) => s < (size ?? smallest)).concat([9.5, 9].filter((s) => s < smallest)) : [];
+      const one = kind === "card" && dense ? { ...DENSE_TITLE_SIZES, card: { sizes: [size ?? smallest, ...own], lineH: table.lineH } } : dense ? DENSE_TITLE_SIZES : undefined;
+      const reserve = section + (kick && kicker ? KICKER_LINE : 0);
+      let fit = plate ?? fitTitle(t, rect.w, rect.h, k, kind, fitBox, reserve, one);
+      // Cut at the map's own size rather than at the smallest one, when even that does not hold it.
+      if (!plate && !fit.fits && kind === "card" && dense && own.length) fit = fitTitle(t, rect.w, rect.h, k, kind, fitBox, reserve, { ...DENSE_TITLE_SIZES, card: { sizes: [size ?? smallest], lineH: table.lineH } });
       const statement = plate?.statement ?? false;
       // Tiles that can hold words show their fitted title. At far overview scales the whole map
       // becomes topic chips, and each keeps its title and Lean names available on hover.
