@@ -807,7 +807,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
           <LeanDock {...paperReferenceProps} open={leanOpen} ties={ties} stage={stage} alignment={alignment} slot={leanSlot ?? guide} onRelease={onRelease} onPick={(id) => onRecord?.(id)} onPoint={onPoint} onName={onName} passageHref={passageHref ?? ((s, a) => routeHref({ view: "read", stage: s, anchor: a }))} />
         </div>
       ) : ((mode === "lean" && !unlinked) || overviewFallback || referenceMap) ? (
-        <div ref={graphSize.pair} className={paired ? "map-pane__paired" : "map-pane__lean"} data-overview-fallback={overviewFallback || referenceMap || undefined}>
+        <div ref={graphSize.pair} className={paired ? "map-pane__paired" : "map-pane__lean"} data-overview-fallback={overviewFallback || referenceMap || undefined} data-reference-map={referenceMap || undefined}>
           <LeanDock
             {...paperReferenceProps}
             open={leanOpen}

@@ -1395,6 +1395,19 @@
   box-shadow: 0 0 0 1px var(--lit-line), var(--card-shadow-lift), 0 0 32px -6px var(--lit-glow);
 }
 
+/* On the overview a lit card keeps its topic bar and takes the amber ring outside it, and the cards
+   that are not lit rest, so the lit ones can be found at any scale, chips included. */
+.tree[data-dense] .card.card.is-passage {
+  border-color: var(--lit-line);
+  box-shadow: inset var(--topic-rail, 0px) 0 0 var(--card-tone, transparent), 0 0 0 calc(2px / var(--k)) var(--lit-line);
+}
+.tree[data-dense][data-lit-some] .card:not(.is-passage):not(.card--root) {
+  opacity: 0.42;
+}
+.tree[data-dense][data-lit-some] .card[data-chip]:not(.is-passage) {
+  opacity: 0.28;
+}
+
 .tag.is-passage {
   outline: 1.5px solid var(--lit-line);
   outline-offset: 1px;

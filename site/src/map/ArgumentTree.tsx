@@ -2624,6 +2624,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       className={`tree${compact ? " tree--compact" : ""}${rootW < 700 ? " tree--narrow" : ""}${moving ? " tree--moving" : ""}${traced ? " tree--traced" : ""}${entering ? " tree--entering" : ""}${!framed && !compact ? " tree--unframed" : ""}${baseDim ? " tree--dim" : ""}${reduced ? " tree--reduced" : ""}`}
       data-mode={mode}
       data-dense={dense || undefined}
+      data-lit-some={dense && litIds ? "" : undefined}
       data-world-text={props.worldText || undefined}
       style={{ ["--tree-link-end" as string]: `url(#${uid}-link-end)` }}
       onPointerLeave={() => {
