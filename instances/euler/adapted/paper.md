@@ -17,13 +17,13 @@
 
 <section class="abstract">
 
-We construct smooth odd initial data on the three-dimensional torus whose solution of the unforced incompressible Euler equations develops a finite-time singularity. The vorticity magnitude at the stationary particle at the origin tends to infinity, while the velocity converges on the whole torus in every spatial $C^\alpha$ norm with $0<\alpha<5/6$. Away from the origin the velocity and its first time derivative converge locally in every spatial $C^m$ norm. Each new wave has small velocity but a large gradient across its phase planes. The preceding flow amplifies the wave and turns its normal. After the amplitude peaks, the wave number is large enough to leave a strong shear in the orientation needed by the next wave. The launch times accumulate in finite time and the velocity increments are summable. To cancel the phase-averaged error of localization, we choose an initial velocity correction that fixes each particle’s final position to first order. A steep central slope in the wave profile supplies the shear. A shallow return slope bounds the positive pressure curvature in this endpoint problem.
+We construct smooth odd initial data on the three-dimensional torus whose solution of the unforced incompressible Euler equations develops a finite-time singularity. The vorticity magnitude at the stationary particle at the origin tends to infinity, while the velocity converges on the whole torus in every spatial $C^\alpha$ norm with $0<\alpha<5/6$. Away from the origin the velocity and its first time derivative converge locally in every spatial $C^m$ norm. Each new wave has small velocity but a large gradient across its phase planes. The preceding flow amplifies the wave and turns its normal. At a selected crossing of the coupling ratio, the wave supplies both a large shear and the orientation needed by its successor. The launch times accumulate in finite time and the velocity increments are summable. To cancel the phase-averaged error of localization, we choose an initial velocity correction so that each particle’s first-order displacement vanishes at both ends of the step. A steep central slope in the wave profile supplies the shear. The profile’s shallow negative slope bounds the positive pressure curvature in this endpoint problem.
 
 </section>
 
 <div class="center">
 
-*Reading edition v8, 22 November 2026. Will Cook adapted the [authors’ 20 November manuscript (revision <span class="upright">fd3a158</span>)](https://github.com/mcoiculescu/EulerBlowupPublic/tree/fd3a1588967810b9abe42a1dcf46ee662d6434e2/manuscript/source) with AI assistance. The proof and numbered results are the authors’. Section 8.4 of this edition derives further terminal estimates. The authors’ [Lean correspondence](https://github.com/mcoiculescu/EulerBlowupPublic/tree/fd3a1588967810b9abe42a1dcf46ee662d6434e2/formalization/paper-coverage-latest.md) identifies the formal statements for the numbered results of their manuscript.*
+*Reading edition v10, 30 November 2026. Will Cook adapted the [authors’ 20 November manuscript (revision <span class="upright">fd3a158</span>)](https://github.com/mcoiculescu/EulerBlowupPublic/tree/fd3a1588967810b9abe42a1dcf46ee662d6434e2/manuscript/source) with AI assistance. The proof and numbered results are the authors’. Section 8.4 of this edition derives further terminal estimates. The authors’ [Lean correspondence](https://github.com/mcoiculescu/EulerBlowupPublic/tree/fd3a1588967810b9abe42a1dcf46ee662d6434e2/formalization/paper-coverage-latest.md) identifies the formal statements for the numbered results of their manuscript.*
 
 </div>
 <!-- /passage:sec-finite-time-singularity-formation-for-the-three-dimensional-euler-equations -->
@@ -53,9 +53,7 @@ $$\begin{equation}
 
 *One wave and its successor.* At the origin oddness gives $u(t,0)=0$. Taking the curl of (1.1) there gives $\partial_t\omega(t,0)=(\nabla u(t,0))\omega(t,0)$. A wave can change this gradient substantially while adding little velocity. If its velocity is $\mathbf a F(k\cdot x)$ with $F'(0)=1$ and $\mathbf a\perp k$, its gradient at the origin is $\mathbf a\otimes k$ and its curl is $k\times\mathbf a$. Shortening the wavelength increases the gradient at a fixed amplitude. The rank-one gradient annihilates its own curl. Its role in the construction is to act on a *different* wave.
 
-Start with a stationary periodic shear. Add a wave whose phase planes pass through a small neighborhood of the origin. The preceding velocity gradient amplifies the wave and turns the normal to its planes. The wave vector changes both direction and magnitude. In the strong-shear reference solution, its length grows fast enough that its product with the amplitude keeps increasing even after the amplitude peaks. For the actual wave, a comparison estimate places a crossing of the prescribed coupling ratio after the reference peak and bounds the shear there. This is where the successor starts.
-
-The wave equations along one particle determine neither a divergence-free velocity near it nor the pressure throughout the torus. We localize the wave, then correct the resulting error. For its average over one period of the phase we select the initial velocity correction by fixing the particles’ end positions to first order. This choice changes the initial data even for waves that start later. The remaining errors can be made small enough to repeat the step. The launch intervals have finite total length, and the velocity increments are summable. On each interval between launches, projection onto the newest normal eliminates the newest leading curl and detects the preceding one. This gives vorticity divergence throughout the approach to the singular time.
+*Proof in one paragraph.* Starting from a stationary periodic shear, we add increasingly fine waves localized near the origin. The preceding gradient amplifies a new wave, while its evolving normal and amplitude direction prepare the positive couplings needed to amplify a successor. Comparison with a strong-shear reference solution gives a crossing of the prescribed coupling ratio at which the actual wave has a large shear; this crossing lies after the reference amplitude reaches its maximum. Localization introduces divergence and momentum errors; a finite expansion of mean and oscillatory corrections restores divergence freedom and reduces the momentum error. For the phase mean we choose the initial velocity so that each particle's first-order displacement vanishes at both ends of the step. The shallow negative slope of the wave profile bounds the wave's contribution to positive pressure curvature in this endpoint problem. The launch intervals have finite total length, the velocity increments are summable, and on every compact time interval before their accumulation the approximate solutions converge in every spatial $C^m$ norm, uniformly in time, with residual tending to zero. On each late interval, projection of the central vorticity onto the newest normal removes that wave's leading curl and detects the preceding one, giving divergence throughout the approach to the accumulation time. The limit therefore has smooth initial data and bounded velocity before a finite maximal time; shrinking wave supports and a separate pressure estimate give the spatial limits of both $u$ and $\partial_tu$ away from the origin.
 
 *The velocity at the singular time.* The convergence in $C^\alpha(\mathbb T^3)$ for $0<\alpha<5/6$ is derived in Section 8.4 from the sizes of the velocity increments and their first derivatives. Jaswal obtains the same convergence \[[57](#cite-JaswalTerminal), Theorem 1.5(a)\]. The bounds between launches also give $\int_0^{T_*}|\omega(t,0)|\,\,\mathrm dt=\infty$ at the fixed particle. For comparison, the global integrals in (1.2) already follow from finite maximal lifespan by the periodic Beale–Kato–Majda criterion \[[9](#cite-BKM), p. 62, Theorem and Corollary\]\[[11](#cite-GGPP), Theorem 1\].
 
@@ -183,7 +181,7 @@ Write the correction to $U$ as a finite sum of profiles, evaluated at $s=\theta(
 
 **Figure 3.** Adding and correcting one wave. The mean $B_p$ transports the leading wave and so enters the equation for $V_p$. The curl correction $C_{p+1}$ completes $V_p$ and enters the next level. After the last level, frequency truncation produces a new residual which must be small at the next wave’s scale.
 
-The first error of the expansion, $H_2$, is produced by the leading wave and $C_2$. At each $(t,x)$ integrate in $s$ over one period to obtain its phase average $\langle H_2\rangle_s$, leaving an oscillatory part $H_2-\langle H_2\rangle_s$. Cheverry likewise obtains separate equations for the mean and oscillatory profiles \[[34](#cite-Cheverry2006), §4.1, (4.19), (4.21)\]. Here the mean must also remove the parent residual. With $D_t=\partial_t+U\cdot\nabla_x$, its equation is $$D_tB_2+(\nabla U)B_2+\nabla q=-\langle H_2\rangle_s-R_U,\qquad \operatorname{div}B_2=0.$$ The endpoint inverse selects the initial velocity $B_2(0)$ that leaves each particle’s final position unchanged to first order. This equation holds on the whole interval of the step. Thus even a wave activated later can require a change in the initial velocity.
+The first error of the expansion, $H_2$, is produced by the leading wave and $C_2$. At each $(t,x)$ integrate in $s$ over one period to obtain its phase average $\langle H_2\rangle_s$, leaving an oscillatory part $H_2-\langle H_2\rangle_s$. Cheverry likewise obtains separate equations for the mean and oscillatory profiles \[[34](#cite-Cheverry2006), §4.1, (4.19), (4.21)\]. Here the mean must also remove the parent residual. With $D_t=\partial_t+U\cdot\nabla_x$, its equation is $$D_tB_2+(\nabla U)B_2+\nabla q=-\langle H_2\rangle_s-R_U,\qquad \operatorname{div}B_2=0.$$ The endpoint inverse selects the initial velocity $B_2(0)$ so that each particle’s first-order displacement vanishes at both ends of the step. This equation holds on the whole interval of the step. Thus even a wave activated later can require a change in the initial velocity.
 
 With $B_2$ determined, the oscillatory correction $V_2$ and its pressure $\pi_2$ solve $$\begin{equation}
  \begin{split}
@@ -610,6 +608,46 @@ To estimate the strength at a crossing, we compare the amplitude there with its 
  \qquad |k(\tau)|\asymp\frac{\lambda}{\varepsilon_+}.$$ Here $\asymp$ denotes upper and lower bounds by absolute constant multiples. Multiplying the two estimates gives (2.23).
 
 For $0\le\tau\le1$, the bound $Y\le1$ gives $a_{\rm ref}(\tau)\le\exp(\tau)\le\exp(1)$, while $\log a_{\rm ref}(\tau_m)\ge\varepsilon^{-1/2}-1$ by Lemma 2.5. By (2.18) at such $\tau$ and at $\tau_m$, $|\mathbf a(\tau)|\le\exp(1+\varepsilon)$ and $|\mathbf a(\tau_m)|\ge\exp(\varepsilon^{-1/2}-1-\varepsilon)$. Since $2\varepsilon\le1$, this gives (2.24). $\square$
+
+**Worked example: following one wave to the next launch.** Take $t_0=0$, set $\nu=1$ and $\eta=\varepsilon$, and write $\sigma=2S^2$ with $S\gg1$. In the preceding wave's moving frame, the two-entry model has
+$$
+M=\begin{pmatrix}0&1&0\\2S^2&0&0\\0&\varepsilon&0\end{pmatrix}_{(E_1,E_2,E_3)},
+\qquad k(0)=\lambda E_3(0),\qquad
+\mathbf a(0)=E_2(0)-S^{-1}E_1(0).
+$$
+The displayed entries are constant in the moving frame; this is a prescribed-gradient ODE model, not an assertion that $M(t)x$ is an Euler solution. The new normal starts perpendicular to the preceding normal and amplitude, while the new amplitude is nearly parallel to the preceding amplitude. Keep its small negative $E_1$ component in the calculation.
+
+At launch the amplitude components satisfy $\dot a_1=-2a_2$ and $\dot a_2=-(2S^2-1)a_1$, so the chosen direction agrees to leading order with the growing mode of the frozen launch system. At the same time,
+$$
+\dot k_2=-2\varepsilon k_3,\qquad
+\dot k_1=-(2S^2+1)k_2.
+$$
+The normal first acquires a negative $E_2$ component, which is then transferred into a positive $E_1$ component. In the strong-shear limit, with $\tau=2St$, its projected slope is $\tan\varphi=\varepsilon\tau^2/2$; at finite $S$ this remains the reference angle used in the comparison. Pressure enters the amplitude equation as $p_{\rm w}k$, maintaining $\mathbf a\cdot k=0$. It does no instantaneous work on the amplitude, since $\mathbf a\cdot(p_{\rm w}k)=0$, but changes the direction on which the background gradient acts. The reference driving coefficient changes sign at $\tau=\sqrt2/\varepsilon$; the reference amplitude reaches its maximum later, at $2/\varepsilon\le\tau_m\le3/\varepsilon$.
+
+The initial tilt already determines a coupling sign. Put $n=(1+S^{-2})^{1/2}$. In the new frame,
+$$
+E_{1,+}=E_3,\qquad
+E_{2,+}=\frac{E_2-S^{-1}E_1}{n},\qquad
+E_{3,+}=-\frac{E_1+S^{-1}E_2}{n},
+$$
+so $\nu_+(0)=\varepsilon/n$ and $\eta_+(0)=(-1+2S^2/S^2)/n^2=1/n^2$. Dropping the tilt would instead give $\eta_+(0)=-1$. Thus a component tending to zero can change the sign of the next coupling because it is multiplied by the large preceding shear. The new ratio starts at $1/(\varepsilon n)$, so positivity at launch does not yet provide the much smaller ratio required for the successor.
+
+To obtain that ratio for the actual wave, choose $0<\varepsilon_+\le\varepsilon/32$ and a comparison interval with $T\ge H=2/\sqrt{\varepsilon\varepsilon_+}$, and impose the full smallness condition (2.7). In this model $\delta=\sqrt{1+\varepsilon^2}/(2S)$, so after fixing an admissible $\varepsilon$ and $T$ that condition holds for sufficiently large $S$. Lemma 2.7 and the bounds on $\tau_m$ give
+$$
+\frac{\eta_+(\tau_m)}{\nu_+(\tau_m)}\ge\frac{\varepsilon}{18}>\varepsilon_+,
+\qquad
+\frac{\eta_+(H)}{\nu_+(H)}\le\frac34\varepsilon_+<\varepsilon_+.
+$$
+Continuity gives a crossing $\tau_*$ strictly between these times. With $A=\max_{[0,T]}|\mathbf a|$, the proof of Proposition 2.8 gives, at this same crossing,
+$$
+\frac{|\mathbf a(\tau_*)|}{A}\asymp
+\sqrt{\frac{\varepsilon_+}{\varepsilon}},\qquad
+|k(\tau_*)|\asymp\frac{\lambda}{\varepsilon_+},\qquad
+\sigma_+(\tau_*)\asymp\frac{\lambda A}{\sqrt{\varepsilon\varepsilon_+}}.
+$$
+The increased wave number supplies a large shear even when the amplitude is a smaller fraction of its interval maximum. Multiplying $\mathbf a$ by a positive constant rescales its size and shear but leaves its frame and couplings unchanged; large frequency therefore permits small velocity with large shear. Neither a unique crossing nor a location for the actual amplitude maximum is needed.
+
+At the next launch, $M$ becomes the older gradient and the present wave supplies the new rank-one term $\mathbf a\otimes k=\sigma_+E_{2,+}\otimes E_{1,+}$. This term sends $E_{1,+}$ to $\sigma_+E_{2,+}$ and annihilates $E_{2,+}$, so it supplies the shear without changing the two inherited pairings of $M E_{2,+}$. The periodic construction has also switched this wave fully on by the crossing and controls a separate error matrix in the next gradient decomposition. This is the combination the successor requires: large shear, positive couplings, and the prescribed small ratio.
 <!-- /passage:sec-2 -->
 
 <a id="3"></a>
@@ -670,6 +708,25 @@ A later wave must switch on at its activation time. Take a smooth time cutoff $0
  R_{\widetilde\chi}=\widetilde\chi'\,(A_1+C[A_1]) \tag{3.8}
 \end{equation}$$ to the residual, so the cutoff error depends on the size of the wave while it is being switched on.
 
+**A worked particle and its completion (adapted exposition).** Take the smooth periodic parent
+$$U(x)=(c\sin(2\pi x_2),0,0),\qquad
+X(t,a)=(a_1+ct\sin(2\pi a_2),a_2,a_3),$$
+with $c\ne0$, choose $k_*=\lambda e_1$ with $\lambda>0$, and use the constant transverse seed $\mathbf a=\alpha e_3$; it solves (3.2) because $M e_3=0$.
+On the lifted cell, writing $\beta(t,a_2)=2\pi ct\cos(2\pi a_2)$, we obtain
+$$\theta(t,x)=\lambda\bigl(x_1-ct\sin(2\pi x_2)\bigr),\qquad
+\kappa(t,X(t,a))=\lambda(1,-\beta,0),\qquad
+\theta(t,X(t,a))=\lambda a_1.$$
+Thus the particle keeps both its phase and its envelope value $g(a)$, although the normal turns whenever $\cos(2\pi a_2)\ne0$.
+For $g$ smooth and supported inside the label cell, the potential and its fast curl are
+$$Q[A_1]=\frac{\alpha g(a)P_0(s)}{\lambda(1+\beta^2)}(\beta,1,0),\qquad
+\kappa\times\partial_sQ[A_1]=\alpha g(a)F_0(s)e_3=A_1.$$
+Since $\mathbf d\cdot A_1=\alpha(\partial_{a_3}g)F_0(s)$, the slow curl satisfies $\kappa\cdot C[A_1]=-\alpha(\partial_{a_3}g)P_0(s)$, so the completed field is divergence free but its phase velocity is
+$$\bigl(\partial_t+[U+(A_1+C[A_1])^\natural]\cdot\nabla_x\bigr)\theta
+=-\alpha(\partial_{a_3}g)(a)P_0(\lambda a_1),\qquad x=X(t,a).$$
+In particular, a zero of $F_0$ can kill the leading velocity without killing the completion, since the normalized primitive $P_0$ need not vanish there.
+The entire oscillation and its completion remain in $X(t,\operatorname{supp}g)$, whereas multiplication by $\widetilde\chi(t)$ controls when they are present and adds the residual (3.8).
+The Fourier truncation used after the correction step has a third purpose, controlling the derivatives of the next parent; it is not part of the material support identity above.
+
 <a id="3.2"></a>
 
 ### 3.2 The profile
@@ -728,7 +785,18 @@ Cauchy–Schwarz in $z(t)=-\int_t^T z_t(s)\,\mathrm ds$ gives $$\begin{equation}
 
 ### 4.2 Coercivity
 
-The label-coordinate equations involve $K$ and $\Omega$, whereas the assumption we can verify is an upper bound on $H^\#$. To connect them we rewrite the quadratic form of the label equation in the physical displacement $\xi$. A boundary term drops out precisely because the displacement vanishes at both ends.
+Suppose smooth fields $b,q$ satisfy the forced linearized equation (4.12), and let $\xi$ be the induced displacement with $\xi(0)=\xi(T)=0$. Differentiating $\xi_t=M\xi+b\circ X$ gives the displacement equation for the general parent:
+
+$$\xi_{tt}+H^\#\xi+(\nabla_xq)\circ X=f\circ X,
+\qquad H^\#=(D_x^2p-\nabla_xR)\circ X.$$
+
+Here $p$ belongs to the parent, $R$ is its momentum residual, and $q$ is the pressure of the correction. Testing with $-\xi$ and using $\xi(0)=\xi(T)=0$ gives
+
+$$\int_0^T\!\int_{\mathbb T^3}
+\bigl(|\xi_t|^2-\xi\cdot H^\#\xi\bigr)\,da\,dt
+=-\int_0^T\!\int_{\mathbb T^3}(f\circ X)\cdot\xi\,da\,dt.$$
+
+The pressure pairing vanishes because changing variables $x=X(t,a)$ gives $\int\nabla_xq\cdot(\xi\circ X^{-1})\,dx=0$, using volume preservation and the divergence-free displacement. This is a spatial cancellation over all particles, so it does not assert that $(\nabla q)\circ X$ vanishes along each trajectory. The upper bound $H^\#\le I$ and the terminal Poincaré inequality give at least half of $\|\xi_t\|_2^2$ when $T\le1$, with negative curvature contributing positively. To apply this coercivity to the unknown label velocity $v=z_t$, we must identify the form built from $K,\Omega$ with this displacement energy; the calculation below shows that their difference is a boundary derivative, and (4.6) then supplies the required bound on $v$.
 
 Substitute $D_aX z_t=\xi_t-M\xi$ and $D_aX z=\xi$ in the two terms. First, $Kz_t\cdot z_t=|D_aX z_t|^2=|\xi_t|^2-2\xi_t\cdot M\xi+|M\xi|^2$. Second, $\Omega z_t\cdot z=(M^T-M)(\xi_t-M\xi)\cdot\xi
 =\xi_t\cdot M\xi-\xi_t\cdot M^T\xi-|M\xi|^2+M^2\xi\cdot\xi$. Adding, and using $\partial_t(\xi\cdot M\xi)=\xi_t\cdot M\xi+\xi_t\cdot M^T\xi+M_t\xi\cdot\xi$ and $M_t+M^2=-H^\#$, we obtain $$Kz_t\cdot z_t+\Omega z_t\cdot z
@@ -981,6 +1049,41 @@ At level $p$ we collect the label-advection terms with $i+j=p$ and the phase-adv
  f_p^S=-\sum_{i=2}^p(B_i\cdot\kappa)\partial_sY_{p+1-i}, \tag{5.28}
 \end{equation}$$ and apply (5.15) to $f_p+f_p^S$, obtaining $V_p,\mathsf p_p$. Finally set $Q_p=Q[V_p]$ and $C_{p+1}=C[V_p]$. Each summand in (5.28) has zero mean in $s$. The summand with $i=p$ is the transport of $V_1$ by $B_p$.
 
+**The first cancellation.** At level two, the phase average calculated above gives the mean equation
+$$
+\begin{aligned}
+(\partial_t+M)B_2+\mathbf d\bar q_2
+ &=-\langle H_2\rangle_s-R_U\circ X\\
+ &=-\sum_i\mathbf d_i\langle(V_1)_iV_1\rangle_s-R_U\circ X,
+ \qquad \mathbf d\cdot B_2=0.
+\end{aligned}
+$$
+Its initial value is selected by the endpoint problem (5.11): the displacement $z_2$ satisfies $z_2(0)=z_2(T)=0$, while $B_2=D_aX\,z_{2,t}$ need not vanish initially. To see why this mean must be found first, write $\theta(t,X(t,a))=k_*\cdot a$ on the supported label chart. The phase is still defined using the parent $U$, but
+$$
+(\partial_t+(U+B_2^\natural)\cdot\nabla_x)\theta
+   =(B_2\cdot\kappa)^\natural.
+$$
+Thus the new mean adds the fast transport $(B_2\cdot\kappa)\partial_sV_1$ to the level-two error. With $B_2$ now known, solve
+$$
+(\partial_t+M)V_2+\kappa\partial_s\mathsf p_2
+ =-(H_2-\langle H_2\rangle_s)
+  -(B_2\cdot\kappa)\partial_sV_1,
+ \qquad V_2(0)=0.
+$$
+Both terms on the right have zero phase mean. Adding the mean and transverse equations gives
+$$
+(\partial_t+M)(B_2+V_2)+\mathbf d\bar q_2
+   +\kappa\partial_s\mathsf p_2
+ =-H_2-(B_2\cdot\kappa)\partial_sV_1-R_U\circ X,
+$$
+which cancels precisely the known level-two terms and the transport just introduced. The label part $(B_2\cdot\mathbf d)V_1$ has level three. Finally compute $C_3=C[V_2]$. If we stop here, the retained profile is
+$$
+W^{(2)}=(V_1+C_2)+(V_2+C_3)+B_2,
+\qquad
+\mathsf P^{(2)}=\mathsf p_1+\mathsf p_2+\bar q_2.
+$$
+Each parenthesized velocity is a curl, and $\mathbf d\cdot B_2=0$, so $W^{(2)}$ is divergence free. In the momentum identity (5.29), however, the remainder is $R_2+R_{\widetilde\chi}$: it includes $(\partial_t+M)C_3+\mathbf d\mathsf p_2$ and the products left in (5.30). The activation term set aside before (5.25) is still $R_{\widetilde\chi}=\widetilde\chi'(A_1+C[A_1])$. After evaluation and addition of the parent, the Eulerian residual is $(R_2+R_{\widetilde\chi})^\natural$.
+
 Reflection of both $a$ and $s$ changes the sign of $A_1=g\mathbf aF_h$ and of $R_U\circ X$. The coefficients $D_aX$, $M$ and $\kappa$ are even. Each spatial derivative reverses parity, so the quadratic advection of odd velocities is odd. The mean and transverse equations, with their respective endpoint and initial conditions, preserve this parity by uniqueness. The zero-mean phase primitive in $Q[V_p]$ is even and its label curl $C_{p+1}$ is odd. Induction gives $W(t,-a,-s)=-W(t,a,s)$. Since $X$ is odd, evaluation at $s=k_*\cdot a$ gives an odd Eulerian velocity.
 
 **Proposition 5.4.** For every integer $P\ge2$, the profiles obtained from (5.11), (5.27) and (5.28) are well defined, and $$W=\sum_{p=1}^PZ_p+C_{P+1}=\sum_{p=1}^P(V_p+C_{p+1}+B_p),\qquad
@@ -1232,6 +1335,19 @@ The Fourier cutoff $S_\Lambda V$ gives the next parent finite frequency support.
   -\operatorname{div}R_V,$$ and $\left\lVert D^2(p-\Pi)\right\rVert_{C^{0,1/2}}
 \le C\left\lVert v_\Lambda\right\rVert_{C^{1,1/2}}(\left\lVert V\right\rVert_{C^{1,1/2}}+\left\lVert u\right\rVert_{C^{1,1/2}})
 +C\left\lVert R_V\right\rVert_{C^{1,1/2}}$. Taking the time suprema of the residual and pressure estimates separately and enlarging the constants proves (5.56). Adding $D^2(p-\Pi)$ to $D^2\mathsf P^\natural$ gives $D^2(p-p_U)$, so Lemma 5.9 gives (5.57). $\square$
+
+The next step uses the filtered velocity $u$ as its parent, with
+$$
+\|R_u\|_{C_tC^{1,1/2}}
+ \le C C_{\rm step}\lambda^2
+       \bigl(\lambda^{-2P/3}+\|\widetilde\chi'\gamma\|_\infty\bigr)
+       +C_{2,P}\varepsilon_\Lambda.
+$$
+The three terms account for the finite expansion, activation of the completed first wave, and the difference between filtering a quadratic stress and multiplying filtered velocities. Choose the finite depth and required derivative orders, including profile order $P+1$ for the $C^{P,1/2}$ velocity bound used in the tail estimate, before paying for their constants in the frequency schedule; a better power at larger depth does not imply convergence of the expansion at fixed frequency. The inherited residual must also satisfy (5.6): Section 7 arranges $\|R_{j-1}\|_{C_tL^\infty}\le\lambda_j^{-3}$ before using $\lambda_j$ for the next wave. The pressure increment is controlled from above by (5.57), and the residual band $4\Lambda$ controls $\nabla R_u$ when checking the next endpoint hypothesis. The new flow requires a separate estimate: once $\|u-V\|_{C_tC^2}\le\lambda^{-5/2}$, Lemma 5.10 bounds its deformation and inverse by $C_{\rm step}\lambda^{1/4}$. Finally,
+$$
+u-U-W_{\rm osc}^\natural=\bar W^\natural+v_\Lambda
+$$
+can extend across the torus and back before activation, so Section 7 controls this part in each prescribed $C^{m,1/2}$ norm as well as controlling the localized oscillation in the supremum norm.
 <!-- /passage:sec-5 -->
 
 <a id="6"></a>
@@ -1342,7 +1458,11 @@ The activation times converge to a limit $T_\infty\in(0,\infty)$, and $T_\infty<
  \quad(0\le m\le q_j). \tag{7.4}
 \end{equation}$$ For $j\ge2$ the oscillation $O_j$ vanishes on $[0,t_j]$.
 
-For each fixed $m$, eventually $q_j\ge m$. From then on the remainders $U_j-U_{j-1}-O_j$ are summable in $C([0,T_\infty];C^{m,1/2})$ on the whole torus. The full increment has the same bound before activation or on a compact set outside the support of $O_j$. The oscillations themselves are summable globally in the supremum norm. Section 8 uses all three conclusions.
+Fix $0\le T<T_\infty$ and an integer $m\ge0$, retaining the sequence already constructed. Choose $J\ge2$ so that $t_j\ge T$ and $q_j\ge m$ for every $j\ge J$. On $[0,T]$ the corresponding oscillations vanish, so (7.4) gives, for $n\ge k\ge J$,
+$$\|U_n-U_{k-1}\|_{C([0,T];C^{m,1/2})}
+   \le\sum_{j=k}^{n}\lambda_j^{-1}
+   \le2\lambda_k^{-1},$$
+where the last bound uses $\lambda_{j+1}\ge2\lambda_j$. Every higher-norm limit is therefore the same uniform velocity limit. Its initial value $u_0=\lim_jU_j(0)$ is smooth and includes wave one and the summable initial mean and Fourier corrections. Choosing a new sequence for each $m$ would not identify one limiting datum or one solution. For a compact set away from the origin, the support condition instead makes $O_j$ vanish near that set for large $j$, uniformly on $[0,T_\infty]$. Globally on this closed interval, the oscillations and the remainders are both summable in the supremum norm.
 
 Figure 4 shows these intervals for three successive parents.
 
@@ -1476,7 +1596,7 @@ The size of the surviving component depends on $\sigma_{j-1}$ throughout $[t_j,t
 \end{equation}$$ which tends to infinity uniformly on $[t_j,t_{j+1}]$.
 
 For $\ell>j$ the oscillation $O_\ell$ vanishes throughout $[t_j,t_{j+1}]$. Applying (7.4) to the remaining increments at order one and taking the limit by Proposition 8.1 gives $$\sup_{t_j\le t\le t_{j+1}}|\operatorname{curl}(u-U_j)(t,0)|
- \le C\sum_{\ell>j}\lambda_\ell^{-1}.$$ This tail tends to zero. The successive intervals cover $[t_j,T_\infty)$, so (8.2) gives $|\operatorname{curl}u(t,0)|\to\infty$ as $t\uparrow T_\infty$. $\square$
+ \le C\sum_{\ell>j}\lambda_\ell^{-1}.$$ The lower bound in (8.2), after subtraction of this tail, tends to infinity with $j$. Given any $M>0$, it is therefore at least $M$ on every interval $[t_j,t_{j+1})$ with $j\ge J(M)$. These intervals cover $[t_{J(M)},T_\infty)$, proving the full limit $|\operatorname{curl}u(t,0)|\to\infty$ as $t\uparrow T_\infty$. $\square$
 
 **Corollary 8.3.** The maximal existence time is $T_*=T_\infty\in(0,\infty)$, and both integrals in (1.2) diverge.
 
@@ -1496,6 +1616,8 @@ For the second term, $\operatorname{supp}(1-\chi)$ is a positive distance from $
 
 Propositions 8.1, 8.2 and 8.4 and Corollary 8.3 prove Theorem 1.1. For the smooth space-time extension away from the origin, the auxiliary note chooses $\mathcal B$ to control all fixed orders of time differentiation as well \[[31](#cite-TerminalSmoothness), Theorem 1.1\].
 
+Proposition 8.4 gives spatial traces of $u$ and $\partial_tu$ on each compact set away from zero. The auxiliary conclusion requires every mixed time-space derivative. Fix such a compact set $K$ and orders $m,q$ after choosing the common construction. For all sufficiently large $j$, the oscillation $O_j$ vanishes near $K$, so auxiliary estimate (1.2) bounds $\partial_t^q(U_j-U_{j-1})$ there by the summable quantity $\lambda_j^{-1}$. The finitely many earlier stages are smooth past $T_*$, since $S_j>T_*$. Thus all mixed derivatives of this same limiting field extend continuously to the terminal slice, and the extension theorem applies on the punctured torus; the Euler equations are required only before $T_*$.
+
 <a id="8.4"></a>
 
 ### 8.4 Further consequences for the central particle and the terminal flow
@@ -1507,7 +1629,7 @@ Since $T_*-t_j\ge t_{j+1}-t_j$, the same bounds give $(T_*-t_j)|\operatorname{cu
 
 *Spatial regularity of the terminal velocity.* The steep part of $F_h$ has width $h=\lambda_j^{-1/2}$ in phase. Taking one spatial derivative of the evaluated profile costs $\lambda_j^{3/2}$ up to a power of the parent bound. Together with the velocity scale $\lambda_j^{-5/4}$ this determines the range of Hölder exponents. Indeed, for $O_j$ on $[0,T_*]\times\mathbb T^3$, (5.37) and (5.44) at orders zero and one give $$\|O_j\|_\infty\le\lambda_{j-1}^{A}\lambda_j^{-5/4},\qquad
  \|\nabla O_j\|_\infty\le\lambda_{j-1}^{A}\lambda_j^{1/4}$$ for a fixed $A$ and all large $j$. Here $\mathsf D=\lambda_{j-1}^9$, and $\mathcal B(q_{j+1})\le\lambda_{j-1}$ absorbs the constants at the chosen depth. Fix $0<\alpha<5/6$. Spatial interpolation and $\lambda_{j-1}^A=\lambda_j^{A/K_j}$ give $$\sup_{0\le t\le T_*}\|O_j(t)\|_{C^\alpha(\mathbb T^3)}
- \le C_\alpha\lambda_j^{-5/4+3\alpha/2+A/K_j}.$$ Since $K_j\to\infty$, the exponent is eventually bounded above by a negative constant depending on $\alpha$. These norms are summable, and (7.4) sums the rest of the increments in $C([0,T_*];C^1(\mathbb T^3))$. The limit $w$ thus extends $u$ continuously to $[0,T_*]$ with values in $C^\alpha(\mathbb T^3)$, as also shown by Jaswal \[[57](#cite-JaswalTerminal), Theorem 1.5(a)\]. For the original construction with sufficiently large initial frequency parameter, Jaswal’s Theorem 1.5(b) gives $w(T_*)\notin C^{5/6}$.
+ \le C_\alpha\lambda_j^{-5/4+3\alpha/2+A/K_j}.$$ Since $K_j\to\infty$, the exponent is eventually bounded above by a negative constant depending on $\alpha$. These norms are summable, and (7.4) sums the rest of the increments in $C([0,T_*];C^1(\mathbb T^3))$. The limit $w$ thus extends $u$ continuously to $[0,T_*]$ with values in $C^\alpha(\mathbb T^3)$, as also shown by Jaswal \[[57](#cite-JaswalTerminal), Theorem 1.5(a)\]. At $\alpha=5/6$ the decaying frequency power in the interpolation bound disappears, so this estimate leaves the endpoint undecided. For the original construction with sufficiently large initial frequency parameter, Jaswal’s Theorem 1.5(b) gives $w(T_*)\notin C^{5/6}$ by a separate lower bound on two-point Hölder quotients of the terminal field.
 
 *Energy of the terminal trace.* The uniform convergence on the torus also carries the kinetic energy to the terminal trace $u_*=w(T_*)$. By energy conservation before $T_*$, $$\int_{\mathbb T^3}|u_*|^2\,\,\mathrm dx
  =\lim_{t\uparrow T_*}\int_{\mathbb T^3}|u(t)|^2\,\,\mathrm dx
@@ -1869,6 +1991,8 @@ We used Claude and Codex throughout this work. The first proof without force was
 The construction of Craik–Criminale waves on the torus can be chosen so that the velocity extends smoothly in space and time through the singular time away from the origin. We give the additional estimates for this strengthening of the terminal conclusion in the main paper.
 
 </section>
+
+*Will Cook adapted this auxiliary note from the manuscript of Levent Alpöge, Tristan Buckmaster and Matei P. Coiculescu with AI assistance.*
 
 ### Note 1 Choice of $\mathcal B$ and the stronger conclusion
 

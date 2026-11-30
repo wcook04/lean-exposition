@@ -4267,6 +4267,13 @@
       "url": null,
       "where": "Equations (1.8)–(1.9); equations (4.5)–(4.8)",
       "supports": "The terminal Poincaré estimate and the one-sided potential bound yield coercivity."
+     },
+     {
+      "ref": "coiculescu-2026-guest-essay",
+      "title": "Matei Coiculescu’s Euler proof overview",
+      "url": "https://terrytao.wordpress.com/2026/11/23/finite-time-singularity-formation-for-the-three-dimensional-euler-equations/",
+      "where": "Section 3",
+      "supports": "The two endpoint conditions and the pressure Hessian bound in the linearized displacement equation."
      }
     ],
     "grounded": true
@@ -13286,6 +13293,13 @@
       "url": null,
       "where": "Lemma 2.5, zero and sign conclusions; Proposition 2.8, first proof sentence",
       "supports": "The reference turning-time bracket needed to start the crossing argument."
+     },
+     {
+      "ref": "coiculescu-2026-guest-essay",
+      "title": "Matei Coiculescu’s Euler proof overview",
+      "url": "https://terrytao.wordpress.com/2026/11/23/finite-time-singularity-formation-for-the-three-dimensional-euler-equations/",
+      "where": "Section 2",
+      "supports": "Why the wave-vector turning must continue past the amplitude maximum to provide the next frame."
      }
     ],
     "grounded": true

@@ -14,67 +14,67 @@
   "group_title": "Adapted edition",
   "order": 0,
   "credit": "Adapted by Will Cook with AI assistance from the authors' manuscript.",
-  "credit_note": "Reading edition v8, 22 November 2026.",
+  "credit_note": "Reading edition v10, 30 November 2026.",
   "published": true,
   "pdf": {
    "file": "paper.pdf",
    "name": "adapted-edition-marked.pdf",
    "label": "PDF with change record",
-   "bytes": 825084,
-   "sha256": "b4478085906780a79b29542163c7d2c88aa2a8c39d2e35d53c9a90e31c138541"
+   "bytes": 875126,
+   "sha256": "6481224917d955023c721bd5945310e71471bc91a0fe4a35f234aa2fb34b6dda"
   },
   "aux_pdf": {
    "file": "aux.pdf",
    "name": "adapted-auxiliary-note-marked.pdf",
    "label": "Auxiliary note with change record",
-   "bytes": 139966,
-   "sha256": "6e51f1781e26e3002d23526b714c5ecf1d3467e3f3f45487ba8b5f8ad0860179"
+   "bytes": 140510,
+   "sha256": "3c7a4f19d1d8ae5482cc78cae5313ed2e495e4a737f573cc6cd47d232ccefbd7"
   },
   "release": {
-   "version": 8,
-   "date": "2026-11-22",
+   "version": 10,
+   "date": "2026-11-30",
    "notes": [
-    "Theorem 1.1 now appears on the first page. The introduction follows one wave through amplification and the later crossing that allows the next wave to start.",
-    "The account separates exact affine waves, the reference ordinary differential equation, and the localized periodic construction.",
-    "The terminal section derives a bound on material acceleration from the one-sided bound on the pressure Hessian."
+    "The introduction follows the amplification of one wave and the later turning of its wave vector that sets up the next stage.",
+    "The proof overview explains how phase transport and localization enter the finite correction, and why the displacement is set to zero at both endpoints.",
+    "The limiting argument identifies the estimates used to pass to the exact solution and obtain smooth convergence away from the origin."
    ]
   },
   "reading_pdf": {
    "file": "reading.pdf",
-   "name": "euler-adapted-v8.pdf",
+   "name": "euler-adapted-v10.pdf",
    "label": "Reading copy",
-   "bytes": 581058,
-   "sha256": "693b34248ecba4f5ecf335037f146a43b8570dd429ad8f42ae65c114e140e10f"
+   "bytes": 623985,
+   "sha256": "0cce152b4ac9d3c7d8e348302eb9977f9d58e4eb2d3863b814b2062ce5326846"
   },
   "result_comparison": {
    "reading": {
     "file": "result-comparison.md",
     "name": "result-comparison.md",
     "label": "Result-by-result comparison",
-    "bytes": 110323,
-    "sha256": "f6d523ef1d56ac0dfa049b6b9d0ee140a406d3320a7490bf7e0262bd1f7fe3a3"
+    "bytes": 110325,
+    "sha256": "2ee283cb12ce58c2f7a7b6ba39ac087c52e0803879310a73157e200b149d93e4"
    },
    "data": {
     "file": "result-comparison.json",
     "name": "result-comparison.json",
     "label": "Comparison data",
-    "bytes": 139462,
-    "sha256": "be095945e889947ccb2982b8880a28ceb81f4a0fc6756c36518250201daaec9e"
+    "bytes": 139466,
+    "sha256": "c9a52f036ab6c7a71a38beaacf21de943aa3fcb839f226f5185a4d1cfc478f16"
    }
   },
   "aux_reading_pdf": {
    "file": "aux-reading.pdf",
-   "name": "euler-adapted-auxiliary-v8.pdf",
+   "name": "euler-adapted-auxiliary-v10.pdf",
    "label": "Auxiliary note",
-   "bytes": 108998,
-   "sha256": "294edd88360aa78c778e2cf7485488cc1f27d07ecad4bb92647714230ec52a17"
+   "bytes": 109724,
+   "sha256": "c90b72483226a914cc6a8a1d4c5daea661a716216d16da428c5b43861f821c8c"
   },
   "source_overlay": {
    "file": "source-overlay.zip",
-   "name": "euler-adapted-v8-source-overlay.zip",
+   "name": "euler-adapted-v10-tex.zip",
    "label": "TeX revisions against the authors’ source",
-   "bytes": 76923,
-   "sha256": "07b6ad01cd9e72dde5367ce31612d323cc07e2ecfcc876f40802d2436852e4f9"
+   "bytes": 222647,
+   "sha256": "12e1b59219898b8cc2f426c94758a0ca526f8b61d6dae3c390f2829a4d3bec48"
   }
  }
 }

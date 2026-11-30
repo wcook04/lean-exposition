@@ -3,7 +3,7 @@
  "stage": "adapted",
  "state": "draft",
  "path": "papers/adapted.md",
- "content_sha256": "9fc7aae90c61c1657365b6ee25fbde9bb20bda5fe19315f6dfd9f9b7675cc17d",
+ "content_sha256": "503e5b5271fda16e45bcdc1b322f274be9d26bb1ba6d3fb894641e0c25eea447",
  "graph_sha256": "db48fdd5ba2604749972848ed79e43c2768fdab18b46be5a44ed5375dec0afe1",
  "selected_goal_ids": [
   "euler.theorem-1.1"
@@ -336,7 +336,7 @@
   },
   {
    "anchor": "sec-finite-time-singularity-formation-for-the-three-dimensional-euler-equations",
-   "text_sha256": "cf01dc37fd5a53ba2e57137f2a310436a0aae07b0500b4e55d06e7e7e974aaf3",
+   "text_sha256": "572611501ce189c01ed95489cf44d4e9b6b8453c54347c2a8b0d8f0493b700c9",
    "claim_ids": [],
    "citation_ids": [],
    "assumption_ids": [],
@@ -345,7 +345,7 @@
   },
   {
    "anchor": "sec-1",
-   "text_sha256": "c73a4b8b47bf00ddb47f78e3b20dd7c3f46cff56f3bee9a04d0a6f59b4b8541b",
+   "text_sha256": "cf1d89f8a665a2de90efdb7f801d77fbb9479f177896a7688e6d7e18c2a2942c",
    "claim_ids": [
     "euler.theorem-1.1",
     "euler.remark-1.2",
@@ -493,7 +493,7 @@
   },
   {
    "anchor": "sec-2",
-   "text_sha256": "30929b5a79d2bcf63f1472c33b083b78fb069ae6f957c0f4433a6c6495231a75",
+   "text_sha256": "e48f3589160c934e3e33810b1310e099f616956533e495155c4794c8091a4810",
    "claim_ids": [
     "euler.lemma-2.1",
     "euler.lemma-2.2",
@@ -533,7 +533,7 @@
   },
   {
    "anchor": "sec-3",
-   "text_sha256": "1a4455a1b1da03586450fe52118bc677b6b8878726c9687818c83a357799657c",
+   "text_sha256": "8a53d0c9a23c332d3ee1761cb4a546e5e50c53896685355687b9b9039fb34743",
    "claim_ids": [
     "euler.lemma-3.1"
    ],
@@ -550,7 +550,7 @@
   },
   {
    "anchor": "sec-4",
-   "text_sha256": "006fb485f6cb84a8da7187ab0b63775f3503a5b404fe21b41fe938c3636c141f",
+   "text_sha256": "a8735e8fcee2d5334054bab346c8cbb20a1f67bd7df05b21cf67531c93cff513",
    "claim_ids": [
     "euler.lemma-4.1",
     "euler.theorem-4.2"
@@ -573,7 +573,7 @@
   },
   {
    "anchor": "sec-5",
-   "text_sha256": "2486bc7978a35975483620d09eaae2f52a80e6a265a030776c5657ad52414af4",
+   "text_sha256": "a08e87f18f895120c18c20a9a87792e7b446b04f7394d20f5331d1fd1a73000e",
    "claim_ids": [
     "euler.proposition-5.1",
     "euler.proposition-5.2",
@@ -684,7 +684,7 @@
   },
   {
    "anchor": "sec-7",
-   "text_sha256": "af9eef59e589e066eb9155fcc1d2840826e4376e497a966278f76e59a27f6059",
+   "text_sha256": "711cf655fcb8273ff5b97b20da29397a7a7a48e17ac2ad29be95ccfc9522fe44",
    "claim_ids": [
     "euler.theorem-7.1"
    ],
@@ -799,7 +799,7 @@
   },
   {
    "anchor": "sec-8",
-   "text_sha256": "0f346b9dc733bbe4538d3ccd9203c95aa9c5c16879526516a4c829ca58156ba9",
+   "text_sha256": "ac4afc3ad8c0ed431738bb00fb691fb6b90a03186e12d9322bc3be2e83e130af",
    "claim_ids": [
     "euler.proposition-8.1",
     "euler.proposition-8.2",
@@ -1031,7 +1031,7 @@
   },
   {
    "anchor": "sec-auxiliary-note-smooth-terminal-regularity-away-from-the-origin",
-   "text_sha256": "186241965a4b0e2920a14d8c0fa1250c9895e170bb05ba7e807f8c47614d0a4d",
+   "text_sha256": "cd1cc4827d361d21ccb176617c099bfa03b01b515a37d212203006193e979896",
    "claim_ids": [],
    "citation_ids": [],
    "assumption_ids": [],
@@ -1041,6 +1041,6 @@
  ],
  "review_state": "not_reviewed",
  "review_notes": [
-  "An adapted edition of the authors' paper: its sections and numbered results are the authors'; every change is marked, and no change has been reviewed by the authors."
+  "The numbered results follow the authors’ manuscript. This adaptation incorporates editorial and Lean-link feedback from four AI review packets. The authors have not reviewed the adaptation."
  ]
 }

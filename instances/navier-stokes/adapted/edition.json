@@ -14,46 +14,53 @@
   "group_title": "Adapted edition",
   "order": 0,
   "credit": "Adapted from the paper by Alpöge and Buckmaster. Prepared by Will Cook with AI assistance.",
-  "credit_note": "Explanatory reading edition prepared by Will Cook",
+  "credit_note": "Reading edition v10, 30 November 2026.",
   "published": true,
   "pdf": {
    "file": "paper.pdf",
    "name": "adapted-edition-marked.pdf",
    "label": "PDF with change record",
-   "bytes": 1232968,
-   "sha256": "c610962653977454e8a170d8d1107a0c0cdb19bb843937d8677f065ebd12d7e6"
+   "bytes": 1337355,
+   "sha256": "4f1929c92a8fe470421f63bcb0ef12abf6562ce73fa6927a84f5cadd1f692c50"
   },
   "release": {
-   "version": 8,
-   "date": "2026-11-22",
+   "version": 10,
+   "date": "2026-11-30",
    "notes": [
-    "The introduction explains what cutting off a reference flow achieves and why a further correction is needed on each domain.",
-    "The proof distinguishes the linear forced solve from the coupled update that makes the net auxiliary force vanish.",
-    "The exposition spells out the critical L³ concentration estimate for the localized whole-space solution in the unrotated case."
+    "The opening states the profile hypotheses and says exactly what the theorem obtains on each domain.",
+    "The localization sections trace the fixed-point correction from the cutoff field to the resulting solution and its concentration.",
+    "The appendices explain how the cell estimates contribute to the global bounds and identify which numerical checks the authors report separately."
    ]
   },
   "reading_pdf": {
    "file": "reading.pdf",
-   "name": "navier-stokes-adapted-v8.pdf",
+   "name": "navier-stokes-adapted-v10.pdf",
    "label": "Reading copy",
-   "bytes": 1168529,
-   "sha256": "41841f29461806897b3bc48fed70a01930e37b97c68bd0c2f74a3f0d5436bf71"
+   "bytes": 1272537,
+   "sha256": "87aeabcd91846c1e0346d99203226cd9cbc0f984a88fab3eb732778fb845de6d"
   },
   "result_comparison": {
    "reading": {
     "file": "result-comparison.md",
     "name": "result-comparison.md",
     "label": "Result-by-result comparison",
-    "bytes": 57077,
-    "sha256": "c67ef0acf8aa53575d06077a6f660beb7847f34073500968b97baa2414ada5d0"
+    "bytes": 57078,
+    "sha256": "10c27c895b1d0230abafbd8041e5b5e86ae7329c967d7f4a2dbeb0b004e244eb"
    },
    "data": {
     "file": "result-comparison.json",
     "name": "result-comparison.json",
     "label": "Comparison data",
-    "bytes": 110750,
-    "sha256": "0da3a0bb7f02577e8f4c5298d3ea5bb189b2203a143f44bedf3a1cfad2bc17a2"
+    "bytes": 110752,
+    "sha256": "53c990e235324f3cdd51eb548fe264d4f6d475cc22a670e1767e69c5869dc1f7"
    }
+  },
+  "source_overlay": {
+   "file": "source-overlay.zip",
+   "name": "navier-stokes-adapted-v10-tex.zip",
+   "label": "Editorial TeX overlay (requires baseline transcription)",
+   "bytes": 91797,
+   "sha256": "419938850642dfe702654327d3edddd8b073e7c5c5b7be1ea23d677a8479a952"
   }
  }
 }

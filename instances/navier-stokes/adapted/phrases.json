@@ -55,7 +55,7 @@
    "name": "",
    "lines": [
     1,
-    2226
+    2266
    ],
    "source_commit": "3858afbe00b23dd8bba13ffa41409310b712723d",
    "topics": [
@@ -1451,8 +1451,8 @@
  "ties": [
   {
    "id": "s1-headline",
-   "from": "From this singular flow we construct finite-energy solutions with smooth divergence-free data, compactly supported on $\\mathbb R^3$ or periodic on $\\mathbb T^3$.",
-   "to": "From this singular flow we construct finite-energy solutions with smooth divergence-free data, compactly supported on $\\mathbb R^3$ or periodic on $\\mathbb T^3$.",
+   "from": "It constructs finite-energy solutions from smooth divergence-free data, compactly supported on $\\mathbb R^3$ or periodic on $\\mathbb T^3$.",
+   "to": "It constructs finite-energy solutions from smooth divergence-free data, compactly supported on $\\mathbb R^3$ or periodic on $\\mathbb T^3$.",
    "role": "statement",
    "topic": "statement",
    "status": "new",
@@ -1610,8 +1610,8 @@
   },
   {
    "id": "s1-certificate-summary",
-   "from": "A family of approximate profiles, together with data satisfying the certificate conditions, yields the required exact profile.",
-   "to": "A family of approximate profiles, together with data satisfying the certificate conditions, yields the required exact profile.",
+   "from": "A family of approximate profiles satisfying the certificate conditions yields the required exact recurrent profile.",
+   "to": "A family of approximate profiles satisfying the certificate conditions yields the required exact recurrent profile.",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",
@@ -6738,8 +6738,8 @@
   },
   {
    "id": "adapted.N2-10.1",
-   "from": "the finitely many directions responsible",
-   "to": "the finitely many directions responsible",
+   "from": "finitely many spectral directions outside it",
+   "to": "finitely many spectral directions outside it",
    "role": "explanation",
    "topic": "monodromy",
    "status": "new",
@@ -8592,8 +8592,8 @@
   },
   {
    "id": "ns-s4-074",
-   "from": "Both constructions use the contraction below, in the setting of Subsection 3.4.",
-   "to": "Both constructions use the contraction below, in the setting of Subsection 3.4.",
+   "from": "Sections 5 and 6 use the same correction equation with different small inputs.",
+   "to": "Sections 5 and 6 use the same correction equation with different small inputs.",
    "role": "explanation",
    "topic": "monodromy",
    "status": "new",
@@ -9178,8 +9178,8 @@
   },
   {
    "id": "s1-outline-contraction",
-   "from": "the contraction of Lemma 4.8 to every sufficiently close initial velocity.",
-   "to": "the contraction of Lemma 4.8 to every sufficiently close initial velocity.",
+   "from": "For every prescribed datum $w_0$ in this neighbourhood, Proposition 2.1 chooses $\\gamma\\in E$ so that the solution from $w_0+\\gamma$ follows the profile with the bounds (2.5).",
+   "to": "For every prescribed datum $w_0$ in this neighbourhood, Proposition 2.1 chooses $\\gamma\\in E$ so that the solution from $w_0+\\gamma$ follows the profile with the bounds (2.5).",
    "role": "explanation",
    "topic": "monodromy",
    "status": "new",
@@ -9799,8 +9799,8 @@
   },
   {
    "id": "adapted.N3-08.1",
-   "from": "Its residual in the periodic integral equation",
-   "to": "Its residual in the periodic integral equation",
+   "from": "its residual in the periodic integral equation",
+   "to": "its residual in the periodic integral equation",
    "role": "explanation",
    "topic": "torus",
    "status": "new",
@@ -9817,8 +9817,8 @@
   },
   {
    "id": "adapted.N3-08.2",
-   "from": "When we use the whole-space inverse to solve the periodic linearized equation with right-hand side $g$",
-   "to": "When we use the whole-space inverse to solve the periodic linearized equation with right-hand side $g$",
+   "from": "Lemma 6.3 transfers the whole-space inverse to the periodic equation with an operator error of the same order",
+   "to": "Lemma 6.3 transfers the whole-space inverse to the periodic equation with an operator error of the same order",
    "role": "explanation",
    "topic": "torus",
    "status": "new",
@@ -16939,8 +16939,8 @@
   },
   {
    "id": "adapted.N4-41.1",
-   "from": "nearest-point projection",
-   "to": "nearest-point projection",
+   "from": "nearest-point projection, for the Euclidean norm",
+   "to": "nearest-point projection, for the Euclidean norm",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",

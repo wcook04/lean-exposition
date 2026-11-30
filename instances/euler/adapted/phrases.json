@@ -54,7 +54,7 @@
    "name": "",
    "lines": [
     1,
-    1984
+    2108
    ],
    "source_commit": "0a556ace755b1d2f7e94797267e2b1f9781dfec3",
    "topics": [
@@ -3444,6 +3444,13 @@
       "url": null,
       "where": "Equations (1.8)–(1.9); equations (4.5)–(4.8)",
       "supports": "The terminal Poincaré estimate and the one-sided potential bound yield coercivity."
+     },
+     {
+      "ref": "coiculescu-2026-guest-essay",
+      "title": "Matei Coiculescu’s Euler proof overview",
+      "url": "https://terrytao.wordpress.com/2026/11/23/finite-time-singularity-formation-for-the-three-dimensional-euler-equations/",
+      "where": "Section 3",
+      "supports": "The two endpoint conditions and the pressure Hessian bound in the linearized displacement equation."
      }
     ],
     "grounded": true
@@ -4009,8 +4016,8 @@
   },
   {
    "id": "e01.correction.mean-endpoints",
-   "from": "The endpoint inverse selects the initial velocity $B_2(0)$ that leaves each particle’s final position unchanged to first order.",
-   "to": "The endpoint inverse selects the initial velocity $B_2(0)$ that leaves each particle’s final position unchanged to first order.",
+   "from": "The endpoint inverse selects the initial velocity $B_2(0)$ so that each particle’s first-order displacement vanishes at both ends of the step.",
+   "to": "The endpoint inverse selects the initial velocity $B_2(0)$ so that each particle’s first-order displacement vanishes at both ends of the step.",
    "role": "explanation",
    "topic": "endpoint-inverse",
    "status": "new",
@@ -11657,6 +11664,13 @@
       "url": null,
       "where": "Lemma 2.5, zero and sign conclusions; Proposition 2.8, first proof sentence",
       "supports": "The reference turning-time bracket needed to start the crossing argument."
+     },
+     {
+      "ref": "coiculescu-2026-guest-essay",
+      "title": "Matei Coiculescu’s Euler proof overview",
+      "url": "https://terrytao.wordpress.com/2026/11/23/finite-time-singularity-formation-for-the-three-dimensional-euler-equations/",
+      "where": "Section 2",
+      "supports": "Why the wave-vector turning must continue past the amplitude maximum to provide the next frame."
      }
     ],
     "grounded": true
@@ -14475,8 +14489,8 @@
   },
   {
    "id": "sec4.label-energy",
-   "from": "the quadratic form of the label equation",
-   "to": "the quadratic form of the label equation",
+   "from": "the form built from $K,\\Omega$",
+   "to": "the form built from $K,\\Omega$",
    "role": "definition",
    "topic": "endpoint-inverse",
    "status": "new",
@@ -30577,8 +30591,8 @@
   },
   {
    "id": "e03-s8-full-limit",
-   "from": "This tail tends to zero. The successive intervals cover $[t_j,T_\\infty)$, so (8.2) gives $|\\operatorname{curl}u(t,0)|\\to\\infty$ as $t\\uparrow T_\\infty$.",
-   "to": "This tail tends to zero. The successive intervals cover $[t_j,T_\\infty)$, so (8.2) gives $|\\operatorname{curl}u(t,0)|\\to\\infty$ as $t\\uparrow T_\\infty$.",
+   "from": "These intervals cover $[t_{J(M)},T_\\infty)$, proving the full limit $|\\operatorname{curl}u(t,0)|\\to\\infty$ as $t\\uparrow T_\\infty$.",
+   "to": "These intervals cover $[t_{J(M)},T_\\infty)$, proving the full limit $|\\operatorname{curl}u(t,0)|\\to\\infty$ as $t\\uparrow T_\\infty$.",
    "role": "derivation",
    "topic": "terminal",
    "status": "new",
