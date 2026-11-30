@@ -3,7 +3,7 @@
  "stage": "adapted",
  "state": "draft",
  "path": "papers/adapted.md",
- "content_sha256": "7e59168f87f8c4528b9fc42e754467b5d8fa66f60383b6f14ce4de9c9d23e6bb",
+ "content_sha256": "f64ae4976bce5da42d2a0765bae3d5e6d67d7685061289ce66d75b0dce1295d6",
  "graph_sha256": "db48fdd5ba2604749972848ed79e43c2768fdab18b46be5a44ed5375dec0afe1",
  "selected_goal_ids": [
   "euler.theorem-1.1"
@@ -336,7 +336,7 @@
   },
   {
    "anchor": "sec-finite-time-singularity-formation-for-the-three-dimensional-euler-equations",
-   "text_sha256": "f88106a032c44ad8eeedb231077816de621dec6f90e945eca5c06da4504f95b4",
+   "text_sha256": "d7ed05d6cc0c98b88cfee740ad85d5e1c03bd6b664315925b3d14b5532da0616",
    "claim_ids": [],
    "citation_ids": [],
    "assumption_ids": [],
@@ -345,7 +345,7 @@
   },
   {
    "anchor": "sec-1",
-   "text_sha256": "140be42d24c7a5d2ae215cf8425d26b75eea4d7df7e4ecbfd7e34c2e895e407e",
+   "text_sha256": "df5014b452083e59d2313f5b6cf2d528694b99fc8f7ef277ca8f494b922f41c0",
    "claim_ids": [
     "euler.theorem-1.1",
     "euler.remark-1.2",
@@ -1022,7 +1022,7 @@
   },
   {
    "anchor": "sec-references",
-   "text_sha256": "1684bdd689e911f768c815fead41226a04f15e1396747b654244488f678f3ed5",
+   "text_sha256": "cfc78ad1258269f1981e98581c4006c8513c39a2566718ddc248b2c57c3e9e94",
    "claim_ids": [],
    "citation_ids": [],
    "assumption_ids": [],

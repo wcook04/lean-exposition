@@ -14,14 +14,14 @@
   "group_title": "Adapted edition",
   "order": 0,
   "credit": "Adapted by Will Cook with AI assistance from the authors' manuscript.",
-  "credit_note": "Reading edition v11, 30 November 2026.",
+  "credit_note": "Reading edition v12, 30 November 2026.",
   "published": true,
   "pdf": {
    "file": "paper.pdf",
    "name": "adapted-edition-marked.pdf",
    "label": "PDF with change record",
-   "bytes": 885307,
-   "sha256": "64fc5958b171c749d9a8cb50b1cbdaea1322eb6cdc15452e84b0480447b75a3a"
+   "bytes": 886983,
+   "sha256": "ac8352a9c5f381e0a6fbe6a590786e6d99567626ab391adbe8167b4de9a85e50"
   },
   "aux_pdf": {
    "file": "aux.pdf",
@@ -31,20 +31,18 @@
    "sha256": "d1450c42b2fcb053b8db9f1022d7aba97619b0b10c565dd6a51b05d65956f754"
   },
   "release": {
-   "version": 11,
+   "version": 12,
    "date": "2026-11-30",
    "notes": [
-    "Follow the late coupling cancellation and the shear available at the next launch.",
-    "Separate the low-frequency velocity passed to the next step from the bounds on transported support and residual.",
-    "Track the estimate that persists between launches and the limits that give terminal regularity."
+    "Cites Matei P. Coiculescu’s guest essay in the proof overview and bibliography."
    ]
   },
   "reading_pdf": {
    "file": "reading.pdf",
-   "name": "euler-adapted-v11.pdf",
+   "name": "euler-adapted-v12.pdf",
    "label": "Reading copy",
-   "bytes": 635507,
-   "sha256": "4fa12646e8cde462ed22fd90b3da9ee7d051fc3712b72ac7e9bf2043ee1fbaec"
+   "bytes": 637054,
+   "sha256": "7bbf7d37183b189a386bff1ab077bf91856a515eb5d5316ae7da2a70af430970"
   },
   "result_comparison": {
    "reading": {
@@ -52,29 +50,29 @@
     "name": "result-comparison.md",
     "label": "Result-by-result comparison",
     "bytes": 110325,
-    "sha256": "af8286c85241ffde6a0b97322268c6f4c38f91cd23917feb68344cd1f7156e38"
+    "sha256": "ce7011d081678730fbb85a4ededfdac857e2d3a8c2b07af4a73e79a8cf75c67f"
    },
    "data": {
     "file": "result-comparison.json",
     "name": "result-comparison.json",
     "label": "Comparison data",
     "bytes": 139466,
-    "sha256": "711ed456efd4a15bb92b3900c99549ddf2daaf918029324c66fc82c7ec992b11"
+    "sha256": "e2c54980536e3f41620dd3aadb6a56529d6d996008905c9621a3b61e7bcd4351"
    }
   },
   "aux_reading_pdf": {
    "file": "aux-reading.pdf",
-   "name": "euler-adapted-auxiliary-v11.pdf",
+   "name": "euler-adapted-auxiliary-v12.pdf",
    "label": "Auxiliary note",
    "bytes": 110341,
    "sha256": "e04d48119740ef7c916629327e0b33bcc766d7644279d72a3bc8255208184a65"
   },
   "source_overlay": {
    "file": "source-overlay.zip",
-   "name": "euler-adapted-v11-tex.zip",
+   "name": "euler-adapted-v12-tex.zip",
    "label": "TeX revisions against the authors’ source",
-   "bytes": 228854,
-   "sha256": "295e73f227e025ba61fde017f9d882081702ad5f21def8cd185e6c1b050b4afd"
+   "bytes": 229339,
+   "sha256": "22b3905c9b1ecbbd68710f1b6547cc267d24c3882e77981f827228d22d318ae8"
   }
  }
 }
