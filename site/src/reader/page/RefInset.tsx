@@ -291,7 +291,9 @@ export function useReferences(
       if (link === quiet.current || link.hasAttribute("aria-expanded")) return;
       dwell.current = window.setTimeout(() => {
         const view = refView(index, row);
-        previewOnRightPage(<RefPreviewContent view={view} html={bodyHtml(doc, stage, view.body)} />);
+        const target = index.table.targets[row.target ?? ""];
+        previewOnRightPage(<RefPreviewContent view={view} html={bodyHtml(doc, stage, view.body)} />,
+          view.span ? { span: view.span, section: target?.kind === "section" } : null);
       }, POINT_DWELL);
     },
     [doc, index, rowOf, stage, stopDwell],

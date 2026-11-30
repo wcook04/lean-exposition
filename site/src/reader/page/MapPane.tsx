@@ -23,7 +23,7 @@ import { GuidePanel } from "./Guides";
 import site from "@instance/site";
 import { clampDock, DOCK_MAX, DOCK_MIN, readDockShare, saveDockShare } from "./panePrefs";
 import { ModeToggle, type PaneMode } from "./ModeToggle";
-import { POINT_DWELL, rightPreview, type Pin, type ReaderSignals } from "./rightPage";
+import { POINT_DWELL, rightPreview, rightPreviewPlace, type Pin, type ReaderSignals } from "./rightPage";
 import { useSignal, useSlowSignal } from "./signal";
 import { noteHtml } from "../math";
 import { dockDecl, prefetchPhraseNotes, type PaperReferenceProps } from "./PhraseCard";
@@ -166,6 +166,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   const follow = useSlowSignal(signals.paneFollow ?? signals.follow);
   const pointed = useSignal(signals.point);
   const preview = useSignal(rightPreview);
+  const previewPlace = useSignal(rightPreviewPlace);
   const anchor = follow.anchor;
   const passage = useMemo(() => passageRecords(anchor ? passageOf(structures[stage], anchor) : undefined), [anchor, structures, stage]);
   const followRecord = follow.tie !== null ? ties.index.ties[follow.tie].record : null;
@@ -588,7 +589,24 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   const pairedLocal = mode === "lean" && !separate && !!fresh && neighbours > 0;
   const overviewFallback = !!fresh && !separate && !showWhole && !preview &&
     neighbours === 0 && !focus?.missing.length && reachOf(home).size > 1;
-  const paired = pairedLocal || overviewFallback;
+  // A reference pointed at in the paper: under its preview, the whole map with its cards lit, those
+  // of the statement it names, or of every statement in the section it names.
+  const referenceLit = useMemo(() => {
+    if (!preview || !previewPlace) return null;
+    let [start, end] = previewPlace.span;
+    if (previewPlace.section) {
+      const section = structures[stage]?.paper.sections.find((s) => s.heading_span.start_byte < end && s.heading_span.end_byte > start);
+      if (section) [start, end] = [section.span.start_byte, section.span.end_byte];
+    }
+    const ids = new Set<string>();
+    for (const tie of ties.index.ties) {
+      const at = /^b(\d+)-(\d+)$/.exec(tie.at ?? "");
+      if (at && Number(at[1]) < end && Number(at[2]) > start && graph.nodes.has(tie.record)) ids.add(tie.record);
+    }
+    return ids.size ? ids : null;
+  }, [preview, previewPlace, structures, stage, ties, graph]);
+  const referenceMap = !!referenceLit && !separate && reachOf(home).size > 1;
+  const paired = referenceMap || pairedLocal || overviewFallback;
 
   // ---- The subject band and the Lean guide ----------------------
 
@@ -670,19 +688,19 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
 
   const minimiseButton = <button type="button" ref={minimiseRef} className="map-pane__layout-button" onClick={minimiseGraph}>Minimise graph</button>;
 
-  const drawing = (showWhole || overviewFallback) ? (
+  const drawing = (showWhole || overviewFallback || referenceMap) ? (
     <div className="map-pane__canvas" data-unlinked={unlinked ? "" : undefined}>
-      {overviewFallback && (
+      {(overviewFallback || referenceMap) && (
         <header className="map-pane__local-head">
           <h3>Whole proof map</h3>
           {minimiseButton}
         </header>
       )}
       <ArgumentTree
-        key={overviewFallback ? home : goal}
+        key={overviewFallback || referenceMap ? home : goal}
         ref={treeRef}
         graph={graph}
-        goal={overviewFallback ? home : goal}
+        goal={overviewFallback || referenceMap ? home : goal}
         insets={insets}
         persist={false}
         mode="overview"
@@ -695,7 +713,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
         tileHeight={PANE_TILE_H}
         copyLeaves={false}
         statusOf={recordMark}
-        litIds={overviewFallback ? null : litIds}
+        litIds={referenceMap ? referenceLit : overviewFallback ? null : litIds}
         previewIds={previewIds}
         coverage={coverage}
         onSelect={onTreeSelect}
@@ -783,8 +801,8 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
         <div className="map-pane__fill">
           <LeanDock {...paperReferenceProps} open={leanOpen} ties={ties} stage={stage} alignment={alignment} slot={leanSlot ?? guide} onRelease={onRelease} onPick={(id) => onRecord?.(id)} onPoint={onPoint} onName={onName} passageHref={passageHref ?? ((s, a) => routeHref({ view: "read", stage: s, anchor: a }))} />
         </div>
-      ) : ((mode === "lean" && !unlinked) || overviewFallback) ? (
-        <div ref={graphSize.pair} className={paired ? "map-pane__paired" : "map-pane__lean"} data-overview-fallback={overviewFallback || undefined}>
+      ) : ((mode === "lean" && !unlinked) || overviewFallback || referenceMap) ? (
+        <div ref={graphSize.pair} className={paired ? "map-pane__paired" : "map-pane__lean"} data-overview-fallback={overviewFallback || referenceMap || undefined}>
           <LeanDock
             {...paperReferenceProps}
             open={leanOpen}
@@ -799,9 +817,9 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
             passageHref={passageHref ?? ((s, a) => routeHref({ view: "read", stage: s, anchor: a }))}
           />
           {paired && (
-            <section className="map-pane__local" aria-label={overviewFallback ? "Whole-paper graph" : "Local dependency graph"}>
+            <section className="map-pane__local" aria-label={overviewFallback || referenceMap ? "Whole-paper graph" : "Local dependency graph"}>
               <div className="map-pane__drawing">
-                <GraphBoundary scope={overviewFallback ? "the whole-paper graph" : `graph around ${focus!.subjects.join(", ")}`}>{drawing}</GraphBoundary>
+                <GraphBoundary scope={overviewFallback || referenceMap ? "the whole-paper graph" : `graph around ${focus!.subjects.join(", ")}`}>{drawing}</GraphBoundary>
               </div>
             </section>
           )}

@@ -71,13 +71,22 @@ export interface ReaderSignals {
 /** Content that stands in for the Lean page for as long as something is being pointed at. */
 export const rightPreview = new Signal<ReactNode>(null);
 
+/** The paper's bytes a previewed reference names, so the pane can light its cards on the whole map. */
+export interface PreviewPlace {
+  span: [number, number];
+  /** A section: its cards are every statement inside it. */
+  section: boolean;
+}
+export const rightPreviewPlace = new Signal<PreviewPlace | null>(null);
+
 /**
  * Show a preview on the right page, such as a theorem or a citation under the pointer, and
  * pass null when the pointer leaves: what was there comes back. Nothing moves and the
  * address does not change. Call it after the short dwell the reader's other previews use
  * (`POINT_DWELL`).
  */
-export function previewOnRightPage(content: ReactNode | null): void {
+export function previewOnRightPage(content: ReactNode | null, place: PreviewPlace | null = null): void {
+  rightPreviewPlace.set(content ? place : null);
   rightPreview.set(content ?? null);
 }
 
