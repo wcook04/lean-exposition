@@ -2,20 +2,19 @@
 // scale it opens at, every tile shows its complete title at one shared size. The drawing's gaps and
 // line lanes are world-sized while words are screen-sized (tree.css divides font sizes and strokes by
 // the camera's scale), so the map opens at the smallest scale that keeps its gaps readable, and the
-// tiles take everything else. Each rank gets its own tile shape: a rank of few tiles has wide ones,
-// whose titles need fewer lines, and every rank is only as tall as its titles need; what height is
-// left opens the gaps between ranks. Only when even the smallest size cannot be read does the map
-// fall back to colour chips (CHIP_W, CHIP_H in representation.ts).
+// tiles take everything else: the widest rank's tiles share the canvas's width, every rank is only as
+// tall as its own titles need, and what height is left opens the gaps between ranks. A word wider
+// than its tile can only be cut; the size chosen cuts as few titles as possible. Only when even the
+// smallest size cannot be read does the map fall back to colour chips (CHIP_W, CHIP_H in
+// representation.ts).
 
 import { DENSE_TITLE_SIZES, KICKER_LINE, KICKER_MIN_TITLE, wrapLines, type MeasuredTitle, type TileBox } from "./representation";
 
 /** Screen widths a fitted overview's tiles stay between. */
 export const FILL_W_MIN = 64;
-export const FILL_W_MAX = 280;
-/** A rank of few tiles widens them at most this much beyond the widest rank's tiles. */
-const STRETCH_MAX = 2.6;
+export const FILL_W_MAX = 260;
 /** The gaps a fitted overview keeps on screen: between tiles in a row, and on average between rows. */
-const GAP_X = 5;
+const GAP_X = 4;
 const GAP_Y = 11;
 /** A row gap grows to at most this much (screen pixels); past that the drawing is centred instead. */
 const GAP_MAX = 56;
@@ -96,41 +95,54 @@ export function planOverview(span: OverviewSpan, vp: { width: number; height: nu
   const lanesH = Math.max(0, H0 - n * h0 - rootH0);
   const rowGap = n > 0 ? lanesH / n : lanesH;
   const k = Math.min(1, Math.max(0.25, GAP_X / Math.max(1, sepX), n > 0 ? GAP_Y / Math.max(1, rowGap) : 0));
-  // On screen: the widest rank's tiles share the width its gaps leave; a rank of fewer tiles widens them.
+  // On screen: the widest rank's tiles share the width its gaps leave, and every rank's tiles match
+  // them, so the drawing keeps the width it was planned at however the ranks align.
   const unit = Math.max(FILL_W_MIN, Math.min(FILL_W_MAX, ((vp.width - k * lanesW) / slope) * widthScale));
-  const most = Math.max(1, ...ranks.map((r) => r.tiles));
-  const widths = ranks.map((r) => Math.max(unit, Math.min(FILL_W_MAX * widthScale, unit * Math.min(STRETCH_MAX, most / Math.max(1, r.tiles)))));
-  const lines = widths.map((w) => w - 2 * box.border - 2 * box.padX - rail);
+  const widths = ranks.map(() => unit);
+  const line = unit - 2 * box.border - 2 * box.padX - rail;
   const fixed = k * lanesH + PLATE_H;
-  const heightsAt = (size: number, kick: boolean) =>
-    ranks.map((r, i) => tileHeightFor(r.titles, size, lines[i], box, kick && r.kicker ? KICKER_LINE : 0, table.lineH));
-  const total = (hs: number[]) => fixed + hs.reduce((a, b) => a + b, 0);
-  const best = (kick: boolean) => {
-    for (const size of table.sizes) {
-      const hs = heightsAt(size, kick);
-      if (total(hs) <= vp.height) return { size, hs };
-    }
-    return null;
+  const pads = 2 * box.border + box.padTop + box.padBottom;
+  /** Each rank's height at `size`, and how many titles would still be cut (a word wider than the line). */
+  const heightsAt = (size: number, kick: boolean) => {
+    let cut = 0;
+    const hs = ranks.map((r) => {
+      let most = 1;
+      for (const t of r.titles) {
+        const n = wrapLines(t, size, line);
+        if (Number.isFinite(n)) most = Math.max(most, n);
+        else cut++;
+      }
+      return pads + (kick && r.kicker ? KICKER_LINE : 0) + most * size * table.lineH;
+    });
+    return { hs, cut };
   };
-  const anyKicker = ranks.some((r) => r.kicker);
-  let kick = anyKicker;
+  const total = (hs: number[]) => fixed + hs.reduce((a, b) => a + b, 0);
+  // The largest size whose titles all fit; failing that, the size that cuts the fewest, and the largest of those.
+  const best = (kick: boolean) => {
+    let pick: { size: number; hs: number[]; cut: number } | null = null;
+    for (const size of table.sizes) {
+      const { hs, cut } = heightsAt(size, kick);
+      if (total(hs) > vp.height) continue;
+      if (!pick || cut < pick.cut) pick = { size, hs, cut };
+      if (cut === 0) break;
+    }
+    return pick;
+  };
+  let kick = ranks.some((r) => r.kicker);
   let pick = kick ? best(true) : null;
-  if (!pick || pick.size < KICKER_MIN_TITLE) {
+  if (!pick || pick.size < KICKER_MIN_TITLE || pick.cut > 0) {
     const plain = best(false);
-    if (plain && (!pick || plain.size > pick.size)) {
+    if (plain && (!pick || plain.cut < pick.cut || (plain.cut === pick.cut && plain.size > pick.size))) {
       pick = plain;
       kick = false;
     }
   }
   const smallest = table.sizes[table.sizes.length - 1];
   if (!pick) {
-    // Nothing fits whole even at the smallest size: share the height there is in proportion to need,
-    // and let the longest titles be cut.
+    // Not even one line each fits: share the height there is, and let the titles be cut.
     kick = false;
-    const hs = heightsAt(smallest, false).map((h) => (Number.isFinite(h) ? h : 4 * smallest * table.lineH));
-    const scale = Math.max(0.2, (vp.height - fixed) / Math.max(1, hs.reduce((a, b) => a + b, 0)));
-    const floor = 2 * box.border + box.padTop + box.padBottom + smallest * table.lineH;
-    pick = { size: smallest, hs: hs.map((h) => Math.max(floor, h * Math.min(1, scale))) };
+    const each = Math.max(pads + smallest * table.lineH, (vp.height - fixed) / Math.max(1, ranks.length));
+    pick = { size: smallest, hs: ranks.map(() => each), cut: 0 };
   }
   const heights = pick.hs.map((h) => Math.ceil(h));
   const spare = vp.height - total(heights);

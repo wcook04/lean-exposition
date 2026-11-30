@@ -25,10 +25,10 @@ describe("overview tiles sized to their canvas", () => {
     expect(plan.k * (lanes + span.slopeW * plan.widths[1])).toBeCloseTo(655, -1);
   });
 
-  it("widens the tiles of a rank that has few of them", () => {
+  it("makes each rank only as tall as its own titles need", () => {
     const plan = planOverview(span, { width: 655, height: 641 }, DENSE_TILE, 5);
-    expect(plan.widths[0]).toBeGreaterThan(plan.widths[1]);
-    expect(plan.widths[2]).toBeGreaterThan(plan.widths[1]);
+    expect(new Set(plan.widths).size).toBe(1);
+    expect(plan.heights[1]).toBeGreaterThan(plan.heights[2]);
   });
 
   it("gives every title one size at which each fits whole in its rank", () => {
@@ -37,7 +37,8 @@ describe("overview tiles sized to their canvas", () => {
       const reserve = plan.kickers && r.kicker ? 13.6 : 0;
       expect(tileHeightFor(r.titles, plan.size, lines(plan, i), DENSE_TILE, reserve)).toBeLessThanOrEqual(plan.heights[i] * plan.k + 0.5);
     });
-    expect(sharedTitleSize(long, lines(plan, 1), plan.heights[1] * plan.k - 12 - (plan.kickers ? 13.6 : 0))).toBeGreaterThanOrEqual(plan.size);
+    const pads = 2 * DENSE_TILE.border + DENSE_TILE.padTop + DENSE_TILE.padBottom;
+    expect(sharedTitleSize(long, lines(plan, 1), plan.heights[1] * plan.k - pads - (plan.kickers ? 13.6 : 0))).toBeGreaterThanOrEqual(plan.size);
   });
 
   it("spends spare height on the gaps between ranks once the titles fit", () => {

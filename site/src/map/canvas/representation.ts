@@ -54,7 +54,7 @@ export interface TileBox {
 export const TILE: TileBox = { padTop: 10, padBottom: 7, padX: 8, border: 1 };
 
 /** The dense tile's box: thin at top and foot, words close to the edges without touching them. */
-export const DENSE_TILE: TileBox = { padTop: 5, padBottom: 5, padX: 7, border: 1 };
+export const DENSE_TILE: TileBox = { padTop: 4, padBottom: 4, padX: 6, border: 1 };
 /** The topic bar down a coloured tile's left edge (tree.css --topic-rail); its words start after it. */
 export const DENSE_RAIL = 5;
 
@@ -73,10 +73,10 @@ export const TITLE_SIZES: Record<TitleKind, { sizes: number[]; lineH: number }> 
 };
 
 /** Title sizes in the overview's dense tiles. Every tile of one map takes the same size: the
- * largest at which every title fits whole, from 14px down to 10.5px on screen. */
+ * largest at which every title fits whole, from 14px down to 10px on screen. */
 export const DENSE_TITLE_SIZES: Record<TitleKind, { sizes: number[]; lineH: number }> = {
-  card: { sizes: steps(14, 10.5), lineH: 1.22 },
-  lean: { sizes: steps(13, 10.5), lineH: 1.22 },
+  card: { sizes: steps(14, 10), lineH: 1.2 },
+  lean: { sizes: steps(13, 10), lineH: 1.2 },
   root: { sizes: steps(22, 12), lineH: 1.2 },
 };
 
