@@ -20,7 +20,7 @@ const GAP_Y = 10;
 /** A row gap grows to at most this much (screen pixels); past that the drawing is centred instead. */
 const GAP_MAX = 56;
 /** The main result's plate on screen: its title and the "Main result" line. */
-const PLATE_H = 58;
+const PLATE_H = 64;
 
 /** One rank of the trial layout: how many tiles it has, and their titles. */
 export interface OverviewRank {
