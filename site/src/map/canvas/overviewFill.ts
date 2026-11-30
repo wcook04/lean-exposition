@@ -133,14 +133,13 @@ export function planOverview(span: OverviewSpan, vp: { width: number; height: nu
     }
     return pick;
   };
+  // Printed names stay while the titles beside them keep a reading size and lose nothing to them.
   let kick = ranks.some((r) => r.kicker);
   let pick = kick ? best(true) : null;
-  if (!pick || pick.size < KICKER_MIN_TITLE || pick.cut > 0) {
-    const plain = best(false);
-    if (plain && (!pick || plain.cut < pick.cut || (plain.cut === pick.cut && plain.size > pick.size))) {
-      pick = plain;
-      kick = false;
-    }
+  const plain = best(false);
+  if (!pick || pick.size < KICKER_MIN_TITLE || (plain && plain.cut < pick.cut)) {
+    pick = plain;
+    kick = false;
   }
   const smallest = table.sizes[table.sizes.length - 1];
   if (!pick) {
