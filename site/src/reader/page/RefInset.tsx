@@ -292,8 +292,14 @@ export function useReferences(
       dwell.current = window.setTimeout(() => {
         const view = refView(index, row);
         const target = index.table.targets[row.target ?? ""];
+        // What the paper refers to inside a span: the cards of a statement it rests on.
+        const linked = (start: number, end: number): [number, number][] =>
+          index.rows.flatMap((r) => {
+            const to = r.start_byte >= start && r.end_byte <= end ? index.table.targets[r.target ?? ""] : undefined;
+            return to && to.kind !== "section" ? [[to.start_byte, to.end_byte] as [number, number]] : [];
+          });
         previewOnRightPage(<RefPreviewContent view={view} html={bodyHtml(doc, stage, view.body)} />,
-          view.span ? { span: view.span, section: target?.kind === "section" } : null);
+          view.span ? { span: view.span, section: target?.kind === "section", linked } : null);
       }, POINT_DWELL);
     },
     [doc, index, rowOf, stage, stopDwell],

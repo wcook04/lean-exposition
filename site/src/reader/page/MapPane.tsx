@@ -589,8 +589,9 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   const pairedLocal = mode === "lean" && !separate && !!fresh && neighbours > 0;
   const overviewFallback = !!fresh && !separate && !showWhole && !preview &&
     neighbours === 0 && !focus?.missing.length && reachOf(home).size > 1;
-  // A reference pointed at in the paper: under its preview, the whole map with its cards lit, those
-  // of the statement it names, or of every statement in the section it names.
+  // A reference pointed at in the paper: under its preview, the whole map with its cards lit. A
+  // statement lights its own cards, or, with none, the cards of the statements it refers to; a section
+  // lights the cards of its statements and of the statements it refers to.
   const referenceLit = useMemo(() => {
     if (!preview || !previewPlace) return null;
     let [start, end] = previewPlace.span;
@@ -599,10 +600,14 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
       if (section) [start, end] = [section.span.start_byte, section.span.end_byte];
     }
     const ids = new Set<string>();
-    for (const tie of ties.index.ties) {
-      const at = /^b(\d+)-(\d+)$/.exec(tie.at ?? "");
-      if (at && Number(at[1]) < end && Number(at[2]) > start && graph.nodes.has(tie.record)) ids.add(tie.record);
-    }
+    const cardsIn = (from: number, to: number) => {
+      for (const tie of ties.index.ties) {
+        const at = /^b(\d+)-(\d+)$/.exec(tie.at ?? "");
+        if (at && Number(at[1]) < to && Number(at[2]) > from && graph.nodes.has(tie.record)) ids.add(tie.record);
+      }
+    };
+    cardsIn(start, end);
+    if (!ids.size || previewPlace.section) for (const [from, to] of previewPlace.linked(start, end)) cardsIn(from, to);
     return ids.size ? ids : null;
   }, [preview, previewPlace, structures, stage, ties, graph]);
   const referenceMap = !!referenceLit && !separate && reachOf(home).size > 1;

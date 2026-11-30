@@ -76,6 +76,8 @@ export interface PreviewPlace {
   span: [number, number];
   /** A section: its cards are every statement inside it. */
   section: boolean;
+  /** The statements the paper refers to between these bytes, as their own bytes. */
+  linked(start: number, end: number): [number, number][];
 }
 export const rightPreviewPlace = new Signal<PreviewPlace | null>(null);
 
