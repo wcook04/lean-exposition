@@ -23,6 +23,7 @@ import { INPUT, restoreScroll } from "../app/restore";
 import { arrivedBy, entryKey, namePlace, onLeave, readEntry, writeEntry } from "../app/trail";
 import { mainGoal, sectionLabel } from "../map/TheoremPlate";
 import { paperAlignmentResource, shortTitle } from "../compare/useAlignment";
+import { graphRecordTitle } from "../compare/useAlignment";
 import { code, lazyCode } from "../app/code";
 import { adaptedDisclosureHtml, loadDocument, useDocument, type LoadedDocument } from "./documents";
 import { PaperBody, type BodyHandle, type Links } from "./page/PaperBody";
@@ -468,6 +469,11 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
   const [graphPick, setGraphPick] = useState<GraphInspection | null>(null);
   const graphPickRef = useRef(graphPick);
   graphPickRef.current = graphPick;
+  /** What the pane showed before each card chosen in its graph: Back steps through them to the selection. */
+  const pickTrail = useRef<(GraphInspection | null)[]>([]);
+  useEffect(() => {
+    if (!graphPick) pickTrail.current = [];
+  }, [graphPick]);
   /** The reader's place before the first graph click, kept across any number of further clicks. */
   const graphOrigin = useRef<(GraphReturn & { held: HeldParagraph | null }) | null>(null);
   /** Return to original, under way: what to put back once Back has reached that entry. */
@@ -1909,6 +1915,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       }
       // A passage of the typeset text is no destination in the PDF.
       const target = inspectionTarget(statement, (t) => ties.index.ties[t].at, decl || pdfOn ? null : firstPassageFor(structure, [id]));
+      pickTrail.current.push(graphPickRef.current);
       setGraphPick(decl ? { decl, target } : { record: id, target });
       setSheetCollapsed(false);
     },
@@ -1920,6 +1927,25 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     if (!target || !pdfOn) return target ?? null;
     return "at" in target && pdfByAt.get(target.at)?.boxes[0] ? target : null;
   };
+
+  /** Back: the pane shows what it showed before the last card chosen in its graph, down to the selection itself. */
+  const backFromGraph = useCallback(() => {
+    const previous = pickTrail.current.pop() ?? null;
+    if (!previous) graphOrigin.current = null;
+    setGraphPick(previous);
+    setSheetCollapsed(false);
+  }, []);
+  /** The name of what Back returns to, when the reader has one. */
+  const backTitle = (() => {
+    if (!graphPick) return undefined;
+    const previous = pickTrail.current[pickTrail.current.length - 1] ?? null;
+    if (previous?.decl) return previous.decl.name.slice(previous.decl.name.lastIndexOf(".") + 1);
+    if (previous?.record) return graphRecordTitle(previous.record) ?? shortTitle(previous.record, graph.nodes.get(previous.record)?.label ?? previous.record);
+    const t = pin?.tie ?? signals.shownTie.get()?.tie ?? null;
+    if (t === null) return undefined;
+    const record = ties.index.ties[t]?.record;
+    return (isPhraseLayer(ties) && phraseTitle(ties, t)) || (record ? graphRecordTitle(record) ?? shortTitle(record, graph.nodes.get(record)?.label ?? record) : undefined);
+  })();
 
   /** Go to passage: the paper follows the graph selection's mapped passage, as one history entry. */
   const goToGraphPick = () => {
@@ -2402,6 +2428,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     onRecord: openFromMap,
     onDecl: openDeclHere,
     onInspect: inspectFromGraph,
+    onBack: graphPick ? backFromGraph : undefined,
+    backTitle,
     held: graphPick ? null : held,
     onRelease: closeLean,
     placeOf: placeWords,

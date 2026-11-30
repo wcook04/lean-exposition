@@ -57,6 +57,9 @@ export interface HeldParagraph {
 }
 
 interface Props extends PaperReferenceProps {
+  /** Back to what the pane showed before the last card chosen in its graph, and that view's name. */
+  onBack?(): void;
+  backTitle?: string;
   onReturnToSelection?: () => void;
   returnTone?: number;
   stage: Stage;
@@ -146,7 +149,7 @@ function usePairedGraphSize(active: boolean) {
   return { pair, layoutHeight, onPaintedHeight };
 }
 
-export const MapPane = memo(function MapPane({ stage, structures, signals, ties, readingStops = ties.stops, readingSourceReady = true, pin, decl = null, declModule, held = null, alignment = null, hoverRef, leanSlot, inert, onRecord, onInspect, onDecl, onRelease, placeOf, onOpenTie, mode, graphRequested, onMode, onCombine, onPoint, onName, passageHref, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
+export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structures, signals, ties, readingStops = ties.stops, readingSourceReady = true, pin, decl = null, declModule, held = null, alignment = null, hoverRef, leanSlot, inert, onRecord, onInspect, onDecl, onRelease, placeOf, onOpenTie, mode, graphRequested, onMode, onCombine, onPoint, onName, passageHref, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
   const paperReferenceProps = { referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone };
   const edition = useEdition();
   const { graph } = edition;
@@ -623,7 +626,7 @@ export const MapPane = memo(function MapPane({ stage, structures, signals, ties,
   const fill = !!leanSlot || !!guide;
   const graphSize = usePairedGraphSize(pairedLocal && !fill);
   const graphTools = mode === "graph" && !fill && !unlinked;
-  const showToolbar = !!guideStage || (!fill && tabbed) || graphTools;
+  const showToolbar = !!onBack || !!guideStage || (!fill && tabbed) || graphTools;
   const visible = mode === "lean" || overviewFallback ? leanOpen : dockOpen;
   // The band names the topic of the annotation the pane shows, as the topic key names it. A
   // theorem or citation preview, or a passage with nothing tied, has none.
@@ -745,6 +748,15 @@ export const MapPane = memo(function MapPane({ stage, structures, signals, ties,
   return (
     <section ref={rootRef} tabIndex={-1} className="map-pane" data-view={fill ? "panel" : mode} aria-label="The Lean and the proof map" inert={inert ? true : undefined}>
       {showToolbar && <div className="map-pane__bar">
+        {onBack && (
+          <button type="button" className="map-pane__back" onClick={onBack} aria-label={backTitle ? `Back to ${backTitle}` : "Back"}>
+            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+              <path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="map-pane__back-word">Back</span>
+            {backTitle && <span className="map-pane__back-to">to {backTitle}</span>}
+          </button>
+        )}
         {tabbed && !fill && <ModeToggle mode={mode} onMode={(next) => {
           if (next === "graph") setUnfolded(true);
           onMode(next);
