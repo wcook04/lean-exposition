@@ -791,7 +791,20 @@
 }
 
 .tree[data-dense] .card__full {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tree[data-dense] .card__full > :not(.card__open) {
   display: none;
+}
+
+.tree[data-dense] .card__open {
+  position: absolute;
+  inset: 0;
 }
 
 .tree[data-dense] .card__compact {
@@ -1591,20 +1604,26 @@
   display: none;
 }
 
-/* The topic of the card under the pointer, just above it, in the topic's colour. */
-.tree__topic-tip {
+/* The title, topic and exact Lean names of the card under the pointer or focus. */
+.tree__card-tip {
   position: absolute;
   z-index: 30;
   transform: translate(-50%, calc(-100% - 6px));
-  max-width: 280px;
-  padding: 3px 9px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--card-border);
+  border-inline-start: 4px solid var(--card-tone, var(--card-border));
   border-radius: 6px;
-  font: 600 12px/1.3 var(--sans, system-ui);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: 400 13px/1.35 var(--sans, system-ui);
+  overflow-wrap: anywhere;
   pointer-events: none;
-  background: var(--card-tone);
-  color: oklch(from var(--card-tone) clamp(0.16, (0.64 - l) * 1000, 0.98) 0.01 h);
+  background: var(--card);
+  color: var(--ink);
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
 }
+
+.tree__card-tip[data-below] { transform: translate(-50%, 6px); }
+.tree__card-tip-label, .tree__card-tip-topic { color: var(--ink-2, var(--ink)); }
+.tree__card-tip code { font: 400 12px/1.35 var(--mono, monospace); }

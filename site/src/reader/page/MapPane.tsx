@@ -11,6 +11,7 @@ import { mainGoal, startingGoals } from "../../map/TheoremPlate";
 import { useKeptCamera } from "../../map/scene";
 import { chooseGoal, reach, scopedGraph } from "../../map/treeModel";
 import { recordMark } from "../../map/leanMarks";
+import { recordTopicLookups } from "../../map/topicTone";
 import { fetchModule, moduleIfLoaded, useLeanLookahead, useLeanShell } from "../../lean/data";
 import type { LeanWalk } from "../../lean/walk";
 import { passageTopics, phraseTitle, statementFor, topicOf as tieTopic, type TieModel } from "../ties";
@@ -426,8 +427,7 @@ export const MapPane = memo(function MapPane({ stage, structures, signals, ties,
   }, [structures, stage]);
   const litIds = useMemo(() => (subjectRecords.length ? new Set(subjectRecords) : null), [subjectRecords]);
   const previewIds = useMemo(() => (lit.length ? new Set(lit) : null), [lit]);
-  const toneOf = useCallback((id: string) => places.recordTone.get(id), [places]);
-  const topicOf = useCallback((id: string) => places.recordTopic.get(id), [places]);
+  const { toneOf, topicOf } = useMemo(() => recordTopicLookups(graph, ties.index, places), [graph, ties.index, places]);
   const insets: Insets = useMemo(() => ({ top: 12, left: 16, bottom: 24, right: 16 }), []);
   const onTreeHover = useCallback((id: string | null) => onPoint(id ? statementFor(ties, id) : null, id ?? undefined), [onPoint, ties]);
   const onTrace = useCallback((id: string) => navigate({ view: "map", goal, node: id, trace: "rests" }), [goal]);

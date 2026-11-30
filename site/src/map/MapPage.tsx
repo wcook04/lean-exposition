@@ -384,7 +384,7 @@ export function MapPage({ route }: { route: MapRoute }) {
     if (route.lens) chooseAccount(route.lens);
   }, [route.lens]);
 
-  const { toneOf, topicOf } = useRecordTones(route.lens as Stage | undefined);
+  const { toneOf, topicOf } = useRecordTones(graph, route.lens as Stage | undefined);
   const changeLens = (stage: Stage | undefined) => go({ lens: stage, goal: undefined, edge: undefined }, true);
   const changeGoal = (id: string) => go({ goal: id, node: undefined, edge: undefined, trace: undefined });
   const collapse = () => {

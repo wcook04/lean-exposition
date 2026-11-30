@@ -227,7 +227,12 @@ interface AuthoredRecord {
 /** The folder also holds the dictionary, the theorem's clauses, plain names, per-paper ties and reference tables. */
 const NOT_A_BATCH = /^(dictionary|main-theorem|names|ties-.*|references-.*|phrases-.*)\.json$/;
 
-export function recordIndex(dir = ALIGNMENT): Record<string, { short: string; lean: number; relations: string[]; levels: Record<string, string>; graphTitle?: string }> {
+interface NumberedResult {
+  tie?: string;
+  lean?: string[];
+}
+
+export function recordIndex(dir = ALIGNMENT): Record<string, { short: string; lean: number; relations: string[]; levels: Record<string, string>; graphTitle?: string; result?: NumberedResult }> {
   const out: ReturnType<typeof recordIndex> = {};
   if (!existsSync(resolve(dir))) return out;
   const names = readdirSync(resolve(dir)).sort();
@@ -249,6 +254,9 @@ export function recordIndex(dir = ALIGNMENT): Record<string, { short: string; le
   // alignment gives one and no batch file titles the record: a card never shows a raw name
   // where plain words exist.
   const namesPath = resolve(dir, "names.json");
+  const graphPath = resolve(dir, "../evidence-graph.json");
+  let graphRecordIds: Set<string> | undefined;
+  const graphIds = () => graphRecordIds ??= new Set((JSON.parse(readFileSync(graphPath, "utf8")) as { nodes: { id: string }[] }).nodes.map(({ id }) => id));
   if (existsSync(namesPath)) {
     const { names: plain, record_titles: titles } = JSON.parse(readFileSync(namesPath, "utf8")) as {
       names: Record<string, string>; record_titles?: Record<string, string>;
@@ -258,8 +266,7 @@ export function recordIndex(dir = ALIGNMENT): Record<string, { short: string; le
       if (!out[id]) out[id] = { short: title, lean: 0, relations: [], levels: {} };
     }
     if (titles && Object.keys(titles).length) {
-      const graph = JSON.parse(readFileSync(resolve(dir, "../evidence-graph.json"), "utf8")) as { nodes: { id: string }[] };
-      const ids = new Set(graph.nodes.map(({ id }) => id));
+      const ids = graphIds();
       for (const [id, title] of Object.entries(titles)) {
         if (!ids.has(id)) throw new Error(`${namesPath}: no graph record ${id}`);
         if (typeof title !== "string" || !title || title.trim() !== title || /[\r\n]/.test(title)) {
@@ -267,6 +274,18 @@ export function recordIndex(dir = ALIGNMENT): Record<string, { short: string; le
         }
         out[id] = { ...(out[id] ?? { short: "", lean: 0, relations: [], levels: {} }), graphTitle: title };
       }
+    }
+  }
+  const resultsPath = resolve(dir, "results.json");
+  const instancePath = resolve(dir, "../instance.json");
+  if (existsSync(resultsPath) && existsSync(instancePath) && existsSync(graphPath)) {
+    const { id: paper } = JSON.parse(readFileSync(instancePath, "utf8")) as { id: string };
+    const { results } = JSON.parse(readFileSync(resultsPath, "utf8")) as { results: Record<string, NumberedResult> };
+    const ids = graphIds();
+    for (const [address, { tie, lean }] of Object.entries(results ?? {})) {
+      const id = `${paper}.${address}`;
+      if (!ids.has(id) || (!tie && !lean?.length)) continue;
+      out[id] = { ...(out[id] ?? { short: "", lean: 0, relations: [], levels: {} }), result: { tie, lean } };
     }
   }
   // Statements added paper by paper count towards their records' levels.
@@ -286,7 +305,7 @@ function recordIndexModule(): Plugin {
     load(resolved) {
       if (resolved !== `\0${id}`) return null;
       const compact = Object.fromEntries(Object.entries(recordIndex()).map(([id, line]) => [
-        id, line.graphTitle || line.lean || line.relations.length || Object.keys(line.levels).length ? line : line.short,
+        id, line.graphTitle || line.result || line.lean || line.relations.length || Object.keys(line.levels).length ? line : line.short,
       ]));
       // Large editions have tens of thousands of title-only entries. Parse the
       // index as JSON instead of compiling each entry into JavaScript.

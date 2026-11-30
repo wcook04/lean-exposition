@@ -25,10 +25,15 @@ it("keeps an argument title separate from its numbered record label", () => {
   try {
     mkdirSync(alignment);
     writeFileSync(join(root, "evidence-graph.json"), JSON.stringify({ nodes: [{ id: "paper.lemma-2" }] }));
+    writeFileSync(join(root, "instance.json"), JSON.stringify({ id: "paper" }));
+    const result = { tie: "finite-expansion", lean: ["Paper.Fourier.finiteExpansion"] };
+    writeFileSync(join(alignment, "results.json"), JSON.stringify({ results: { "lemma-2": result, "unmapped-lemma": result } }));
     writeFileSync(join(alignment, "m1.json"), JSON.stringify({ records: { "paper.lemma-2": { short: "Lemma 2" } } }));
     const names = join(alignment, "names.json");
     writeFileSync(names, JSON.stringify({ names: {}, record_titles: { "paper.lemma-2": "Finite Fourier expansion" } }));
-    expect(recordIndex(alignment)["paper.lemma-2"]).toMatchObject({ short: "Lemma 2", graphTitle: "Finite Fourier expansion" });
+    const index = recordIndex(alignment);
+    expect(index["paper.lemma-2"]).toMatchObject({ short: "Lemma 2", graphTitle: "Finite Fourier expansion", result });
+    expect(index["paper.unmapped-lemma"]).toBeUndefined();
     writeFileSync(names, JSON.stringify({ names: {}, record_titles: { "paper.wrong": "Finite Fourier expansion" } }));
     expect(() => recordIndex(alignment)).toThrow("no graph record paper.wrong");
   } finally {

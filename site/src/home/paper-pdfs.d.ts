@@ -21,6 +21,8 @@ declare module "virtual:record-index" {
     short: string;
     /** An authored argument-card title keyed by the graph's original record ID. */
     graphTitle?: string;
+    /** Canonical passage and Lean declarations from the paper's numbered-result table. */
+    result?: { tie?: string; lean?: string[] };
     /** How many Lean declarations are linked to the record. */
     lean: number;
     /** How those declarations relate to the record: "states", "part" and so on, each once. */

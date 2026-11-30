@@ -18,7 +18,7 @@
 // routed every frame, and one animation clock for cards, connectors and camera.
 // Camera input: d3-zoom. Screen-space parts (edge chips, notes) live in ./canvas.
 
-import { toneNumber } from "./topicTone";
+import { cardLeanNames, toneNumber } from "./topicTone";
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { select } from "d3-selection";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from "d3-zoom";
@@ -226,14 +226,6 @@ function guessHeight(node: ArgNode, isRoot: boolean, compact: boolean): number {
  * and its row gaps; a tall map grows its tiles' width. Null when there is nothing worth filling.
  */
 const DENSE_ZOOM_FLOOR = 0.06;
-
-/** A title cut so short that less than three quarters of its first word is left. */
-function chipped(label: string, fit: { fits?: boolean; short?: string }): boolean {
-  if (fit.fits !== false || !fit.short) return false;
-  const first = label.trim().split(/\s+/)[0] ?? "";
-  const kept = fit.short.replace(/…$/, "").trim().split(/\s+/)[0] ?? "";
-  return first.length > 0 && kept.length < Math.ceil(first.length * 0.75);
-}
 
 export function fillRoom(l: Layout, vp: { width: number; height: number } | null, gapsOnly = false): { dw: number; dh: number; gap: number } | null {
   if (!vp || vp.width < 200 || vp.height < 150 || l.boxes.size < 3) return null;
@@ -589,17 +581,25 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout, built.skeleton, props.toneOf, props.topicOf]);
-  /** The topic label over the card under the pointer, in the wrap's coordinates. */
-  const [topicTip, setTopicTip] = useState<{ x: number; y: number; text: string; tone: string } | null>(null);
-  const topicTipRef = useRef(topicTip);
-  topicTipRef.current = topicTip;
-  const showTopicTip = (lid: string, el: HTMLElement) => {
-    const t = toneOfCard.get(lid);
+  const [cardTip, setCardTip] = useState<{ lid: string; x: number; y: number; width: number; below: boolean; title: string; label?: string; topic?: string; tone?: string; names: readonly string[] } | null>(null);
+  const cardTipRef = useRef(cardTip);
+  cardTipRef.current = cardTip;
+  const showCardTip = (lid: string, el: HTMLElement) => {
     const wrap = wrapRef.current;
-    if (!t?.topic || !wrap) return setTopicTip(null);
+    const id = recordOf(lid);
+    const node = fullGraph.nodes.get(id);
+    if (!wrap || !node) return;
+    const t = toneOfCard.get(lid);
+    const title = graphRecordTitle(id) ?? tileTitle(id, node.label);
+    const label = node.kind !== "declaration" ? node.label.split(":", 1)[0] : undefined;
     const r = el.getBoundingClientRect();
     const w = wrap.getBoundingClientRect();
-    setTopicTip({ x: r.left - w.left + r.width / 2, y: r.top - w.top, text: t.own ? t.topic : `Serves: ${t.topic}`, tone: t.tone });
+    const width = Math.max(0, Math.min(420, w.width - 16));
+    const x = Math.max(width / 2 + 8, Math.min(w.width - width / 2 - 8, r.left - w.left + r.width / 2));
+    const below = r.top - w.top < Math.min(135, w.height / 2);
+    setCardTip({ lid, x, y: (below ? r.bottom : r.top) - w.top, width, below, title,
+      label: label === title ? undefined : label, topic: t?.topic && (t.own ? t.topic : `Serves: ${t.topic}`),
+      tone: t?.tone, names: cardLeanNames(fullGraph, id) });
   };
   /** For each assumption, the drawn cards that carry it as a tag. */
   const tagHolders = useMemo(() => {
@@ -742,11 +742,10 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       const plate = kind === "root" && !denseRef.current ? fitPlate(m.t, rect.w, rect.h, k, statementH.current) : null;
       const fit = plate ?? fitTitle(m.t, rect.w, rect.h, k, kind, fitBox, section, dense ? DENSE_TITLE_SIZES : undefined);
       const statement = plate?.statement ?? false;
-      // A title cut inside the first quarter of its first word (a crowded fill map, or the overview
-      // zoomed out past reading size) reads as noise: the tile hides its title,
-      // and hovering it shows the card.
+      // Tiles that can hold words show their fitted title. At far overview scales a tile
+      // becomes a topic chip and keeps its title and Lean names available on hover.
       if (dense && kind === "root") el.toggleAttribute("data-title-only", rect.h * k < 44);
-      if (dense && kind !== "root") el.toggleAttribute("data-chip", chipped(label, fit) || rect.w * k < 48 || rect.h * k < 16);
+      if (dense && kind !== "root") el.toggleAttribute("data-chip", rect.w * k < 48 || rect.h * k < 16);
       if (fit.short || label !== el.dataset.full) shortened.current.add(lid);
       else shortened.current.delete(lid);
       const key = `${fit.size}|${fit.lines}|${statement}|${fit.short ?? ""}`;
@@ -1864,7 +1863,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         const scaleChanged = t.k !== viewRef.current.k;
         viewRef.current = { x: t.x, y: t.y, k: t.k };
         world.style.transform = `translate(${t.x}px, ${t.y}px) scale(${t.k})`;
-        if (topicTipRef.current) setTopicTip(null);
+        if (cardTipRef.current) setCardTip(null);
         // While the camera travels on its own, the representation is the one it lands in: a move
         // that passes through tile scale never flips cards to tiles and back (two images crossfading).
         const now = performance.now();
@@ -2492,13 +2491,18 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         setHover(null);
         setHoverEdge(null);
         setHoverTag(null);
+        setCardTip(null);
         showCaption("");
         onHover?.(null);
       }}
     >
-      {topicTip && (
-        <div className="tree__topic-tip" style={{ left: topicTip.x, top: topicTip.y, ["--card-tone" as string]: topicTip.tone }} aria-hidden="true">
-          {topicTip.text}
+      {cardTip && (
+        <div id={`${uid}-card-tip`} role="tooltip" className="tree__card-tip" data-below={cardTip.below || undefined}
+          style={{ left: cardTip.x, top: cardTip.y, width: cardTip.width, ["--card-tone" as string]: cardTip.tone }}>
+          {cardTip.label && <span className="tree__card-tip-label">{cardTip.label}</span>}
+          <strong>{cardTip.title}</strong>
+          {cardTip.topic && <span className="tree__card-tip-topic">{cardTip.topic}</span>}
+          {cardTip.names.map((name) => <code key={name}><LeanName name={name} /></code>)}
         </div>
       )}
       <div ref={worldRef} className="tree__world" style={{ width: Math.max(1, bounds.x1), height: Math.max(1, bounds.y1) }}>
@@ -2658,7 +2662,6 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
               style={{ ["--card-tone" as string]: dense ? toneOfCard.get(lid)?.tone : undefined, width: layout.boxes.get(lid)?.w ?? shown.current.get(lid)?.rect.w ?? 176, height: dense ? layout.boxes.get(lid)?.h : undefined, ["--rank" as string]: layout.rank.get(lid) ?? 0, ["--enter-i" as string]: enterOrder.get(lid) ?? 0 }}
               role="group"
               aria-label={`${fullTitle}, ${kindName(node.kind)}${clone ? `, drawn once under each of the ${usedBy} steps that use it` : ""}${mark ? `, ${markWords(mark)}` : lean ? ", linked to Lean" : ""}`}
-              title={clone ? fullTitle : undefined}
               onClick={(event) => {
                 if ((event.target as Element).closest?.(".card__inputs, .card__usedby, .tag, a")) return;
                 walkLid.current = lid;
@@ -2668,16 +2671,23 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
               onFocus={(event) => {
                 setFocusId(lid);
                 // A click also focuses the card; only the keyboard's focus names it, because a pointer that left must take the name with it.
-                if ((event.target as HTMLElement).matches?.(":focus-visible")) captionTile(lid);
+                if ((event.target as HTMLElement).matches?.(":focus-visible")) {
+                  captionTile(lid);
+                  showCardTip(lid, event.currentTarget);
+                }
               }}
-              onBlur={() => showCaption("")}
+              onBlur={() => {
+                showCaption("");
+                setCardTip(null);
+              }}
+              onKeyDownCapture={(event) => { if (event.key === "Escape") setCardTip(null); }}
               onPointerEnter={(event) => {
                 setHovered(lid);
-                if (dense) showTopicTip(lid, event.currentTarget);
+                showCardTip(lid, event.currentTarget);
               }}
               onPointerLeave={() => {
                 setHovered(null);
-                setTopicTip(null);
+                setCardTip(null);
               }}
             >
               <div className="card__full">
@@ -2692,6 +2702,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
                   tabIndex={tab}
                   aria-pressed={id === selected}
                   aria-label={`Open ${fullTitle}`}
+                  aria-describedby={cardTip?.lid === lid ? `${uid}-card-tip` : undefined}
                 >
                   <span className={`card__title${tileLean ? " lean" : ""}`}>{tileLean ? <LeanName name={node.label} /> : node.kind === "declaration" ? tile : fullTitle}</span>
                   {node.status === "open" && <span className="card__status"> (unresolved)</span>}
