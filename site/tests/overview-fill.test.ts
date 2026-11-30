@@ -18,7 +18,7 @@ describe("overview tiles sized to their canvas", () => {
 
   it("opens at the smallest scale that keeps the gaps readable, and fills the canvas's width", () => {
     const plan = planOverview(span, { width: 655, height: 641 }, DENSE_TILE, 5);
-    expect(plan.k).toBeGreaterThanOrEqual(0.5);
+    expect(plan.k).toBeGreaterThanOrEqual(0.4);
     expect(plan.k).toBeLessThanOrEqual(1);
     // The widest rank's tiles take the width the gaps leave: within a few pixels of the canvas.
     const lanes = span.W0 - span.slopeW * span.w0;

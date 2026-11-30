@@ -2,8 +2,9 @@
 // scale it opens at, every tile shows its complete title at one shared size. The drawing's gaps and
 // line lanes are world-sized while words are screen-sized (tree.css divides font sizes and strokes by
 // the camera's scale), so the map opens at the smallest scale that keeps its gaps readable, and the
-// tiles take everything else: the widest rank's tiles share the canvas's width, every rank is only as
-// tall as its own titles need, and what height is left opens the gaps between ranks. A word wider
+// tiles take everything else: the widest rank's tiles share the canvas's width, a rank of fewer tiles
+// may widen them (the caller tries smaller stretches until the aligned drawing fits), every rank is
+// only as tall as its own titles need, and what height is left opens the gaps between ranks. A word wider
 // than its tile can only be cut; the size chosen cuts as few titles as possible. Only when even the
 // smallest size cannot be read does the map fall back to colour chips (CHIP_W, CHIP_H in
 // representation.ts).
@@ -15,11 +16,11 @@ export const FILL_W_MIN = 64;
 export const FILL_W_MAX = 260;
 /** The gaps a fitted overview keeps on screen: between tiles in a row, and on average between rows. */
 const GAP_X = 4;
-const GAP_Y = 11;
+const GAP_Y = 10;
 /** A row gap grows to at most this much (screen pixels); past that the drawing is centred instead. */
 const GAP_MAX = 56;
 /** The main result's plate on screen: its title and the "Main result" line. */
-const PLATE_H = 66;
+const PLATE_H = 58;
 
 /** One rank of the trial layout: how many tiles it has, and their titles. */
 export interface OverviewRank {
@@ -85,7 +86,7 @@ export function tileHeightFor(titles: readonly MeasuredTitle[], size: number, wi
  * tall. `rail` is the coloured bar a toned tile's words start after. `widthScale` narrows every rank's
  * tiles, for a second pass when the laid-out drawing came out wider than planned.
  */
-export function planOverview(span: OverviewSpan, vp: { width: number; height: number }, box: TileBox, rail: number, widthScale = 1): OverviewPlan {
+export function planOverview(span: OverviewSpan, vp: { width: number; height: number }, box: TileBox, rail: number, widthScale = 1, stretch = 1): OverviewPlan {
   const { w0, h0, rootH0, W0, H0, slopeW, sepX, ranks } = span;
   const table = DENSE_TITLE_SIZES.card;
   const n = ranks.length;
@@ -95,20 +96,24 @@ export function planOverview(span: OverviewSpan, vp: { width: number; height: nu
   const lanesH = Math.max(0, H0 - n * h0 - rootH0);
   const rowGap = n > 0 ? lanesH / n : lanesH;
   const k = Math.min(1, Math.max(0.25, GAP_X / Math.max(1, sepX), n > 0 ? GAP_Y / Math.max(1, rowGap) : 0));
-  // On screen: the widest rank's tiles share the width its gaps leave, and every rank's tiles match
-  // them, so the drawing keeps the width it was planned at however the ranks align.
+  // On screen: the widest rank's tiles share the width its gaps leave; a rank of fewer tiles widens
+  // them by up to `stretch`, never past what the canvas holds for that rank.
   const unit = Math.max(FILL_W_MIN, Math.min(FILL_W_MAX, ((vp.width - k * lanesW) / slope) * widthScale));
-  const widths = ranks.map(() => unit);
-  const line = unit - 2 * box.border - 2 * box.padX - rail;
+  const most = Math.max(1, ...ranks.map((r) => r.tiles));
+  const widths = ranks.map((r) => {
+    const room = (vp.width - k * lanesW * (r.tiles / most)) / Math.max(1, r.tiles);
+    return Math.max(unit, Math.min(FILL_W_MAX, room * 0.9, unit * Math.min(stretch, most / Math.max(1, r.tiles))));
+  });
+  const lines = widths.map((w) => w - 2 * box.border - 2 * box.padX - rail);
   const fixed = k * lanesH + PLATE_H;
   const pads = 2 * box.border + box.padTop + box.padBottom;
   /** Each rank's height at `size`, and how many titles would still be cut (a word wider than the line). */
   const heightsAt = (size: number, kick: boolean) => {
     let cut = 0;
-    const hs = ranks.map((r) => {
+    const hs = ranks.map((r, i) => {
       let most = 1;
       for (const t of r.titles) {
-        const n = wrapLines(t, size, line);
+        const n = wrapLines(t, size, lines[i]);
         if (Number.isFinite(n)) most = Math.max(most, n);
         else cut++;
       }

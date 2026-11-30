@@ -604,8 +604,8 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         return { tiles: texts.length, titles: texts.map((t) => measureLabel(t.tile, t.lean ? "lean" : "card")), kicker: texts.some((t) => !!t.kicker) };
       });
       const spanIn = { w0, h0, rootH0, W0: first.W, H0: first.H, slopeW: (wider.W - first.W) / Math.max(1, Math.round(w0 * 1.5) - w0), sepX: metrics.sepCard, ranks };
-      const apply = (scale: number) => {
-        overview = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, scale);
+      const apply = (scale: number, stretch: number) => {
+        overview = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, scale, stretch);
         const o = overview;
         rankOf = ranksOf;
         rankSize = new Map(order.map((r, i) => [r, { w: Math.round(o.widths[i]), h: Math.round(o.heights[i]) }]));
@@ -614,9 +614,14 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         return span(layout).W * o.k;
       };
       // The layout aligns each rank under the ranks it serves, so a widened rank can push the drawing
-      // past the canvas: then every rank narrows by that much, once.
-      const drawn = apply(1);
-      if (drawn > canvas.width * 1.02) apply(Math.max(0.5, canvas.width / drawn));
+      // past the canvas: the widening is tried smaller until the drawing fits, and only then do all
+      // ranks narrow together.
+      let drawn = Infinity;
+      for (const stretch of [2.4, 1.6, 1.2, 1]) {
+        drawn = apply(1, stretch);
+        if (drawn <= canvas.width * 1.02) break;
+      }
+      if (drawn > canvas.width * 1.02) apply(Math.max(0.5, canvas.width / drawn), 1);
     }
     const room = !overview && canvas && props.fill === "gaps" && !layout.balanced ? fillRoom(layout, canvas, true) : null;
     if (room) {
