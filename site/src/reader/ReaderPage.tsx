@@ -24,6 +24,7 @@ import { arrivedBy, entryKey, namePlace, onLeave, readEntry, writeEntry } from "
 import { mainGoal, sectionLabel } from "../map/TheoremPlate";
 import { paperAlignmentResource, shortTitle } from "../compare/useAlignment";
 import { graphRecordTitle } from "../compare/useAlignment";
+import { declTitle } from "../model/declTitle";
 import { code, lazyCode } from "../app/code";
 import { adaptedDisclosureHtml, loadDocument, useDocument, type LoadedDocument } from "./documents";
 import { PaperBody, type BodyHandle, type Links } from "./page/PaperBody";
@@ -469,8 +470,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
   const [graphPick, setGraphPick] = useState<GraphInspection | null>(null);
   const graphPickRef = useRef(graphPick);
   graphPickRef.current = graphPick;
-  /** What the pane showed before each card chosen in its graph: Back steps through them to the selection. */
-  const pickTrail = useRef<(GraphInspection | null)[]>([]);
+  /** What the pane showed before each card chosen in its graph, and its name: Back steps through them to the selection. */
+  const pickTrail = useRef<{ pick: GraphInspection | null; title?: string }[]>([]);
   useEffect(() => {
     if (!graphPick) pickTrail.current = [];
   }, [graphPick]);
@@ -1878,6 +1879,19 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     [go, ties, landSlice, nextOpened],
   );
 
+  /** The name of what the pane shows: a card chosen in its graph, else the selected or followed statement. */
+  const paneTitle = (pick: GraphInspection | null): string | undefined => {
+    const recordName = (record: string) => graphRecordTitle(record) ?? shortTitle(record, graph.nodes.get(record)?.label ?? record);
+    if (pick?.decl) return declTitle(alignment, pick.decl.name) ?? pick.decl.name.slice(pick.decl.name.lastIndexOf(".") + 1);
+    if (pick?.record) return recordName(pick.record);
+    const t = pinRef.current?.tie ?? signals.shownTie.get()?.tie ?? null;
+    if (t === null || !ties.index.ties[t]) return undefined;
+    const record = ties.index.ties[t].record;
+    return (isPhraseLayer(ties) && phraseTitle(ties, t)) || (record ? recordName(record) : undefined);
+  };
+  const paneTitleRef = useRef(paneTitle);
+  paneTitleRef.current = paneTitle;
+
   /**
    * A card or name chosen among a selection's neighbours in the graph (what it uses, what uses it):
    * the pane turns to it and the paper stays where it is, with no history entry. The place before
@@ -1915,7 +1929,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       }
       // A passage of the typeset text is no destination in the PDF.
       const target = inspectionTarget(statement, (t) => ties.index.ties[t].at, decl || pdfOn ? null : firstPassageFor(structure, [id]));
-      pickTrail.current.push(graphPickRef.current);
+      pickTrail.current.push({ pick: graphPickRef.current, title: paneTitleRef.current(graphPickRef.current) });
       setGraphPick(decl ? { decl, target } : { record: id, target });
       setSheetCollapsed(false);
     },
@@ -1930,22 +1944,13 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
 
   /** Back: the pane shows what it showed before the last card chosen in its graph, down to the selection itself. */
   const backFromGraph = useCallback(() => {
-    const previous = pickTrail.current.pop() ?? null;
+    const previous = pickTrail.current.pop()?.pick ?? null;
     if (!previous) graphOrigin.current = null;
     setGraphPick(previous);
     setSheetCollapsed(false);
   }, []);
-  /** The name of what Back returns to, when the reader has one. */
-  const backTitle = (() => {
-    if (!graphPick) return undefined;
-    const previous = pickTrail.current[pickTrail.current.length - 1] ?? null;
-    if (previous?.decl) return previous.decl.name.slice(previous.decl.name.lastIndexOf(".") + 1);
-    if (previous?.record) return graphRecordTitle(previous.record) ?? shortTitle(previous.record, graph.nodes.get(previous.record)?.label ?? previous.record);
-    const t = pin?.tie ?? signals.shownTie.get()?.tie ?? null;
-    if (t === null) return undefined;
-    const record = ties.index.ties[t]?.record;
-    return (isPhraseLayer(ties) && phraseTitle(ties, t)) || (record ? graphRecordTitle(record) ?? shortTitle(record, graph.nodes.get(record)?.label ?? record) : undefined);
-  })();
+  /** The name of what Back returns to, recorded when the pane left it. */
+  const backTitle = graphPick ? pickTrail.current[pickTrail.current.length - 1]?.title : undefined;
 
   /** Go to passage: the paper follows the graph selection's mapped passage, as one history entry. */
   const goToGraphPick = () => {
