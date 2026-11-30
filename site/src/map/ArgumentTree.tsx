@@ -607,24 +607,45 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         return { tiles: texts.length, titles: texts.map((t) => measureLabel(t.tile, t.lean ? "lean" : "card")), kicker: texts.some((t) => !!t.kicker) };
       });
       const spanIn = { w0, h0, rootH0, W0: first.W, H0: first.H, slopeW: (wider.W - first.W) / Math.max(1, Math.round(w0 * 1.5) - w0), sepX: metrics.sepCard, ranks };
-      const apply = (scale: number, stretch: number) => {
-        overview = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, scale, stretch);
-        const o = overview;
+      const titlesOf = new Map(order.map((r, i) => [r, ranks[i]]));
+      // Lay out one widening of the sparse ranks, and count the titles it shows whole at the scale it
+      // will actually open at (the camera fits the aligned drawing, which may be wider than planned).
+      const attempt = (stretch: number) => {
+        const o = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, 1, stretch);
+        const sizes = new Map(order.map((r, i) => [r, { w: Math.round(o.widths[i]), h: Math.round(o.heights[i]) }]));
         rankOf = ranksOf;
-        rankSize = new Map(order.map((r, i) => [r, { w: Math.round(o.widths[i]), h: Math.round(o.heights[i]) }]));
+        rankSize = sizes;
         plate = { w: Math.round(o.rootW), h: Math.round(o.rootH) };
-        ({ layout, plan } = run(size, { ...metrics, gapMin: metrics.gapMin + o.gap }));
-        return span(layout).W * o.k;
+        const result = run(size, { ...metrics, gapMin: metrics.gapMin + o.gap });
+        const b = span(result.layout);
+        const k = Math.min(1.15, canvas.width / b.W, canvas.height / b.H);
+        const table = DENSE_TITLE_SIZES.card;
+        let whole = 0;
+        let shared = 0;
+        for (const [r, tile] of sizes) {
+          const rank = titlesOf.get(r)!;
+          const line = tile.w * k - 2 * DENSE_TILE.border - 2 * DENSE_TILE.padX - DENSE_RAIL;
+          const room = tile.h * k - 2 * DENSE_TILE.border - DENSE_TILE.padTop - DENSE_TILE.padBottom - (o.kickers && rank.kicker ? KICKER_LINE : 0);
+          for (const t of rank.titles) {
+            const fits = (px: number) => wrapLines(t, px, line) * px * table.lineH <= room + 0.5;
+            if (fits(o.size)) shared++;
+            if (fits(o.size) || fits(OVERFLOW_MIN)) whole++;
+          }
+        }
+        return { o, sizes, plate: plate!, result, whole, shared };
       };
-      // The layout aligns each rank under the ranks it serves, so a widened rank can push the drawing
-      // past the canvas: the widening is tried smaller until the drawing fits, and only then do all
-      // ranks narrow together.
-      let drawn = Infinity;
-      for (const stretch of [2.4, 1.6, 1.2, 1]) {
-        drawn = apply(1, stretch);
-        if (drawn <= canvas.width * 1.02) break;
+      // A large map tries only its plain layout: each attempt is a whole layout.
+      const tries = cards.length > 120 ? [1] : [2.4, 1.6, 1.2, 1];
+      let pick: ReturnType<typeof attempt> | null = null;
+      for (const stretch of tries) {
+        const a = attempt(stretch);
+        if (!pick || a.whole > pick.whole || (a.whole === pick.whole && a.shared > pick.shared)) pick = a;
+        if (a.whole === cards.length && a.shared === cards.length) break;
       }
-      if (drawn > canvas.width * 1.02) apply(Math.max(0.5, canvas.width / drawn), 1);
+      overview = pick!.o;
+      rankSize = pick!.sizes;
+      plate = pick!.plate;
+      ({ layout, plan } = pick!.result);
     }
     const room = !overview && canvas && props.fill === "gaps" && !layout.balanced ? fillRoom(layout, canvas, true) : null;
     if (room) {
