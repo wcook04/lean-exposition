@@ -54,7 +54,7 @@
    "name": "",
    "lines": [
     1,
-    2108
+    2126
    ],
    "source_commit": "0a556ace755b1d2f7e94797267e2b1f9781dfec3",
    "topics": [
@@ -5961,8 +5961,8 @@
   },
   {
    "id": "r5-reference-relative-comparison-overview",
-   "from": "Dividing out the growing reference amplitude in (2.15) lets us control the wave’s direction.",
-   "to": "Dividing out the growing reference amplitude in (2.15) lets us control the wave’s direction.",
+   "from": "For the amplitude, the reference propagator becomes bounded in the coordinates (2.15), where the large gain has been divided out and the direction can be estimated separately.",
+   "to": "For the amplitude, the reference propagator becomes bounded in the coordinates (2.15), where the large gain has been divided out and the direction can be estimated separately.",
    "role": "statement",
    "topic": "amplification",
    "status": "new",
@@ -38248,8 +38248,8 @@
   },
   {
    "id": "e03-r2-aux-transverse-time-bound",
-   "from": "bounds its time derivatives in $\\mathcal J_q$ by $C_q\\mu^{a_q}$ times $\\mathcal J_q(f)$",
-   "to": "bounds its time derivatives in $\\mathcal J_q$ by $C_q\\mu^{a_q}$ times $\\mathcal J_q(f)$",
+   "from": "to bound their time derivatives in $\\mathcal J_q$ by $C_q\\mu^{a_q}$ times $\\mathcal J_q(f)$.",
+   "to": "to bound their time derivatives in $\\mathcal J_q$ by $C_q\\mu^{a_q}$ times $\\mathcal J_q(f)$.",
    "role": "derivation",
    "topic": "auxiliary-smoothness",
    "status": "new",
@@ -38385,8 +38385,8 @@
   },
   {
    "id": "e03-aux-hierarchy-time-lift",
-   "from": "This proves the induction bound and <span class=\"upright\">(M.5.34)</span>–<span class=\"upright\">(M.5.36)</span> in the time norms, with $C_q\\mu^{a_q}$ in place of $\\mathsf D^C$.",
-   "to": "This proves the induction bound and <span class=\"upright\">(M.5.34)</span>–<span class=\"upright\">(M.5.36)</span> in the time norms, with $C_q\\mu^{a_q}$ in place of $\\mathsf D^C$.",
+   "from": "and proves <span class=\"upright\">(M.5.34)</span>–<span class=\"upright\">(M.5.36)</span> in the time norms, with $C_q\\mu^{a_q}$ in place of $\\mathsf D^C$.",
+   "to": "and proves <span class=\"upright\">(M.5.34)</span>–<span class=\"upright\">(M.5.36)</span> in the time norms, with $C_q\\mu^{a_q}$ in place of $\\mathsf D^C$.",
    "role": "derivation",
    "topic": "auxiliary-smoothness",
    "status": "new",

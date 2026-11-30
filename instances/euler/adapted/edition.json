@@ -14,37 +14,37 @@
   "group_title": "Adapted edition",
   "order": 0,
   "credit": "Adapted by Will Cook with AI assistance from the authors' manuscript.",
-  "credit_note": "Reading edition v10, 30 November 2026.",
+  "credit_note": "Reading edition v11, 30 November 2026.",
   "published": true,
   "pdf": {
    "file": "paper.pdf",
    "name": "adapted-edition-marked.pdf",
    "label": "PDF with change record",
-   "bytes": 875126,
-   "sha256": "6481224917d955023c721bd5945310e71471bc91a0fe4a35f234aa2fb34b6dda"
+   "bytes": 885307,
+   "sha256": "64fc5958b171c749d9a8cb50b1cbdaea1322eb6cdc15452e84b0480447b75a3a"
   },
   "aux_pdf": {
    "file": "aux.pdf",
    "name": "adapted-auxiliary-note-marked.pdf",
    "label": "Auxiliary note with change record",
-   "bytes": 140510,
-   "sha256": "3c7a4f19d1d8ae5482cc78cae5313ed2e495e4a737f573cc6cd47d232ccefbd7"
+   "bytes": 141093,
+   "sha256": "d1450c42b2fcb053b8db9f1022d7aba97619b0b10c565dd6a51b05d65956f754"
   },
   "release": {
-   "version": 10,
+   "version": 11,
    "date": "2026-11-30",
    "notes": [
-    "The introduction follows the amplification of one wave and the later turning of its wave vector that sets up the next stage.",
-    "The proof overview explains how phase transport and localization enter the finite correction, and why the displacement is set to zero at both endpoints.",
-    "The limiting argument identifies the estimates used to pass to the exact solution and obtain smooth convergence away from the origin."
+    "Follow the late coupling cancellation and the shear available at the next launch.",
+    "Separate the low-frequency velocity passed to the next step from the bounds on transported support and residual.",
+    "Track the estimate that persists between launches and the limits that give terminal regularity."
    ]
   },
   "reading_pdf": {
    "file": "reading.pdf",
-   "name": "euler-adapted-v10.pdf",
+   "name": "euler-adapted-v11.pdf",
    "label": "Reading copy",
-   "bytes": 623985,
-   "sha256": "0cce152b4ac9d3c7d8e348302eb9977f9d58e4eb2d3863b814b2062ce5326846"
+   "bytes": 635507,
+   "sha256": "4fa12646e8cde462ed22fd90b3da9ee7d051fc3712b72ac7e9bf2043ee1fbaec"
   },
   "result_comparison": {
    "reading": {
@@ -52,29 +52,29 @@
     "name": "result-comparison.md",
     "label": "Result-by-result comparison",
     "bytes": 110325,
-    "sha256": "2ee283cb12ce58c2f7a7b6ba39ac087c52e0803879310a73157e200b149d93e4"
+    "sha256": "af8286c85241ffde6a0b97322268c6f4c38f91cd23917feb68344cd1f7156e38"
    },
    "data": {
     "file": "result-comparison.json",
     "name": "result-comparison.json",
     "label": "Comparison data",
     "bytes": 139466,
-    "sha256": "c9a52f036ab6c7a71a38beaacf21de943aa3fcb839f226f5185a4d1cfc478f16"
+    "sha256": "711ed456efd4a15bb92b3900c99549ddf2daaf918029324c66fc82c7ec992b11"
    }
   },
   "aux_reading_pdf": {
    "file": "aux-reading.pdf",
-   "name": "euler-adapted-auxiliary-v10.pdf",
+   "name": "euler-adapted-auxiliary-v11.pdf",
    "label": "Auxiliary note",
-   "bytes": 109724,
-   "sha256": "c90b72483226a914cc6a8a1d4c5daea661a716216d16da428c5b43861f821c8c"
+   "bytes": 110341,
+   "sha256": "e04d48119740ef7c916629327e0b33bcc766d7644279d72a3bc8255208184a65"
   },
   "source_overlay": {
    "file": "source-overlay.zip",
-   "name": "euler-adapted-v10-tex.zip",
+   "name": "euler-adapted-v11-tex.zip",
    "label": "TeX revisions against the authors’ source",
-   "bytes": 222647,
-   "sha256": "12e1b59219898b8cc2f426c94758a0ca526f8b61d6dae3c390f2829a4d3bec48"
+   "bytes": 228854,
+   "sha256": "295e73f227e025ba61fde017f9d882081702ad5f21def8cd185e6c1b050b4afd"
   }
  }
 }

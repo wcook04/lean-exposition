@@ -55,7 +55,7 @@
    "name": "",
    "lines": [
     1,
-    2266
+    2282
    ],
    "source_commit": "3858afbe00b23dd8bba13ffa41409310b712723d",
    "topics": [
@@ -3069,8 +3069,8 @@
   },
   {
    "id": "s1-outline-torus-final",
-   "from": "The nonlinear contraction now removes the residual of $u^{\\mathrm a}$. Finally $u_{\\mathrm{per}}(t,x)=L\\,u(L^2t,Lx)$ takes the solution on $\\mathbb T_L^3$ to the unit torus, with blow-up time $T=L^{-2}$.",
-   "to": "The nonlinear contraction now removes the residual of $u^{\\mathrm a}$. Finally $u_{\\mathrm{per}}(t,x)=L\\,u(L^2t,Lx)$ takes the solution on $\\mathbb T_L^3$ to the unit torus, with blow-up time $T=L^{-2}$.",
+   "from": "The nonlinear contraction now removes the residual of $u^{\\mathrm a}$. A third bound in (6.16) keeps the combined cutoff and correction error small relative to the lower blow-up rate. Finally $u_{\\mathrm{per}}(t,x)=L\\,u(L^2t,Lx)$ takes the solution on $\\mathbb T_L^3$ to the unit torus, with blow-up time $T=L^{-2}$.",
+   "to": "The nonlinear contraction now removes the residual of $u^{\\mathrm a}$. A third bound in (6.16) keeps the combined cutoff and correction error small relative to the lower blow-up rate. Finally $u_{\\mathrm{per}}(t,x)=L\\,u(L^2t,Lx)$ takes the solution on $\\mathbb T_L^3$ to the unit torus, with blow-up time $T=L^{-2}$.",
    "role": "explanation",
    "topic": "torus",
    "status": "new",
@@ -3093,8 +3093,8 @@
   },
   {
    "id": "s1-outline-certificate-force",
-   "from": "We introduce one linear constraint for each auxiliary force coefficient.",
-   "to": "We introduce one linear constraint for each auxiliary force coefficient.",
+   "from": "The constraint fixes the free coordinate, and the auxiliary force measures the mismatch in the second equation. If the data depend on a parameter, the original equation holds where that mismatch vanishes.",
+   "to": "The constraint fixes the free coordinate, and the auxiliary force measures the mismatch in the second equation. If the data depend on a parameter, the original equation holds where that mismatch vanishes.",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",
@@ -3132,8 +3132,8 @@
   },
   {
    "id": "s1-background-main-conclusion",
-   "from": "The unforced solutions here come from localizing a recurrent profile.",
-   "to": "The unforced solutions here come from localizing a recurrent profile.",
+   "from": "Theorem 1.1 starts with recurrence and decay as in (1.2)–(1.3). It changes the datum and uses unforced evolution throughout.",
+   "to": "Theorem 1.1 starts with recurrence and decay as in (1.2)–(1.3). It changes the datum and uses unforced evolution throughout.",
    "role": "explanation",
    "topic": "statement",
    "status": "new",
@@ -12492,8 +12492,8 @@
   },
   {
    "id": "ns7-data-s035",
-   "from": "Let $\\Xi_1,\\ldots,\\Xi_n\\in\\mathcal H$ be fields with values in the $3\\times3$ matrices, and for a field $v$ of period $1$ in $\\theta$ with $\\nabla v\\in\\mathcal H$, where $(\\nabla v)_{jk}=\\partial_jv_k$, let $$\\begin{equation}\n\\ell_i(v)=\\langle\\nabla v,\\Xi_i\\rangle_{\\mathcal H}\\quad(1\\le i\\le n),\\qquad\\ell(v)=(\\ell_1(v),\\ldots,\\ell_n(v))\\in\\mathbb R^n.\\tag{7.11}\n\\end{equation}$$ Let $\\bar\\ell:\\mathcal K\\to\\mathbb R^n$ be continuous.",
-   "to": "Let $\\Xi_1,\\ldots,\\Xi_n\\in\\mathcal H$ be fields with values in the $3\\times3$ matrices, and for a field $v$ of period $1$ in $\\theta$ with $\\nabla v\\in\\mathcal H$, where $(\\nabla v)_{jk}=\\partial_jv_k$, let $$\\begin{equation}\n\\ell_i(v)=\\langle\\nabla v,\\Xi_i\\rangle_{\\mathcal H}\\quad(1\\le i\\le n),\\qquad\\ell(v)=(\\ell_1(v),\\ldots,\\ell_n(v))\\in\\mathbb R^n.\\tag{7.11}\n\\end{equation}$$ Let $\\bar\\ell:\\mathcal K\\to\\mathbb R^n$ be continuous.",
+   "from": "Let $\\Xi_1,\\ldots,\\Xi_n\\in\\mathcal H$ be fields with values in the $3\\times3$ matrices, and for a field $v$ of period $1$ in $\\theta$ with $\\nabla v\\in\\mathcal H$, where $(\\nabla v)_{jk}=\\partial_jv_k$, let $$\\begin{equation}\n\\ell_i(v)=\\langle\\nabla v,\\Xi_i\\rangle_{\\mathcal H}\\quad(1\\le i\\le n),\\qquad\\ell(v)=(\\ell_1(v),\\ldots,\\ell_n(v))\\in\\mathbb R^n.\\tag{7.11}\n\\end{equation}$$",
+   "to": "Let $\\Xi_1,\\ldots,\\Xi_n\\in\\mathcal H$ be fields with values in the $3\\times3$ matrices, and for a field $v$ of period $1$ in $\\theta$ with $\\nabla v\\in\\mathcal H$, where $(\\nabla v)_{jk}=\\partial_jv_k$, let $$\\begin{equation}\n\\ell_i(v)=\\langle\\nabla v,\\Xi_i\\rangle_{\\mathcal H}\\quad(1\\le i\\le n),\\qquad\\ell(v)=(\\ell_1(v),\\ldots,\\ell_n(v))\\in\\mathbb R^n.\\tag{7.11}\n\\end{equation}$$",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",
@@ -13673,8 +13673,8 @@
   },
   {
    "id": "ns7-data-s067",
-   "from": "The change in the $j$th coordinate is minus the scalar product of the total forcing vector with the column $d_j^{-1}V_j$. In Proposition 7.10 the linear solve determines $\\beta$ from both $\\alpha$ and a trial quadratic term. The update (7.30) enters that joint fixed-point map.",
-   "to": "The change in the $j$th coordinate is minus the scalar product of the total forcing vector with the column $d_j^{-1}V_j$. In Proposition 7.10 the linear solve determines $\\beta$ from both $\\alpha$ and a trial quadratic term. The update (7.30) enters that joint fixed-point map.",
+   "from": "In Proposition 7.10 the linear solve determines $\\beta$ from both $\\alpha$ and a trial quadratic term. The update (7.30) enters that joint fixed-point map.",
+   "to": "In Proposition 7.10 the linear solve determines $\\beta$ from both $\\alpha$ and a trial quadratic term. The update (7.30) enters that joint fixed-point map.",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",
@@ -25968,8 +25968,8 @@
   },
   {
    "id": "adapted.N6-52.1",
-   "from": "Inside the ball $f_*=0$, so (B.9) depends affinely on the parameter.",
-   "to": "Inside the ball $f_*=0$, so (B.9) depends affinely on the parameter.",
+   "from": "Inside the ball $f_*=0$, and the velocity, reciprocal period, total pressure and forcing coefficients are affine in $\\alpha$.",
+   "to": "Inside the ball $f_*=0$, and the velocity, reciprocal period, total pressure and forcing coefficients are affine in $\\alpha$.",
    "role": "explanation",
    "topic": "certificate",
    "status": "new",
