@@ -50,7 +50,7 @@ describe("LeanBlock's props", () => {
     expect(view.querySelector(".lean-block__proof")).not.toBeNull();
   });
 
-  it("keeps a passage's proof folded and its one annotated reading directly below", async () => {
+  it("puts a passage's one annotated reading above its Lean and keeps the proof folded", async () => {
     const view = await render(
       <DeclView decl={main} module={module} shell={shell} lines={[2, 2]}
         passageNote={<PassageAnnotation text="In `main`, $x$ is the input to `helper`." creditInSources />}
@@ -60,16 +60,16 @@ describe("LeanBlock's props", () => {
     const fold = view.querySelector<HTMLButtonElement>(".lean-fold")!;
     const annotation = view.querySelector<HTMLElement>(".passage-annotation")!;
     const details = view.querySelector<HTMLDetailsElement>(".lean-block__details")!;
+    expect(annotation.nextElementSibling).toBe(code);
     expect(code.nextElementSibling).toBe(fold);
     expect(fold.getAttribute("aria-expanded")).toBe("false");
-    expect(fold.nextElementSibling).toBe(annotation);
+    expect(fold.nextElementSibling).toBe(details);
     const note = annotation.textContent?.trim() ?? "";
     expect(note).toMatch(/^In main,/);
     expect(note).not.toContain("AI-written");
     expect(annotation.querySelector(".phrase-card__label")).toBeNull();
     expect([...annotation.querySelectorAll("code")].map(el => el.textContent)).toEqual(["main", "helper"]);
     expect(annotation.querySelector(".katex")).not.toBeNull();
-    expect(annotation.nextElementSibling).toBe(details);
     expect(details.querySelector(":scope > summary > small.lean-block__credit")?.textContent).toBe("AI-written annotation");
     expect(view.querySelectorAll(".lean-block__credit")).toHaveLength(1);
     expect(details.open).toBe(false);

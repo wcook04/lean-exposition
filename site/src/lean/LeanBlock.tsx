@@ -71,7 +71,7 @@ export interface LeanBlockProps {
   clause?: string;
   /** Shown after the block's actions. */
   below?: ReactNode;
-  /** An edited passage note follows the statement and its folded proof. */
+  /** An edited passage note leads, above the statement and its folded proof. */
   passageNote?: ReactNode;
   /** The statement alone, for a cell of Compare's table: no caveat, proof or actions. */
   bare?: boolean;
@@ -464,7 +464,7 @@ export interface DeclViewProps {
   noTerms?: boolean;
   clause?: string;
   below?: ReactNode;
-  /** An edited passage note follows the statement and its folded proof. */
+  /** An edited passage note leads, above the statement and its folded proof. */
   passageNote?: ReactNode;
   bare?: boolean;
   lines?: LeanBlockProps["lines"];
@@ -620,6 +620,7 @@ export const DeclView = memo(function DeclView({ decl, module, shell, relation, 
   const body = (
     <>
       {!showSources && context}
+      {showSources && passageNote}
       <CodeView code={statement} label={`Statement of ${decl.short}. Tab reaches a name; the arrow keys move between names.`} onRead={read} onOpen={onOpen} lit={isLit} />
       {!showSources && definitions}
       {foldLines > 0 && !bare && (
@@ -634,7 +635,6 @@ export const DeclView = memo(function DeclView({ decl, module, shell, relation, 
       )}
       {showSources ? (
         <>
-          {passageNote}
           <SourcesAndDetails annotated={Boolean(passageNote)}>
             {sourceActions}
             {below}
