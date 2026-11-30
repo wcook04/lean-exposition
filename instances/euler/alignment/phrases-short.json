@@ -7939,6 +7939,17 @@
       "affects_main_result": "no",
       "line": "Does this affect Theorem 1.1? No. The inverse clock is equivalent to the paper’s time rescaling because the rate is positive."
      }
+    },
+    {
+     "name": "TorusEuler.ReferenceComparison.norm_movingAmplitude_bounds",
+     "file": "TorusEuler/GrowingAmplitudePropagator.lean",
+     "relation": "proof",
+     "lines": [
+      235,
+      244
+     ],
+     "fidelity": "different",
+     "fidelity_note": "Propose a specific destination for the question of why the S factor occurs. The theorem proves the two coordinate inequalities; the time-scale definition alone does not. This bound is a prerequisite for the arbitrary-direction propagator estimate in Lemma 2.6."
     }
    ],
    "explanation": {
@@ -20880,6 +20891,12 @@
       "url": null,
       "where": "Section 5.3, equation (5.14)",
       "supports": "The derivative-preserving half-Hölder estimate for the label velocity."
+     },
+     {
+      "ref": "Adapted.S5.eq_5_14",
+      "title": "Companion Lean source: Adapted.S5.eq_5_14",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S5.lean#L955-L1022",
+      "supports": "This estimate retains the same label derivative order on both sides, with $g=(D_aX)^T\\bar f$ as the source. The Hölder norm here is the paper's sum of the supremum norm and the half-Hölder seminorm, at each derivative order and on the whole interval $[0,T]$. Smooth periodic data on the closed slab make these norms finite. The extra source derivative in (5.12) enters only when this Hölder estimate is converted to supremum norms. Time integration in $L=-\\int_0^t g$ contributes at most $T\\le1$ and requires no time derivative of $g$."
      }
     ],
     "grounded": true
@@ -21676,6 +21693,12 @@
       "url": null,
       "where": "Lemma 5.3(i), (5.20); §5.1, (5.1), (5.5)",
       "supports": "The hypotheses and active-interval scope of the transverse estimate."
+     },
+     {
+      "ref": "Adapted.S5.lemma_5_3",
+      "title": "Companion Lean source: Adapted.S5.lemma_5_3",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S5.lean#L389-L507",
+      "supports": "Part (i) applies to profiles smooth only on $[t_0,T]$, with the label--phase compatibility required for periodic evaluation. It permits nonzero launch data and does not require the forcing to have zero phase mean. The launch contribution is therefore $\\gamma(t_0)^{-1}\\|V(t_0)\\|_{[n]}$. The support hypotheses keep the solution within the envelope where the central propagator estimate extends. The zero-start, zero-mean forcing used to construct the later oscillatory corrections is the separate case (ii)."
      }
     ],
     "grounded": true
@@ -22706,6 +22729,17 @@
       "affects_main_result": "no",
       "line": "Does this affect Theorem 1.1? No. The selected mean source includes precisely the averaged nonlinear term and the level-two parent residual. The transverse source is handled separately."
      }
+    },
+    {
+     "name": "TorusEuler.HierarchyOperators.level_two_meanSource",
+     "file": "TorusEuler/HierarchySourceAssembly.lean",
+     "relation": "part",
+     "lines": [
+      267,
+      287
+     ],
+     "fidelity": "different",
+     "fidelity_note": "Add a direct destination for the exact level-two mean loading, including both quadratic contributions and the inherited residual; distinguish the algebraic identity from the subsequent estimate."
     }
    ],
    "explanation": {

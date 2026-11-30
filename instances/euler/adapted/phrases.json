@@ -3693,6 +3693,17 @@
       "affects_main_result": "no",
       "line": "Does this affect Theorem 1.1? No. The inverse-flow substitution proves the stated trajectory evaluation."
      }
+    },
+    {
+     "name": "TorusEuler.hasGradientAt_transportedPhase",
+     "file": "TorusEuler/TransportedPhase.lean",
+     "relation": "part",
+     "lines": [
+      28,
+      34
+     ],
+     "fidelity": "different",
+     "fidelity_note": "L02: The adapted span also states the spatial gradient but currently links only the trajectory substitution. Add the exact gradient declaration, using inverseLabel_spatialDerivative_eq for the inverse-transpose identification."
     }
    ],
    "explanation": {
@@ -6303,6 +6314,17 @@
       "affects_main_result": "no",
       "line": "Does this affect Theorem 1.1? No. The inverse clock is equivalent to the paper’s time rescaling because the rate is positive."
      }
+    },
+    {
+     "name": "TorusEuler.ReferenceComparison.norm_movingAmplitude_bounds",
+     "file": "TorusEuler/GrowingAmplitudePropagator.lean",
+     "relation": "proof",
+     "lines": [
+      235,
+      244
+     ],
+     "fidelity": "different",
+     "fidelity_note": "Propose a specific destination for the question of why the S factor occurs. The theorem proves the two coordinate inequalities; the time-scale definition alone does not. This bound is a prerequisite for the arbitrary-direction propagator estimate in Lemma 2.6."
     }
    ],
    "explanation": {
@@ -15039,6 +15061,12 @@
       "url": null,
       "where": "Section 4.3, equation (4.10) and proof of Theorem 4.2; Appendix A, (A.3)",
       "supports": "Polynomial dependence of the two inverse bounds on parent coefficients."
+     },
+     {
+      "ref": "Adapted.S4.theorem_4_2",
+      "title": "Companion Lean source: Adapted.S4.theorem_4_2",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S4.lean#L124-L232",
+      "supports": "The norms in (4.10) control the coefficient value and its first spatial derivative in $C^{0,1/2}$, uniformly in time. The integrated source $L$ needs only $C_tC_a^{0,1/2}$, and the velocity is bounded in that same norm. The single polynomial $A$ bounds both the endpoint solution operator and the projected inverse $(\\mathbb PK(t))^{-1}\\mathbb P$, uniformly on the closed interval. The endpoint condition fixes $z(0)=z(T)=0$ and selects the otherwise free initial velocity."
      }
     ],
     "grounded": true
@@ -18058,6 +18086,12 @@
       "url": null,
       "where": "Section 5.3, equation (5.14)",
       "supports": "The derivative-preserving half-Hölder estimate for the label velocity."
+     },
+     {
+      "ref": "Adapted.S5.eq_5_14",
+      "title": "Companion Lean source: Adapted.S5.eq_5_14",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S5.lean#L955-L1022",
+      "supports": "This estimate retains the same label derivative order on both sides, with $g=(D_aX)^T\\bar f$ as the source. The Hölder norm here is the paper's sum of the supremum norm and the half-Hölder seminorm, at each derivative order and on the whole interval $[0,T]$. Smooth periodic data on the closed slab make these norms finite. The extra source derivative in (5.12) enters only when this Hölder estimate is converted to supremum norms. Time integration in $L=-\\int_0^t g$ contributes at most $T\\le1$ and requires no time derivative of $g$."
      }
     ],
     "grounded": true
@@ -18757,6 +18791,12 @@
       "url": null,
       "where": "Lemma 5.3(i), (5.20); §5.1, (5.1), (5.5)",
       "supports": "The hypotheses and active-interval scope of the transverse estimate."
+     },
+     {
+      "ref": "Adapted.S5.lemma_5_3",
+      "title": "Companion Lean source: Adapted.S5.lemma_5_3",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S5.lean#L389-L507",
+      "supports": "Part (i) applies to profiles smooth only on $[t_0,T]$, with the label--phase compatibility required for periodic evaluation. It permits nonzero launch data and does not require the forcing to have zero phase mean. The launch contribution is therefore $\\gamma(t_0)^{-1}\\|V(t_0)\\|_{[n]}$. The support hypotheses keep the solution within the envelope where the central propagator estimate extends. The zero-start, zero-mean forcing used to construct the later oscillatory corrections is the separate case (ii)."
      }
     ],
     "grounded": true
@@ -19722,6 +19762,17 @@
       "affects_main_result": "no",
       "line": "Does this affect Theorem 1.1? No. The selected mean source includes precisely the averaged nonlinear term and the level-two parent residual. The transverse source is handled separately."
      }
+    },
+    {
+     "name": "TorusEuler.HierarchyOperators.level_two_meanSource",
+     "file": "TorusEuler/HierarchySourceAssembly.lean",
+     "relation": "part",
+     "lines": [
+      267,
+      287
+     ],
+     "fidelity": "different",
+     "fidelity_note": "Add a direct destination for the exact level-two mean loading, including both quadratic contributions and the inherited residual; distinguish the algebraic identity from the subsequent estimate."
     }
    ],
    "explanation": {
@@ -29968,6 +30019,12 @@
       "url": null,
       "where": "Section 1, local existence discussion; Proposition 8.1; Corollary 8.3",
       "supports": "The paper starts from the classical maximal solution and later identifies its lifespan."
+     },
+     {
+      "ref": "Adapted.S8.proposition_8_1",
+      "title": "Companion Lean source: Adapted.S8.proposition_8_1",
+      "url": "https://github.com/wcook04/proof-reader/blob/d4bdb4346ac39d580d18a7d9d49cfbb764532478/papers/euler/adapted-lean/Adapted/S8.lean#L23-L101",
+      "supports": "For the initial datum selected by this construction, the companion proves existence of a maximal evolution and compares the limit with every such evolution, allowing $T_*\\in(0,\\infty]$. It uses Proposition 8.2 and Corollary 8.3 to show that the constructed solution is already maximal at $T_\\infty$. Uniqueness then identifies any other maximal evolution; a global one would extend it past $T_\\infty$. This proves the wider lifespan statement for these data by a later-result reduction, rather than by a general maximal-existence theorem."
      }
     ],
     "grounded": true

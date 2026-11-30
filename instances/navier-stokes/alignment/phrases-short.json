@@ -2110,6 +2110,17 @@
      "relation": "defines",
      "fidelity": "different",
      "fidelity_note": "The paper requires both velocity and pressure to be periodic; the global solutions excluded by the formal target require only periodic velocity and allow any smooth pressure."
+    },
+    {
+     "name": "Breakdown.Periodic.movingFrameReduction",
+     "file": "Breakdown/Torus/MovingFrame.lean",
+     "relation": "proof",
+     "lines": [
+      175,
+      222
+     ],
+     "fidelity": "different",
+     "fidelity_note": "Bind the existing moving-frame explanation to its actual proof, with initial datum and acceleration signs explicit."
     }
    ]
   },
@@ -2200,7 +2211,18 @@
      "fidelity": "weaker",
      "fidelity_note": "Let $X$ be a real Hilbert space. Let $G(t)$ be a strongly continuous contraction semigroup for $t\\ge0$, with $G(0)=I$. Let $K(\\tau)$ be symmetric bounded bilinear maps, continuous on each pair of arguments for $\\tau>0$, with $G(s)K(\\tau)=K(s+\\tau)$ for $s\\ge0,\\tau>0$ and $\\|K(\\tau)\\|\\le C_K\\tau^{-3/4}$ for $0<\\tau\\le1$, where $C_K\\ge0$. For $\\mu>0$, assume strongly continuous dilations satisfying $D_1=I$, $D_\\mu D_\\eta=D_{\\mu\\eta}$, $\\|D_\\mu x\\|=\\mu^{1/4}\\|x\\|$, $D_\\mu G(\\mu t)=G(t)D_\\mu$ for $t\\ge0$, and $\\mu D_\\mu K(\\mu\\tau)(x,y)=K(\\tau)(D_\\mu x,D_\\mu y)$ for $\\tau>0$. For every $f$ in a dense subset of $X$, require $K(\\tau)(f,\\cdot)$ compact for every $\\tau>0$. Let $\\rho$ be a surjective linear isometry commuting with these operators at all their defined real parameters. Let $w:\\mathbb R\\to X$ be continuous and nonzero somewhere, with $S>0$ and $w(s+S)=\\rho w(s)$. For every $a\\le s$, require the Bochner integral to converge and $w(s)=D_{e^{-(s-a)}}G(1-e^{-(s-a)})w(a)+\\int_a^sD_{e^{-(s-r)}}K(1-e^{-(s-r)})(w(r),w(r))\\,dr$. The application is $X=\\dot H^1_{\\rm div}(\\mathbb R^3)$ and $D_\\mu f(x)=\\sqrt\\mu f(\\sqrt\\mu x)$. For every dense real linear subspace $C\\subset X$ and every $\\varepsilon>0$, the conclusion chooses a datum $u(0)\\in C$ with $\\|u(0)-w(0)\\|<\\varepsilon$ and a continuous mild curve on $[0,1)$. For some $A\\in\\mathbb R$ and $\\kappa>0$, it satisfies $\\|D_{1-t}u(t)-w(-\\log(1-t))\\|\\le A(1-t)^\\kappa$ for every $0\\le t<1$. Here mildness means $u(t)=G(t)u(0)+\\int_0^tK(t-r)(u(r),u(r))\\,dr$, with each Bochner integral convergent. It does not assert smooth physical representatives or one kinetic-energy bound on the full lifespan, and it does not state the two-sided rate in Theorem 1.1."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.theorem_1_1_space",
+      "title": "Companion Lean source: NavierStokes.theorem_1_1_space",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/MainTheorems.lean#L47-L65",
+      "supports": "The companion theorem retains the specified profile $W$ and constructs one smooth compactly supported datum and one smooth solution on the entire interval $[0,1)$. That same velocity has uniformly bounded kinetic energy, satisfies both the two-sided gradient rate and the error against $u_1^*$, and is unique in the stated smooth finite-energy class. Its inputs include uniform decay through two spatial derivatives of $W$ and the cubic decay of $\\nabla q$. The upstream nonexistence theorem excludes global smooth bounded-energy solutions from suitable data; this companion additionally retains the trajectory and its estimates."
+     }
+    ]
+   }
   },
   {
    "id": "pdf-item-equation-1-6",
@@ -2284,7 +2306,18 @@
      "role": "statement",
      "topic": "statement"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "Theorem11Rate.globalize_rate",
+      "title": "Companion Lean source: Theorem11Rate.globalize_rate",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem11/Theorem11Rate.lean#L84-L128",
+      "supports": "The comparison with $W$ first gives the two-sided estimate near $t=1$. On the remaining compact interval, $(1-t)^{1/4}\\|u(t)\\|_X$ is continuous and positive. Positivity uses mild uniqueness: a zero state would remain zero and contradict the positive late-time lower bound. Its minimum and maximum extend the estimate to every $0\\le t<1$, after changing the constants. This lemma supplies that final compactness step; it assumes the continuity and nonvanishing established for the constructed trajectory."
+     }
+    ]
+   }
   },
   {
    "id": "s1-theorem-periodic",
@@ -2460,7 +2493,18 @@
      "fidelity": "different",
      "fidelity_note": "The formal assertion requires a nonzero smooth recurrent profile $W,q$ on $\\mathbb R\\times\\mathbb R^3$, a period $S>0$ and an orthogonal recurrence, with uniform decay $\\|D_y^jW\\|_{\\rm op}\\le C(1+|y|)^{-j-1}$ for $j=0,1,2$ and $|\\nabla q|\\le C(1+|y|)^{-3}$. Remark 1.2 derives the first- and second-derivative velocity bounds from the velocity bound and the equations. It does not state the pressure-gradient bound. This formal statement therefore cannot be cited as the reduction to the velocity-only hypothesis, and the cited remark alone does not settle every extra formal premise."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.pressure_gradient_decay_from_printed_profile",
+      "title": "Open Lean target for pressure-gradient decay",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/OpenTargets.lean#L36-L43",
+      "supports": "The remaining pressure estimate is $\\exists B<\\infty\\;\\forall s,y,\\ |\\nabla q(s,y)|\\le B(1+|y|)^{-3}$. The linked definition records the estimate to be proved from the printed profile assumptions; it is not a theorem establishing it. The formal profile route assumes the estimate, whereas Remark 1.2 supplies velocity derivative bounds. Adding a function of time to $q$ leaves its gradient unchanged, so choosing a pressure normalization alone cannot supply the missing estimate. A derived pressure constant may be larger than the original velocity constant; the formal premise can use one common enlarged constant."
+     }
+    ]
+   }
   },
   {
    "id": "s1-certificate-assumes-profile",
@@ -2545,7 +2589,18 @@
      "fidelity": "different",
      "fidelity_note": "The formal conclusion is existence of some recurrent weak profile. It does not identify the orthogonal map as the identity, preserve the chosen symmetry data in the statement, or provide the closeness estimate."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.theorem_7_1",
+      "title": "Companion Lean source: NavierStokes.theorem_7_1",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionSeven.lean#L29-L37",
+      "supports": "Under the full formal extended-certificate assumptions, one parameter $\\alpha\\in\\mathcal K$ yields a smooth nonzero profile with identity recurrence and period $S(\\alpha)$. The correction is the actual difference $v(\\theta)=W(S(\\alpha)\\theta)-W_\\alpha^{\\mathrm a}(\\theta)$. All three conclusions of (7.38), including the gradient bound at every phase, and the prescribed symmetries hold for this same choice of parameter and profile. The formal premise is stronger than the printed certificate definition: it includes joint $C^1$ regularity in the parameter, time and space variables, and a prescribed weak Hessian with uniform decay. The implication does not supply numerical data satisfying that premise."
+     }
+    ]
+   }
   },
   {
    "id": "s1-symmetry-class",
@@ -3477,6 +3532,17 @@
      "relation": "states",
      "fidelity": "same",
      "fidelity_note": "This is the precise weak-profile conclusion: a pressure-free distributional equation against divergence-free tests, recurrence and nontriviality, without smoothness or pointwise decay in the statement."
+    },
+    {
+     "name": "Breakdown.FarField.periodicLerayProfileExists_of_weak",
+     "file": "Breakdown/CertTorus/Main.lean",
+     "relation": "part",
+     "lines": [
+      8,
+      11
+     ],
+     "fidelity": "different",
+     "fidelity_note": "C3: Give the implemented weak-to-smooth implication its own link. This is an implication between existence predicates and is not interchangeable with the witness-retaining theorem_7_1 statement."
     }
    ]
   },
@@ -5635,7 +5701,18 @@
      "role": "statement",
      "topic": "mild"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.lemma_3_2",
+      "title": "Companion Lean source: NavierStokes.lemma_3_2",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionsTwoSix.lean#L33-L44",
+      "supports": "This declaration proves compactness for every fixed $u\\in X$ and every positive lag. Choose compactly supported smooth solenoidal approximants $u_n\\to u$ in the gradient norm; (3.7) gives $K(\\tau)(u_n,\\cdot)\\to K(\\tau)(u,\\cdot)$ in operator norm. Compact operators are closed in that norm, so the dense-test result extends to all of $X$. No finite-energy assumption is imposed on the fixed field."
+     }
+    ]
+   }
   },
   {
    "id": "ns-s3-compactness-operator-continuity",
@@ -5930,7 +6007,18 @@
      "role": "statement",
      "topic": "mild"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.lemma_3_3",
+      "title": "Companion Lean source: NavierStokes.lemma_3_3",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionsTwoSix.lean#L50-L59",
+      "supports": "Continuity on $[a,b]$ already gives finite bounds for the two input curves; these are obtained inside the proof. The short-lag estimate is integrable because $\\int_0^h\\tau^{-3/4}\\,d\\tau=4h^{1/4}$. The conclusion gives both the Bochner integral at every $t\\in[a,b]$ and continuity of the resulting curve, including both endpoints. It uses the abstract heat-bilinear assumptions and requires no spatial or pressure representation."
+     }
+    ]
+   }
   },
   {
    "id": "ns-3late-lemma-3-4-equation",
@@ -6016,7 +6104,18 @@
      "fidelity": "different",
      "fidelity_note": "Let $\\mathcal X$ be a real Banach space, $G(t)$ a strongly continuous contraction semigroup for $t\\ge0$, and $K(\\tau)$ symmetric bounded bilinear maps, continuous for each fixed pair of arguments when $\\tau>0$. Assume $G(s)K(\\tau)(u,v)=K(s+\\tau)(u,v)$ for $s\\ge0,\\tau>0$ and $\\|K(\\tau)\\|\\le C_K\\tau^{-3/4}$ for $0<\\tau\\le1$. Two continuous curves satisfying $u(t)=G(t-a)u(a)+\\int_a^tK(t-s)(u(s),u(s))\\,ds$, with each integral Bochner integrable, agree throughout their common $[a,b]$ if their values at $a$ agree. The formal assertion also gives this conclusion on $[a,b)$ and imposes no smallness of the datum or interval. It includes the uniqueness clause of Lemma 3.5 under a kernel estimate required only at lags at most one. This theorem proves the uniqueness clause; it does not prove the same lemma’s general-factor restart formula."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.lemma_3_5",
+      "title": "Companion Lean source: NavierStokes.lemma_3_5",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionsTwoSix.lean#L65-L102",
+      "supports": "The restart identity here allows $f$ and $h$ to be different continuous curves. Evolve the equation at $m$ by the heat flow, move this bounded linear operator through the Bochner integral, and subtract the contributions before $m$ from the equation at $t$. This gives the printed formula with the same two inputs on $[m,t]$. A second conclusion gives uniqueness of quadratic mild solutions with the same datum; the upstream `restrict` result treats the special case $f=h=u$."
+     }
+    ]
+   }
   },
   {
    "id": "pdf-item-equation-3-13",
@@ -10763,7 +10862,18 @@
      "fidelity": "different",
      "fidelity_note": "The formal transfer error is $C(1-t)^\\kappa$ after applying $D_{1-t}$, with $C,\\kappa$ chosen after the solution; it yields the physical exponent $\\kappa-1/4$ but omits the stated constants $2C_{\\mathcal R}\\varepsilon_0$ and $c_*/2$."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.theorem_1_1_space",
+      "title": "Companion Lean source: NavierStokes.theorem_1_1_space",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/MainTheorems.lean#L47-L65",
+      "supports": "The companion theorem retains this estimate on one physical solution throughout $[0,1)$. For every initial tolerance it chooses a compactly supported smooth solenoidal datum and one smooth velocity-pressure pair with uniformly finite energy. The same velocity has the two-sided gradient rate $(1-t)^{-1/4}$ and the gradient error $O((1-t)^{\\kappa-1/4})$ against the supplied profile, with integrability stated alongside the norms. It also retains velocity uniqueness in the specified smooth finite-energy class and rules out continuation through time $1$. Its profile premise includes decay of $\\nabla^2W$ and $\\nabla q$, beyond the displayed bounds (1.3). This endpoint chooses one datum for each tolerance; the stronger assertion that one fixed space corrects every nearby prescribed datum remains a separate correspondence."
+     }
+    ]
+   }
   },
   {
    "id": "ns5.correction.blowupbounds",
@@ -12867,7 +12977,18 @@
      "fidelity": "weaker",
      "fidelity_note": "The periodic space is the real solenoidal Fourier realization of $H^1(\\mathbb R^3/\\mathbb Z^3)$, with squared norm $\\sum_{k\\in\\mathbb Z^3}(1+4\\pi^2|k|^2)|\\widehat v(k)|^2$. Its zero Fourier coefficient is allowed to be nonzero.\n\nFor $T>0$, $0<\\lambda<1$, $0<\\theta<1$ and $c_0>0$, assume continuous curves $a_n,z_n,v_n$ on $[0,1-\\lambda]$ satisfy $\\|a_n(s)\\|\\ge c_0$, $\\|z_n\\|_\\infty\\le Z$, and $v_n=a_n+\\theta^nz_n$.\n\nThe formal statement proves that the assembled norm is unbounded on $[0,T)$. At $t_n=T-T\\lambda^n$ its value is $(T\\lambda^n)^{-1/4}v_n(0)$; the correction $\\theta^nz_n(0)$ tends to zero and the prefactor tends to infinity. Endpoint matching and the mild equation are not required for this norm argument. This result supplies the unboundedness used by the final formal conclusion; it does not state the paper’s all-time estimate (6.18).\n\nThe formal assertion concludes unboundedness of the assembled periodic norm. It does not assert all-time upper and lower multiples of $(1-t)^{-1/4}$."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "Breakdown.Theorem11.Torus.glued_eventual_two_sided_rate",
+      "title": "Companion Lean source: Breakdown.Theorem11.Torus.glued_eventual_two_sided_rate",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem11/Theorem11TorusRates.lean#L176-L196",
+      "supports": "The companion rate lemma applies to a retained sequence of matching pieces $u_n=u_n^{\\mathrm a}+\\theta^n z_n$, with $0\\le\\theta<1$, a uniform positive lower bound for $\\|u_n^{\\mathrm a}(s)\\|_V$, and uniform upper bounds for the leading pieces and $z_n$. Their glued unit-torus curve has two-sided $(T-t)^{-1/4}$ bounds throughout some final interval $[t_0,T)$. The lower estimate begins once $\\theta^n\\|z_n\\|_{C V}$ is smaller than half the leading-field lower bound; the window-covering lemma supplies every intervening time. This retains more than unboundedness at joining times, but its norm is the full periodic $H^1$ norm and its lower bound is eventual. Applying it to the theorem's smooth trajectory still requires retaining and identifying that same glued witness."
+     }
+    ]
+   }
   },
   {
    "id": "ns6.corrected-lower-bound",
@@ -13003,7 +13124,24 @@
      "fidelity": "different",
      "fidelity_note": "Write $a=(1/2,1/2,1/2)$ and let $w(x)$ reduce each coordinate of $x$ modulo integers to the cell centered at $a$. For $\\mu>0$, the transplanted field is $g_\\mu(x)=\\mu^{-1/2}g((w(x)-a)/\\sqrt\\mu)$.\n\nFor every $\\mu>0$, $c>0$, and function $f:\\mathbb R^3\\to\\mathbb R^3$, the formal statement asserts $f_\\mu=(D_cf)_{\\mu c}$, where $(D_cf)(y)=c^{1/2}f(c^{1/2}y)$. No regularity, integrability or solenoidal hypothesis is needed for this pointwise identity. It explains the compatibility of the two spatial rescalings, without asserting the change of homogeneous norm or the transport of the mild equation under a change of the torus period.\n\nThe formal pointwise identity handles dilation and transplantation of arbitrary fields. It does not contain the paper’s corrected trajectory, its error $z$, or their equality on the inner ball."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "Breakdown.Theorem11.Torus.local_fullH1_profile_error_le_periodic_error",
+      "title": "Companion Lean source: Breakdown.Theorem11.Torus.local_fullH1_profile_error_le_periodic_error",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem11/Theorem11TorusHelpers.lean#L258-L290",
+      "supports": "Let $e=v-u^{\\mathrm a}$ be a smooth, periodic, divergence-free error on the unit torus. On the ball of radius $1/16$ about the formal cell centre, $u^{\\mathrm a}$ agrees with the centred physical profile, so $v-u_T^*=e$ there together with its spatial derivatives. The companion helper bounds the full local $H^1$ norm of this profile error by the periodic $H^1$ norm of $e$, including the velocity term, and supplies the required local square-integrability. It therefore establishes the spatial restriction step once the physical error is available. A rate in time additionally requires identifying this error with the correction of the same glued trajectory; translating the cell centre to the origin gives the ball used in the paper."
+     },
+     {
+      "ref": "Breakdown.Theorem11.Torus.glued_approx_error_le_power",
+      "title": "Companion Lean source: Breakdown.Theorem11.Torus.glued_approx_error_le_power",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem11/Theorem11TorusConvergence.lean#L72-L112",
+      "supports": "The companion estimate supplies the time-dependent bound for the same glued curve once its matching approximation and correction pieces are retained. If the normalized correction is $\\theta^n z_n$, with $\\|z_n\\|\\le Z$ and $\\lambda^{1/4}<\\theta<1$, it chooses one $0<\\kappa<1/4$ with $\\theta=\\lambda^\\kappa$. The Fourier $H^1$ error against the periodic approximant is then at most $ZT^{-\\kappa}(T-t)^{\\kappa-1/4}$ for every $0\\le t<T$. The factor $T^{-\\kappa}$ comes from undoing the normalization on a window of scale $T\\lambda^n$. Applying the local full $H^1$ helper requires a smooth physical error representing this very Fourier difference. These two estimates are conditional ingredients for the printed comparison; neither one constructs that physical representative."
+     }
+    ]
+   }
   },
   {
    "id": "ns6.proposition-2-2-conclusion",
@@ -16552,7 +16690,18 @@
      "role": "statement",
      "topic": "statement"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.theorem_7_1",
+      "title": "Companion Lean source: NavierStokes.theorem_7_1",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionSeven.lean#L23-L37",
+      "supports": "This companion theorem keeps one selected $\\alpha\\in\\mathcal K$ and one smooth nonzero profile $(W,q)$ of period $S(\\alpha)$ and identity isometry. The bounds apply to the actual correction $W(S(\\alpha)\\theta)-W_\\alpha^{\\mathrm a}(\\theta)$, and the same $W$ satisfies every prescribed symmetry. Its input is $\\mathrm{IsExtendedCertificate}$, including stronger regularity and decay assumptions than the abstract paper certificate. Thus it supplies the retained-profile conclusion under those formal hypotheses; it does not prove that every certificate allowed by the printed definition supplies those hypotheses."
+     }
+    ]
+   }
   },
   {
    "id": "s7-4-correction",
@@ -16783,7 +16932,18 @@
      "role": "statement",
      "topic": "statement"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.corollary_7_2",
+      "title": "Companion Lean source: NavierStokes.corollary_7_2",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionSeven.lean#L39-L67",
+      "supports": "The companion starts with the $\\alpha$, $W$ and $q$ returned by its Theorem 7.1 and passes that same $W$ to the quantitative whole-space theorem. The profile is selected before the quantifier over $\\varepsilon>0$: for every such tolerance it gives the whole-space conclusion relative to this profile, while retaining the certificate correction bounds and symmetries. At each positive viscosity it also supplies some smooth divergence-free data with no global solution in the specified class: compactly supported data and uniformly finite-energy smooth solutions on $\\mathbb R^3$, and periodic data and smooth periodic-velocity solutions on $\\mathbb T^3$. Its torus conclusion is $\\mathrm{BreakdownOnTorus}$; the quantitative periodic trajectory and the profile-comparison estimate (1.7) are not included in this export."
+     }
+    ]
+   }
   },
   {
    "id": "pdf-item-theorem-7-3",
@@ -19642,7 +19802,18 @@
      "role": "statement",
      "topic": "certificate"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.proposition_7_10",
+      "title": "Companion Lean source: NavierStokes.proposition_7_10",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionSeven.lean#L193-L206",
+      "supports": "The companion returns the parameter together with the held solution and exact cancellation of its total multiplier. Its held equation uses the normalized certificate, so the returned coefficient is $\\kappa=-\\omega\\beta^{\\mathrm a}(\\alpha)$, rather than $\\beta=-\\beta^{\\mathrm a}(\\alpha)$ in the original units. The physical correction bounds are recovered from this same witness in Theorem 7.1; they are not an additional profile-existence assumption."
+     }
+    ]
+   }
   },
   {
    "id": "sec7-nonlinear-009",
@@ -20444,7 +20615,18 @@
      "role": "statement",
      "topic": "profile"
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "NavierStokes.proposition_7_11",
+      "title": "Companion Lean source: NavierStokes.proposition_7_11",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/lean/SectionSeven.lean#L208-L242",
+      "supports": "The companion makes this identity an explicit conclusion: for the specified period $S$, it gives $W(s,\\cdot)=\\mathcal W(s/S,\\cdot)$ almost everywhere in space for every $s$. It first identifies the weak-to-mild orbit with the supplied continuous $X$-valued curve; continuity removes the exceptional set of times. Its hypotheses include a square-integrable weak Hessian over one period through `IsSigmaProfile`, in addition to the continuous representative. Thus it retains the original slices under stronger displayed weak-profile assumptions than the printed proposition."
+     }
+    ]
+   }
   },
   {
    "id": "sec7-nonlinear-039",
@@ -20526,7 +20708,18 @@
      "fidelity": "weaker",
      "fidelity_note": "The formal existential implication yields a smooth profile, but its conclusion omits the chosen parameter, the correction, the specified period and equation (7.62)."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "Breakdown.Theorem71.extendedConclusion_of_held",
+      "title": "Companion Lean source: Breakdown.Theorem71.extendedConclusion_of_held",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem71/Theorem71Assembly.lean#L25-L81",
+      "supports": "The companion defines the final correction as the actual difference $W(S(\\alpha)\\theta)-W^{\\mathrm a}_\\alpha(\\theta)$ and proves that it represents the same held solution. This transfers its energy and pin values, while the multiplier cancellation gives the original penalty $\\omega^2|\\beta^{\\mathrm a}(\\alpha)|^2$. To obtain the bound at every phase, it uses the common spatial derivative tail to prove continuity of the squared gradient integral, then extends the essential bound by continuity. The selected parameter, period and approximate field remain fixed throughout."
+     }
+    ]
+   }
   },
   {
    "id": "sec7-nonlinear-043",
@@ -20550,7 +20743,18 @@
      "fidelity": "weaker",
      "fidelity_note": "The formal smooth-field condition retains one orthogonal recurrence with its chosen period; it does not retain the entire prescribed set $\\Gamma$ or prove the passage from almost-everywhere correction symmetry to (7.39)."
     }
-   ]
+   ],
+   "explanation": {
+    "text": "",
+    "citations": [
+     {
+      "ref": "Breakdown.Theorem71.Transport.physical_symmetry",
+      "title": "Companion Lean source: Breakdown.Theorem71.Transport.physical_symmetry",
+      "url": "https://github.com/wcook04/proof-reader/blob/5cf49623675e7fcb3ae59ffcc69d9f736fbaed0a/lean-wrappers/navier-stokes-edition/support/theorem71/Theorem71Transport.lean#L132-L159",
+      "supports": "For a fixed $(R,\\theta_0)\\in\\Gamma$, the companion first promotes the correction symmetry from almost everywhere to every point by continuity. Adding the pointwise symmetry of the same approximate profile gives the symmetry of their exact sum. Substituting $\\theta=s/S$ then gives $W(s+\\theta_0S,Ry)=RW(s,y)$; the only algebraic requirement in this final step is $S\\ne0$. Each symmetry is handled separately, so no common exceptional set over all of $\\Gamma$ is needed."
+     }
+    ]
+   }
   },
   {
    "id": "sec7-nonlinear-044",
@@ -24567,6 +24771,17 @@
        "fidelity_note": "The formal theorem contains Proposition B.1 after $c=3/50$ and $w=w_{0}=39/50$ are substituted. It also applies to periodic weak perturbations and arbitrary measurable periodic $L^{2}$ right-hand sides, and to admissible analytic data without the particular piecewise-polynomial representations of B.1. The stronger verdict concerns these larger admitted classes and parameters; the specialized conclusions and constant agree with the proposition.\n\nFix $S>0$, $\\Gamma$, $0<c,c_\\mu <1$, a bounded measurable axisymmetric $w\\ge w_{0}>0$, and admissible weights and reference bounds of B.2: nonnegative Lipschitz $\\lambda ,\\mu$ with the specified decay, positive measurable axisymmetric auxiliary functions, $C^{2}$ even weights D,Z with their derivative bounds, positive $\\Omega _p$ on each selected set, (B.19), and $I'_{2}\\ge 0$. Let W be a $C^{1}$, divergence-free, 1-periodic reference with a measurable periodic weak Hessian and $|W|\\lesssim (1+|y|)^{-1}$, $|\\nabla W|\\lesssim (1+|y|)^{-2}$, $|\\nabla ^{2}W|\\lesssim (1+|y|)^{-3}$. The finitely many forcing fields $b_i$ are measurable, 1-periodic and square integrable. Let v have measurable periodic weak spatial derivatives, $v(\\theta ,\\cdot )\\in L^{6}$ for almost every $\\theta$, $\\nabla v$ and $\\Delta v$ in $H=L^{2}((0,1)\\times \\mathbb{R}^{3})$, zero divergence and $\\Gamma$ invariance almost everywhere. Its distributional transport $g=S^{-1}\\partial _\\theta v+(v+y\\cdot \\nabla v)/2$ lies in H. Let $F\\in H$ be measurable and 1-periodic, and assume $F=g-\\Delta v+(W\\cdot \\nabla )v+(v\\cdot \\nabla )W+\\sum \\beta _ib_i$ modulo gradients, meaning equality against every compactly supported smooth solenoidal test. Then there exists a measurable period-one divergence-free $M\\in H$ satisfying the multiplier identity (B.14) against every smooth period-one solenoidal test compactly supported in space, $\\Vert v\\Vert _\\mu ^{2}$ is finite, and $\\Vert M\\Vert _H\\le c_{M}(c\\Vert v\\Vert _w^{2}+c_\\mu \\Vert v\\Vert _\\mu ^{2})^{1/2}$, where $\\Vert v\\Vert _w^{2}=\\int (|\\Delta v|^{2}+w|\\nabla v|^{2})$ and $c_M^{2}=(1+n_\\lambda +n_{\\nabla \\lambda }/\\sqrt{w_{0}})^{2}/c+n_\\mu /c_\\mu$. Here $\\|v\\|_\\mu^2=\\sum_{p\\in\\mathcal P_\\mu}\\sum_\\xi\\int_0^1\\int_{\\mathbb R^3}|\\operatorname{sgn}_p(\\xi)|\\,|\\Omega_p(\\xi)|\\,\\mu_p|\\hat v_\\xi|^2$. The pair $\\xi=(n,k)$ gives the integer frequencies in normalized time and azimuthal angle; for the paper label it is $(2\\iota_2-\\iota_1,\\varkappa\\iota_1)$. All norms and pairings here are over one period and $\\mathbb{R}^{3}$; the derivative squares in the energy are Frobenius squares. Let $I^{+}$ and $I^{-}$ be the nonnegative integrals of the sums of the positive and negative parts of each whole modal density and of the stretching term. Write $X=\\langle F,M\\rangle -c\\Vert v\\Vert _w^{2}-c_\\mu \\Vert v\\Vert _\\mu ^{2}-\\sum \\beta _i\\langle b_i,M\\rangle$. The final conclusion is $I^{+}+\\max(-X,0)\\le \\max(X,0)+I^{-}$ in $[0,\\infty ]$. If $I^{-}$ is finite this implies $I^{+}<\\infty$ and $I^{+}-I^{-}\\le X$. The paper's constants are obtained with $c=3/50$ and $w=w_{0}=39/50$. The theorem does not assume that v or F is smooth, nor verify any particular numerical weights.\n\nThe admissibility assumptions in this theorem are the following. Fix a positive period S, a reference field W with a supplied second derivative, finitely many classes of physical integer frequencies, and finitely many $\\lambda$ and $\\mu$ indices. This condition requires $0<c,c_\\mu <1$ and a measurable axisymmetric weight $w\\ge w_{0}>0$. A finite sign-symmetric harmonic set containing zero must represent W. Its four amplitude bounds control the modes of W, $\\nabla W$, curl W and $\\nabla \\operatorname{curl}$ W, and its two further bounds control |curl W| and the operator norm of $\\nabla \\operatorname{curl}$ W along axial rotations. Each transport bound dominates $|W+y/2-\\nu _pe_{3}\\times y|$, and $\\Omega _p$ has a positive lower bound on its selected set. The nonnegative $\\lambda ,\\mu$ weights are globally Lipschitz and axisymmetric; $|y|\\lambda$, $\\mu$, $|y|^{2}\\mu$ and $|y||\\nabla \\mu |$ have uniform bounds. For all y, $\\sum _p\\lambda _p(y)\\le n_\\lambda$ and $\\sum _p|\\nabla \\lambda _p(y)|\\le n_{\\nabla \\lambda }$; for all $\\xi$, $(\\sum _p|\\operatorname{sgn}_p(\\xi )|\\mu _p(y))^{2}\\le n_\\mu \\sum _p|\\operatorname{sgn}_p(\\xi )||\\Omega _p(\\xi )|\\mu _p(y)$, with $n_\\mu \\ge 0$. Here $\\Omega _p(j,j')=2\\pi j/S+\\nu _pj'$ and $\\operatorname{sgn}_p$ is 1 on the selected set, $-1$ on its negative and 0 elsewhere; the positive lower frequency bound makes the two sets disjoint. All auxiliary functions are positive, measurable and axisymmetric, and the $\\mu$ auxiliary numbers are positive. The functions D,Z are $C^{2}$, axisymmetric, equal at opposite frequencies, and $D\\ge 0; |y|^j|\\nabla ^jD|$ and $(1+|y|)^j|\\nabla ^jZ|$ are uniformly bounded for $j=0,1,2$. Finally $I'_{2}\\ge 0$. The condition permits a variable w and c other than $3/50$. It does not itself assume the field regularity and decay of W, a bound above on w, or the perturbation equation; these are separate premises of the multiplier theorem."
       }
      ]
+    },
+    {
+     "name": "Breakdown.CertCell.GivenShape.shapeParts_closed",
+     "file": "Breakdown/CertCell/CellLayerJunctions.lean",
+     "relation": "proof",
+     "lines": [
+      118,
+      155
+     ],
+     "fidelity": "different",
+     "fidelity_note": "J03: add a source-specific explanation at the use site; the existing right-side/projection annotation remains intact. This is a representation-to-weak-Hessian prerequisite, not an identification with the entire Proposition B.1."
     }
    ],
    "replaces": [
