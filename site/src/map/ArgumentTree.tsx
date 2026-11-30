@@ -542,11 +542,14 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     // Every overview tile has one size; the main result's plate is wider and a little taller.
     let tile: Size = { w: props.tileWidth ?? DENSE_W, h: props.tileHeight ?? (lens ? DENSE_H_SECTION : DENSE_H) };
     let plate: Size | null = null;
+    /** A fitted overview's tile size for each rank, and each tile's rank. */
+    let rankSize: Map<number, Size> | null = null;
+    let rankOf: ReadonlyMap<string, number> | null = null;
     const size = (lid: string): Size => {
       const id = recordOf(lid);
       const node = graph.nodes.get(id) ?? fullGraph.nodes.get(id)!;
       const isRoot = lid === goal;
-      if (dense) return isRoot ? plate ?? { w: DENSE_ROOT_W, h: props.tileHeight ? props.tileHeight + 30 : DENSE_ROOT_H } : tile;
+      if (dense) return isRoot ? plate ?? { w: DENSE_ROOT_W, h: props.tileHeight ? props.tileHeight + 30 : DENSE_ROOT_H } : rankSize?.get(rankOf?.get(lid) ?? -1) ?? tile;
       const h = heights.get(lid);
       if (h === undefined) provisional = true;
       if (lid !== id) return { w: compact ? 184 : 176, h: h ?? (compact ? 54 : 96) };
@@ -566,15 +569,17 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         pin = r;
       } else pin = null;
     }
-    const run = (sz: (lid: string) => Size, m: typeof metrics) =>
-      layoutTree({ root: goal, nodes: split.nodes, edges: split.edges, size: sz, metrics: m, balanceOverview: dense, prev: prevLayout, pin, keepOrder: hold });
-    let { layout, plan } = run(size, metrics);
     const canvas = fillOn ? { width: paneW - insets.left - insets.right, height: paneH - insets.top - insets.bottom } : null;
+    const fitted = !!canvas && props.fill !== "gaps" && canvas.width >= 200 && canvas.height >= 150 && typeof document !== "undefined";
+    // A fitted overview keeps its ranks as the argument has them; its tiles take the canvas's shape instead.
+    const run = (sz: (lid: string) => Size, m: typeof metrics) =>
+      layoutTree({ root: goal, nodes: split.nodes, edges: split.edges, size: sz, metrics: m, balanceOverview: dense && !fitted, prev: prevLayout, pin, keepOrder: hold });
+    let { layout, plan } = run(size, metrics);
     let overview: OverviewPlan | null = null;
     const cards = [...layout.boxes.keys()].filter((lid) => lid !== goal);
-    if (canvas && props.fill !== "gaps" && canvas.width >= 200 && canvas.height >= 150 && cards.length && typeof document !== "undefined") {
+    if (canvas && fitted && cards.length) {
       // Tiles sized to the canvas: two trial layouts say how the drawing's width follows the tiles'
-      // width, the titles say how tall the tiles must be, and what height is left opens the row gaps.
+      // width, the titles say how tall each rank's tiles must be, and what height is left opens the gaps.
       const pad = 8;
       const span = (l: Layout) => {
         const b = layoutBounds(l);
@@ -582,21 +587,36 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       };
       const w0 = tile.w;
       const h0 = tile.h;
+      const rootH0 = size(goal).h;
       const first = span(layout);
+      const ranksOf = layout.rank;
       tile = { w: Math.round(w0 * 1.5), h: h0 };
       const wider = span(run(size, metrics).layout);
-      const texts = cards.map((lid) => cardTileText(recordOf(lid), graph.nodes.get(recordOf(lid)) ?? fullGraph.nodes.get(recordOf(lid))!));
-      overview = planOverview(
-        { w0, h0, W0: first.W, H0: first.H, slopeW: (wider.W - first.W) / Math.max(1, tile.w - w0), rows: layout.rowHeight.filter((r) => r > 0).length, sepX: metrics.sepCard },
-        canvas,
-        texts.map((t) => measureLabel(t.tile, t.lean ? "lean" : "card")),
-        DENSE_TILE,
-        DENSE_RAIL,
-        texts.some((t) => !!t.kicker),
-      );
-      tile = { w: Math.round(overview.w), h: Math.round(overview.h) };
-      plate = { w: Math.round(overview.rootW), h: Math.round(overview.rootH) };
-      ({ layout, plan } = run(size, { ...metrics, gapMin: metrics.gapMin + overview.gap }));
+      tile = { w: w0, h: h0 };
+      const byRank = new Map<number, string[]>();
+      for (const lid of cards) {
+        const r = ranksOf.get(lid) ?? 1;
+        byRank.set(r, [...(byRank.get(r) ?? []), lid]);
+      }
+      const order = [...byRank.keys()].sort((a, b) => a - b);
+      const ranks = order.map((r) => {
+        const texts = byRank.get(r)!.map((lid) => cardTileText(recordOf(lid), graph.nodes.get(recordOf(lid)) ?? fullGraph.nodes.get(recordOf(lid))!));
+        return { tiles: texts.length, titles: texts.map((t) => measureLabel(t.tile, t.lean ? "lean" : "card")), kicker: texts.some((t) => !!t.kicker) };
+      });
+      const spanIn = { w0, h0, rootH0, W0: first.W, H0: first.H, slopeW: (wider.W - first.W) / Math.max(1, Math.round(w0 * 1.5) - w0), sepX: metrics.sepCard, ranks };
+      const apply = (scale: number) => {
+        overview = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, scale);
+        const o = overview;
+        rankOf = ranksOf;
+        rankSize = new Map(order.map((r, i) => [r, { w: Math.round(o.widths[i]), h: Math.round(o.heights[i]) }]));
+        plate = { w: Math.round(o.rootW), h: Math.round(o.rootH) };
+        ({ layout, plan } = run(size, { ...metrics, gapMin: metrics.gapMin + o.gap }));
+        return span(layout).W * o.k;
+      };
+      // The layout aligns each rank under the ranks it serves, so a widened rank can push the drawing
+      // past the canvas: then every rank narrows by that much, once.
+      const drawn = apply(1);
+      if (drawn > canvas.width * 1.02) apply(Math.max(0.5, canvas.width / drawn));
     }
     const room = !overview && canvas && props.fill === "gaps" && !layout.balanced ? fillRoom(layout, canvas, true) : null;
     if (room) {

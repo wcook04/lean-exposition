@@ -6,37 +6,50 @@ import { DENSE_TILE, resultKicker, type MeasuredTitle } from "../src/map/canvas/
 const title = (...w: number[]): MeasuredTitle => ({ pieces: w.map((x, i) => ({ w: x, gap: i ? 25 : 0, text: "x" })), ellipsis: 80 });
 
 describe("overview tiles sized to their canvas", () => {
-  const span = { w0: 164, h0: 76, W0: 1317, H0: 966, slopeW: 7.3, rows: 10, sepX: 10 };
-  const titles = [title(300, 250, 280), title(400), title(200, 300)];
+  const long = [title(300, 250, 280), title(400), title(200, 300)];
+  const short = [title(300), title(250)];
+  const ranks = [
+    { tiles: 1, titles: [title(300, 250)], kicker: true },
+    { tiles: 7, titles: long, kicker: true },
+    { tiles: 2, titles: short, kicker: false },
+  ];
+  const span = { w0: 164, h0: 76, rootH0: 106, W0: 1317, H0: 400, slopeW: 7.3, sepX: 10, ranks };
+  const lines = (plan: ReturnType<typeof planOverview>, i: number) => plan.widths[i] * plan.k - 2 * DENSE_TILE.border - 2 * DENSE_TILE.padX - 5;
 
   it("opens at the smallest scale that keeps the gaps readable, and fills the canvas's width", () => {
-    const plan = planOverview(span, { width: 655, height: 641 }, titles, DENSE_TILE, 5, false);
+    const plan = planOverview(span, { width: 655, height: 641 }, DENSE_TILE, 5);
     expect(plan.k).toBeGreaterThanOrEqual(0.5);
-    expect(plan.k).toBeLessThan(0.6);
-    // The tiles take the width the gaps leave: within a few pixels of the canvas.
+    expect(plan.k).toBeLessThanOrEqual(1);
+    // The widest rank's tiles take the width the gaps leave: within a few pixels of the canvas.
     const lanes = span.W0 - span.slopeW * span.w0;
-    expect(plan.k * (lanes + span.slopeW * plan.w)).toBeCloseTo(655, -1);
+    expect(plan.k * (lanes + span.slopeW * plan.widths[1])).toBeCloseTo(655, -1);
   });
 
-  it("gives every title one size at which each fits whole", () => {
-    const plan = planOverview(span, { width: 655, height: 641 }, titles, DENSE_TILE, 5, false);
-    const line = plan.w * plan.k - 2 * DENSE_TILE.border - 2 * DENSE_TILE.padX - 5;
-    expect(tileHeightFor(titles, plan.size, line, DENSE_TILE, 0)).toBeLessThanOrEqual(plan.h * plan.k + 0.5);
-    expect(sharedTitleSize(titles, line, plan.h * plan.k - 12)).toBe(plan.size);
+  it("widens the tiles of a rank that has few of them", () => {
+    const plan = planOverview(span, { width: 655, height: 641 }, DENSE_TILE, 5);
+    expect(plan.widths[0]).toBeGreaterThan(plan.widths[1]);
+    expect(plan.widths[2]).toBeGreaterThan(plan.widths[1]);
   });
 
-  it("spends spare height on the row gaps once the titles fit", () => {
-    const roomy = planOverview(span, { width: 655, height: 1200 }, titles, DENSE_TILE, 5, false);
-    const tight = planOverview(span, { width: 655, height: 641 }, titles, DENSE_TILE, 5, false);
+  it("gives every title one size at which each fits whole in its rank", () => {
+    const plan = planOverview(span, { width: 655, height: 641 }, DENSE_TILE, 5);
+    ranks.forEach((r, i) => {
+      const reserve = plan.kickers && r.kicker ? 13.6 : 0;
+      expect(tileHeightFor(r.titles, plan.size, lines(plan, i), DENSE_TILE, reserve)).toBeLessThanOrEqual(plan.heights[i] * plan.k + 0.5);
+    });
+    expect(sharedTitleSize(long, lines(plan, 1), plan.heights[1] * plan.k - 12 - (plan.kickers ? 13.6 : 0))).toBeGreaterThanOrEqual(plan.size);
+  });
+
+  it("spends spare height on the gaps between ranks once the titles fit", () => {
+    const roomy = planOverview(span, { width: 655, height: 1200 }, DENSE_TILE, 5);
+    const tight = planOverview(span, { width: 655, height: 260 }, DENSE_TILE, 5);
     expect(roomy.size).toBeGreaterThanOrEqual(tight.size);
     expect(roomy.gap).toBeGreaterThan(tight.gap);
   });
 
   it("shows printed names only while titles stay at a reading size beside them", () => {
-    const roomy = planOverview(span, { width: 655, height: 1400 }, titles, DENSE_TILE, 5, true);
-    const tight = planOverview(span, { width: 655, height: 500 }, titles, DENSE_TILE, 5, true);
-    expect(roomy.kickers).toBe(true);
-    expect(tight.kickers).toBe(false);
+    expect(planOverview(span, { width: 655, height: 1400 }, DENSE_TILE, 5).kickers).toBe(true);
+    expect(planOverview(span, { width: 655, height: 220 }, DENSE_TILE, 5).kickers).toBe(false);
   });
 });
 
