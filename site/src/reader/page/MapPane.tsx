@@ -40,6 +40,7 @@ const FOLD_WIDTH = 600;
 /** Narrow tiles, so that the whole argument fits the pane when it is opened there. */
 const PANE_TILE_W = 140;
 const PANE_TILE_H = 62;
+const FLUID_OVERVIEW = site.library?.paper === "euler" || site.library?.paper === "navier-stokes";
 
 /** Lights these records on the graph from outside it, without moving anything. */
 export type PaneHover = (ids: ReadonlySet<string> | null) => void;
@@ -428,7 +429,9 @@ export const MapPane = memo(function MapPane({ stage, structures, signals, ties,
   const litIds = useMemo(() => (subjectRecords.length ? new Set(subjectRecords) : null), [subjectRecords]);
   const previewIds = useMemo(() => (lit.length ? new Set(lit) : null), [lit]);
   const { toneOf, topicOf } = useMemo(() => recordTopicLookups(graph, ties.index, places), [graph, ties.index, places]);
-  const insets: Insets = useMemo(() => ({ top: 12, left: 16, bottom: 24, right: 16 }), []);
+  const insets: Insets = useMemo(() => FLUID_OVERVIEW
+    ? { top: 8, left: 8, bottom: 16, right: 8 }
+    : { top: 12, left: 16, bottom: 24, right: 16 }, []);
   const onTreeHover = useCallback((id: string | null) => onPoint(id ? statementFor(ties, id) : null, id ?? undefined), [onPoint, ties]);
   const onTrace = useCallback((id: string) => navigate({ view: "map", goal, node: id, trace: "rests" }), [goal]);
   const onTreeSelect = useCallback((id: string | null) => {
@@ -688,8 +691,10 @@ export const MapPane = memo(function MapPane({ stage, structures, signals, ties,
         within={coverage.size ? coverage : undefined}
         toneOf={toneOf}
         topicOf={topicOf}
-        tileWidth={PANE_TILE_W}
-        tileHeight={PANE_TILE_H}
+        tileWidth={FLUID_OVERVIEW ? 164 : PANE_TILE_W}
+        tileHeight={FLUID_OVERVIEW ? 76 : PANE_TILE_H}
+        copyLeaves={FLUID_OVERVIEW ? false : undefined}
+        readableOverview={FLUID_OVERVIEW}
         statusOf={recordMark}
         litIds={overviewFallback ? null : litIds}
         previewIds={previewIds}

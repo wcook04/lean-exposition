@@ -78,6 +78,13 @@ export const DENSE_TITLE_SIZES: Record<TitleKind, { sizes: number[]; lineH: numb
   root: { sizes: steps(24, 12), lineH: 1.2 },
 };
 
+/** Whole-paper overviews make room for the card's complete short label. */
+export const READABLE_OVERVIEW_SIZES: typeof DENSE_TITLE_SIZES = {
+  card: { sizes: steps(13, 10.5), lineH: 1.22 },
+  lean: { sizes: steps(12, 10.5), lineH: 1.22 },
+  root: { sizes: steps(22, 12), lineH: 1.2 },
+};
+
 /** The plate's compact form adds the theorem's first sentence, this wide on screen, this far under the title. */
 export const STATEMENT_W = 360;
 export const STATEMENT_GAP = 12;

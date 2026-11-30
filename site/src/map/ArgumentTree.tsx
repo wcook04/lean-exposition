@@ -39,7 +39,7 @@ import { graphWheel } from "./graphWheel";
 import { clampView, ensureVisible, fitBounds, frameBox, revealBox, travelMs, zoomPath, type Bounds, type View, type Viewport } from "./engine/camera";
 import { CAMERA_MS, MOVE_MS, easeMove, lerp } from "./engine/motion";
 import { METRICS, METRICS_COMPACT, METRICS_DENSE, type EngineEdge, type Layout, type Rect, type Size } from "./engine/types";
-import { COMPACT_FLOOR, DENSE_TITLE_SIZES, DENSE_H, DENSE_H_SECTION, DENSE_ROOT_H, DENSE_ROOT_W, DENSE_TILE, DENSE_W, LEAN_BREAK, MAX_K, REF_PX, STEPS_FLOOR, STEPS_K, TILE, fitPlate, fitTitle, floorK, repFor, titlePieces, type MapMode, type MeasuredTitle, type Rep, type TitleKind } from "./canvas/representation";
+import { COMPACT_FLOOR, DENSE_TITLE_SIZES, DENSE_H, DENSE_H_SECTION, DENSE_ROOT_H, DENSE_ROOT_W, DENSE_TILE, DENSE_W, LEAN_BREAK, MAX_K, READABLE_OVERVIEW_SIZES, REF_PX, STEPS_FLOOR, STEPS_K, TILE, fitPlate, fitTitle, floorK, repFor, titlePieces, type MapMode, type MeasuredTitle, type Rep, type TitleKind } from "./canvas/representation";
 import type { MapScene } from "./canvas/scene";
 import type { LeanMark } from "../model/leanStatus";
 import { leanFill, markWords } from "../model/leanStatus";
@@ -58,6 +58,8 @@ export interface Insets {
   bottom: number;
   left: number;
 }
+
+const READABLE_OVERVIEW_METRICS = { ...METRICS_DENSE, sepCard: 10, sepDummy: 5 };
 
 export interface MapViewHandle {
   fitAll(animate?: boolean): void;
@@ -152,6 +154,8 @@ export interface TreeProps {
    * taller than it gets wider tiles. Used where the whole argument is shown at once (the reader pane).
    */
   fill?: boolean | "gaps";
+  /** A compact, legible view of a paper with a large proof map. */
+  readableOverview?: boolean;
   /**
    * A record's topic colour (any CSS colour). Dense tiles carry it as an edge; where a fill map is
    * too crowded to hold a title's first word, the tile becomes a chip of that colour, read on hover.
@@ -227,7 +231,7 @@ function guessHeight(node: ArgNode, isRoot: boolean, compact: boolean): number {
  */
 const DENSE_ZOOM_FLOOR = 0.06;
 
-export function fillRoom(l: Layout, vp: { width: number; height: number } | null, gapsOnly = false): { dw: number; dh: number; gap: number } | null {
+export function fillRoom(l: Layout, vp: { width: number; height: number } | null, gapsOnly = false, readableLabels = false): { dw: number; dh: number; gap: number } | null {
   if (!vp || vp.width < 200 || vp.height < 150 || l.boxes.size < 3) return null;
   const pad = 16;
   const b = layoutBounds(l);
@@ -243,9 +247,10 @@ export function fillRoom(l: Layout, vp: { width: number; height: number } | null
     const k = Math.min(kx, 1);
     const spare = vp.height / k - H;
     if (spare < 8) return null;
-    // Two title lines at 15px, the tile's padding and border, on screen.
-    const want = (2 * 15 * 1.25 + 12) / k;
-    const dh = gapsOnly ? 0 : Math.max(0, Math.min(want - tileH, (spare * 0.55) / rows));
+    // Spend spare height on a third complete title line before opening the row gaps.
+    const want = (readableLabels ? 3 * 13 * 1.22 + 12 : 2 * 15 * 1.25 + 12) / k;
+    const forCards = readableLabels ? spare : spare * 0.55;
+    const dh = gapsOnly ? 0 : Math.max(0, Math.min(want - tileH, forCards / rows));
     const gap = Math.max(0, Math.min((spare - dh * rows) / Math.max(1, rows - 1), (gapsOnly ? 6 : 3) * (tileH + dh)));
     return dh < 1 && gap < 1 ? null : { dw: 0, dh, gap: gap * 0.92 };
   }
@@ -387,7 +392,8 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   const dense = !compact && mode === "overview";
   const denseRef = useRef(dense);
   denseRef.current = dense;
-  const metrics = compact ? METRICS_COMPACT : dense ? METRICS_DENSE : METRICS;
+  const readableOverview = dense && !!props.readableOverview;
+  const metrics = compact ? METRICS_COMPACT : readableOverview ? READABLE_OVERVIEW_METRICS : dense ? METRICS_DENSE : METRICS;
   const fillOn = dense && !!props.fill;
   const fillRef = useRef(fillOn);
   fillRef.current = fillOn;
@@ -544,7 +550,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
     const run = (sz: (lid: string) => Size, m: typeof metrics) =>
       layoutTree({ root: goal, nodes: split.nodes, edges: split.edges, size: sz, metrics: m, balanceOverview: dense, prev: prevLayout, pin, keepOrder: hold });
     let { layout, plan } = run(size, metrics);
-    const room = fillRoom(layout, fillOn && !layout.balanced ? { width: paneW - insets.left - insets.right, height: paneH - insets.top - insets.bottom } : null, props.fill === "gaps");
+    const room = fillRoom(layout, fillOn && !layout.balanced ? { width: paneW - insets.left - insets.right, height: paneH - insets.top - insets.bottom } : null, props.fill === "gaps", readableOverview);
     if (room) {
       const grown = (lid: string): Size => {
         const s0 = size(lid);
@@ -740,7 +746,8 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       const fitBox = dense && el.hasAttribute("data-toned") ? { ...box, padX: box.padX + 2.5 } : box;
       const section = el.hasAttribute("data-section") ? 14 : 0;
       const plate = kind === "root" && !denseRef.current ? fitPlate(m.t, rect.w, rect.h, k, statementH.current) : null;
-      const fit = plate ?? fitTitle(m.t, rect.w, rect.h, k, kind, fitBox, section, dense ? DENSE_TITLE_SIZES : undefined);
+      const sizes = dense ? (props.readableOverview ? READABLE_OVERVIEW_SIZES : DENSE_TITLE_SIZES) : undefined;
+      const fit = plate ?? fitTitle(m.t, rect.w, rect.h, k, kind, fitBox, section, sizes);
       const statement = plate?.statement ?? false;
       // Tiles that can hold words show their fitted title. At far overview scales a tile
       // becomes a topic chip and keeps its title and Lean names available on hover.
@@ -758,7 +765,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       if (fit.short) title.dataset.short = fit.short;
       else delete title.dataset.short;
     }
-  }, []);
+  }, [props.readableOverview]);
   // The plate's sentence keeps one size on screen, so its height on screen changes only with its
   // text (it arrives once the papers load) and its fonts; each change refits the plate.
   const statementObserver = useRef<ResizeObserver | null>(null);
@@ -1358,10 +1365,10 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   const drawingView = useCallback((b: Built): View => {
     const vp = viewport();
     const { top, right, bottom, left } = vp.insets;
-    const pad = 12;
+    const pad = props.readableOverview ? 4 : 12;
     return fitBounds(b.paintedBounds, { ...vp, insets: { top: top + pad, right: right + pad, bottom: bottom + pad, left: left + pad } }, { min: 0, max: 1.15 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [props.readableOverview]);
   const minK = Math.min(props.minScale ?? (dense ? DENSE_ZOOM_FLOOR : floorK(dense, compact)), drawingView(built).k);
   minKRef.current = minK;
 

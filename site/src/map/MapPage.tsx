@@ -37,7 +37,7 @@ import { leanWidth, neighbourhood } from "../model/leanGraph";
 import { useEntryState } from "../app/trail";
 import { fullAlignmentResource, useAlignment } from "../compare/useAlignment";
 import type { LeanStep } from "../panels/model";
-import { graphRecordTitle, shortTitle as recordTitle } from "../compare/useAlignment";
+import { graphRecordTitle, recordLine, shortTitle as recordTitle } from "../compare/useAlignment";
 import { startLeanViewer } from "../lean/lazy";
 import type { WalkKey } from "./walk";
 import { prefersReducedMotion } from "../app/theme";
@@ -60,6 +60,7 @@ const WALK_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 const LEAN_TILE_W = 168;
 /** On a laptop the sheet takes a third of the width: slimmer tiles keep the widest rank on the canvas. */
 const LAPTOP_TILE_W = 204;
+const FLUID_OVERVIEW = site.library?.paper === "euler" || site.library?.paper === "navier-stokes";
 const LEAN_TILE_H = 58;
 /** Far enough out to see the whole shape on a monitor; titles shorten there and the strip has them whole. */
 const LEAN_MIN_K = 0.3;
@@ -230,6 +231,11 @@ export function MapPage({ route }: { route: MapRoute }) {
   if (initialScene.current === null) initialScene.current = readScene(has) ?? ({} as MapScene);
   // The whole argument, named, is what a reader comes to see. Unfolding step by step is a choice.
   const [mode, setMode] = useState<Mode>(() => initialScene.current?.mode ?? (phone ? "steps" : "overview"));
+  const numberedResults = useMemo(() => FLUID_OVERVIEW
+    ? new Set([...graph.nodes.keys()].filter((id) => recordLine(id)?.result))
+    : null, [graph]);
+  const overviewWithin = mode === "overview" && !within && numberedResults?.has(goal)
+    && selectionIds.every((id) => numberedResults.has(id)) ? numberedResults : undefined;
 
   // ---- Remembered scene per history entry -----------------------------------------------
 
@@ -564,6 +570,7 @@ export function MapPage({ route }: { route: MapRoute }) {
         <KeyPopover onNotesHost={setNotesHost} lean={leanReady ? { source: leanReady.source, note: leanReady.note, leftOut: leanReady.graph.leftOut } : undefined} />
       </div>
       {route.lens && display === "map" && <p className="map-sub">{leanOn && leanCounts ? `${leanSentence(leanCounts, route.lens as Account)}` : `${scopeLine} A line may pass over steps it leaves out.`}</p>}
+      {overviewWithin && display === "map" && !leanOn && <p className="map-sub">Numbered results. Open Step by step for all dependencies.</p>}
 
       <div className="map-page__main" ref={canvasRef} style={{ ["--sheet-inset" as string]: `${sheetInset}px` }}>
         {noteShown && (
@@ -631,7 +638,7 @@ export function MapPage({ route }: { route: MapRoute }) {
             selected={selected}
             trace={route.trace}
             lens={route.lens}
-            within={within}
+            within={overviewWithin ?? within}
             selectedEdge={edgeKey}
             onEdgeSelect={selectEdge}
             insets={insets}
@@ -654,7 +661,11 @@ export function MapPage({ route }: { route: MapRoute }) {
             previewIds={preview}
             onSceneSettled={onSceneSettled}
             statusOf={recordMark}
-            tileWidth={laptop ? LAPTOP_TILE_W : undefined}
+            tileWidth={FLUID_OVERVIEW ? 178 : laptop ? LAPTOP_TILE_W : undefined}
+            tileHeight={FLUID_OVERVIEW ? 76 : undefined}
+            copyLeaves={FLUID_OVERVIEW && mode === "overview" ? false : undefined}
+            readableOverview={FLUID_OVERVIEW}
+            fill={!!overviewWithin}
             toneOf={toneOf}
             topicOf={topicOf}
           />
