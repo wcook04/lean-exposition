@@ -716,6 +716,12 @@ mark {
   text-decoration: none;
 }
 
+.entry__mark {
+  display: inline-block;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.25em;
+}
+
 .entry__title a:hover {
   text-decoration: underline;
   text-decoration-color: var(--rule-control);

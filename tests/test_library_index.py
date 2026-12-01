@@ -52,6 +52,16 @@ class LibraryIndexRow(unittest.TestCase):
         self.assertIn('href="/library/p/exposition/"', row)
         self.assertIn(index.esc(ENTRY["credit"]), row)
 
+    def test_essay_links_to_its_reader_and_ships_its_mark(self):
+        import json
+        papers = json.loads((index.ASSETS / "papers.json").read_text())["papers"]
+        essay = next(paper for paper in papers if paper["id"] == "frontier-essay-reader")
+        page = index.sections_html([essay])
+        self.assertIn('id="shelf-essays"', page)
+        self.assertIn('href="https://wcook04.github.io/frontier-essay-reader/"', page)
+        self.assertIn(f'src="/library/_index/{essay["mark"]}"', page)
+        self.assertTrue((index.ASSETS / essay["mark"]).is_file())
+
     def test_sections_follow_the_tiers_in_order(self):
         entries = [{**ENTRY, "id": i, "tier": t} for i, t in (("w", "own"), ("a", "lead"), ("b", "companion"), ("c", None))]
         page = index.sections_html(entries)
@@ -64,7 +74,7 @@ class Catalogue(unittest.TestCase):
     def test_others_research_before_companions_before_own(self):
         import json
         papers = json.loads((Path(__file__).resolve().parents[1] / "scripts/build_library_index_assets/papers.json").read_text())["papers"]
-        rank = {"lead": 0, "research": 1, "companion": 2, "own": 3}
+        rank = {"lead": 0, "research": 1, "companion": 2, "essays": 3, "own": 4}
         tiers = [rank[p["tier"]] for p in papers]
         self.assertEqual(tiers, sorted(tiers))
         self.assertEqual([p["id"] for p in papers[:3]], ["navier-stokes", "euler", "riemann-hypothesis"])

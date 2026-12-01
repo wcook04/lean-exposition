@@ -1,7 +1,7 @@
 // The library index: the scheme switch (the reader's own rule and storage key, so a choice made
-// here holds in every paper) and one search across every paper. Papers read here search their
+// here holds in every paper) and one search across the library. Papers read here search their
 // built data (statements and Lean names, /library/_index/search/<paper>.json, fetched the first
-// time the field is used); papers still on their current sites match by title, authors,
+// time the field is used); other entries match by title, authors,
 // sentence and page names.
 
 const KEY = "lx-theme";
@@ -216,12 +216,13 @@ function statusLine(matched, numbered) {
   const pending = !!loading && loaded + lost.length < indexed.length;
   const titleOnly = DATA.papers.length - indexed.length;
   const paper = (k) => `${fmt(k)} ${k === 1 ? "paper" : "papers"}`;
+  const entry = (k) => `${fmt(k)} ${k === 1 ? "entry" : "entries"}`;
   const searched = numbered
-    ? `Searched the numbered results of ${paper(loaded)}; ${titleOnly ? `${paper(titleOnly)} ${titleOnly === 1 ? "is" : "are"} indexed by title only and not searched for results.` : ""}`
-    : `Searched the contents of ${paper(loaded)}${titleOnly ? ` and the titles of ${paper(titleOnly)} more` : ""}.`;
+    ? `Searched the numbered results of ${paper(loaded)}.${titleOnly ? ` For the other ${entry(titleOnly)}, search by title, author or summary.` : ""}`
+    : `Searched the contents of ${paper(loaded)}${titleOnly ? ` and the titles, authors and summaries of ${entry(titleOnly)}` : ""}.`;
   const failure = lost.length ? ` The contents of ${lost.map((p) => p.title).join(", ")} could not be loaded; ${lost.length === 1 ? "its title was" : "their titles were"} still searched.` : "";
-  if (pending) return `${matched ? `Matches in ${paper(matched)} so far. ` : ""}Loading the statements and Lean names…`;
-  const head = matched ? `Matches in ${paper(matched)} of ${fmt(DATA.papers.length)}.` : numbered ? "No result has that number." : "No paper matches every word.";
+  if (pending) return `${matched ? `Matches in ${entry(matched)} so far. ` : ""}Loading the statements and Lean names…`;
+  const head = matched ? `Matches in ${entry(matched)} of ${fmt(DATA.papers.length)}.` : numbered ? "No result has that number." : "No entry matches every word.";
   return `${head} ${searched}${failure}`.replace(/\s+$/, "");
 }
 

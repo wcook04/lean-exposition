@@ -256,6 +256,7 @@ SECTIONS = [
      "Read the authors’ text alongside the linked Lean."),
     ("companion", "My explanations of other people’s results",
      "I wrote these explanations with AI. Where I include the original paper or the formaliser’s guide, I list it first."),
+    ("essays", "Essays", "Read the original essays with explanations and sources beside the text."),
     ("own", "My research",
      "I worked on eight of Paul Erdős’s problems with AI agents. For each problem there’s a short paper and a longer "
      "record, with Lean proofs of selected statements. You can also read #257 alongside its Lean here. The counterexample "
@@ -264,7 +265,8 @@ SECTIONS = [
 ]
 
 # Short names for the section links under the introduction.
-JUMP = {"lead": "Lead papers", "research": "Other researchers", "companion": "Explanations", "own": "My research"}
+JUMP = {"lead": "Lead papers", "research": "Other researchers", "companion": "Explanations",
+        "essays": "Essays", "own": "My research"}
 
 # Who the credit goes to. The colour only repeats the label printed on the entry.
 PROVENANCE = [
@@ -296,8 +298,9 @@ def entry_html(entry: dict) -> str:
     if entry.get("kind"):
         tags.append(f'<span class="tag tag--kind">{esc(entry["kind"])}</span>')
     tags_html = f'<p class="entry__tags">{"".join(tags)}</p>' if tags else ""
-    heading = "h3"
-    title = f'<{heading} class="entry__title"><a href="{esc(href)}">{esc(entry["title"])}{arrow}</a></{heading}>'
+    mark = entry.get("mark")
+    icon = f'<img class="entry__mark" src="{BASE}_index/{esc(mark)}" width="28" height="28" alt="">' if mark else ""
+    title = f'<h3 class="entry__title"><a href="{esc(href)}">{icon}{esc(entry["title"])}{arrow}</a></h3>'
     by = ""
     if tier in ("lead", "research") and entry.get("authors"):
         by = f'<p class="entry__by">{esc(short_names(entry["authors"]))}</p>'
@@ -415,7 +418,7 @@ def page_html(entries: list[dict], search_meta: dict, missing: bool, asset_hash:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading library</title>
-<meta name="description" content="Mathematics papers read beside their Lean proofs: {count} entries, from finite-time blow-up for the Navier–Stokes and Euler equations to the PCP theorem, each linked phrase opening the Lean that states it.">
+<meta name="description" content="{count} entries, including mathematics papers with links to their Lean proofs and essays with sentence-by-sentence notes.">
 <meta name="author" content="Will Cook">
 <link rel="canonical" href="{SITE_URL}">
 <meta name="color-scheme" content="light dark">
@@ -500,7 +503,7 @@ def font_css() -> str:
         for fam, w, style, stem, rng in FONTS)
 
 
-def write_assets(out: Path) -> str:
+def write_assets(out: Path, entries: list[dict]) -> str:
     target = out / "_index"
     target.mkdir(parents=True, exist_ok=True)
     styles = ROOT / "site" / "src" / "styles"
@@ -517,6 +520,8 @@ def write_assets(out: Path) -> str:
     (target / "index.js").write_text(js)
     for name in ("plectis.svg", "favicon.svg"):
         shutil.copyfile(ROOT / "site" / "public" / name, target / name)
+    for mark in {entry["mark"] for entry in entries if entry.get("mark")}:
+        shutil.copyfile(ASSETS / mark, target / mark)
     (target / "films").mkdir(exist_ok=True)
     for still in (ROOT / "site" / "public" / "films").glob("short-funnel-*.webp"):
         shutil.copyfile(still, target / "films" / still.name)
@@ -524,7 +529,7 @@ def write_assets(out: Path) -> str:
     return hashlib.sha256((css + js).encode()).hexdigest()[:10]
 
 
-EDITORIAL = ("tier", "kind", "provenance", "provenance_label", "credits", "versions", "where")
+EDITORIAL = ("tier", "kind", "provenance", "provenance_label", "credits", "versions", "where", "mark")
 
 
 def family_film(want: dict) -> dict | None:
@@ -633,7 +638,7 @@ def main() -> None:
                        "href": entry["href"], "here": not outbound(entry["href"]), "shard": shards.get(entry["id"]),
                        "pages": entry.get("pages", [])})
 
-    asset_hash = write_assets(out)
+    asset_hash = write_assets(out, entries)
     copy_fonts(out, list(instances))
     meta = {"papers": titles}
     (out / "index.html").write_text(page_html(entries, meta, False, asset_hash, spec))
@@ -660,7 +665,7 @@ def main() -> None:
     missing = page_html(entries, meta, True, asset_hash, spec).replace('<meta name="author"', '<meta name="robots" content="noindex">\n<meta name="author"')
     (out / "404.html").write_text(missing.replace("</head>", boot + "\n</head>"))
     (out / ".nojekyll").write_text("")
-    print(f"library index: {len(entries)} paper(s), {len(shards)} read here")
+    print(f"library index: {len(entries)} entries, {len(shards)} indexed by contents")
 
 
 if __name__ == "__main__":

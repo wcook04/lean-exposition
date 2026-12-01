@@ -1,6 +1,6 @@
 {
  "schema": "library-index-papers/2",
- "meaning": "The library index's list of papers, in the order the page shows them. Order: the significance of the result, with work by other researchers before Will Cook's companion writing, and his own research last. tier places an entry in a section (lead, research, companion, own); kind names what the reader opens; provenance and provenance_label name who produced or supported the result (the colour is secondary to the label); credits give each role separately; versions are the direct choices shown on the entry, the first being the main one. An entry with \"library\": true is built here from instances/<id>/ (or, with \"artifact\": true, exported into the library by its own repository) and is listed only once published; its title, authors and counts come from its instance and edition. Any other entry keeps its current site's fields, read from the files named in counted_from. film names a short video in site/src/app/family.json; the entry offers it as its last version, with its running time.",
+ "meaning": "The library index's list of papers, in the order the page shows them. Order: the significance of the result, with work by other researchers before Will Cook's companion writing, and his own research last. tier places an entry in a section (lead, research, companion, essays, own); kind names what the reader opens; provenance and provenance_label name who produced or supported the result (the colour is secondary to the label); credits give each role separately; versions are the direct choices shown on the entry, the first being the main one. An entry with \"library\": true is built here from instances/<id>/ (or, with \"artifact\": true, exported into the library by its own repository) and is listed only once published; its title, authors and counts come from its instance and edition. Any other entry keeps its current site's fields, read from the files named in counted_from. film names a short video in site/src/app/family.json; the entry offers it as its last version, with its running time.",
  "papers": [
   {
    "id": "navier-stokes",
@@ -479,6 +479,32 @@
      "note": "linked to the Lean"
     }
    ]
+  },
+  {
+   "id": "frontier-essay-reader",
+   "title": "Frontier Essay Reader",
+   "authors": [
+    "Dario Amodei",
+    "OpenAI"
+   ],
+   "href": "https://wcook04.github.io/frontier-essay-reader/",
+   "tier": "essays",
+   "kind": "Annotated essays",
+   "provenance_label": "Essays by Dario Amodei and OpenAI",
+   "sentence": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
+   "credits": [
+    [
+     "Reader",
+     "I used the funnel to explain writing outside mathematics."
+    ]
+   ],
+   "versions": [
+    {
+     "label": "Open the reader",
+     "href": "https://wcook04.github.io/frontier-essay-reader/"
+    }
+   ],
+   "mark": "frontier-essay-reader.svg"
   },
   {
    "id": "erdos-257",
