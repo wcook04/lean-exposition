@@ -60,6 +60,8 @@ interface Props extends PaperReferenceProps {
   /** Back to the preceding graph subject and reading place. */
   onBack?(): void;
   backTitle?: string;
+  /** The selected graph card's mapped words, used by its annotation and Lean. */
+  inspectedTie?: number | null;
   onReturnToSelection?: () => void;
   returnTone?: number;
   stage: Stage;
@@ -117,29 +119,25 @@ function TitleText({ card }: { card: FGCard }) {
 }
 const renderTitle = (card: FGCard) => <TitleText card={card} />;
 
-/** Plan the contents before fitting the graph. A shallow drawing may give space back to
- * the text without reducing the budget used to choose visible neighbours on the next pass. */
+/** Choose graph groups against the opening split, independent of the fitted height. */
 function usePairedGraphSize(active: boolean) {
   const pair = useRef<HTMLDivElement>(null);
   const [layoutHeight, setLayoutHeight] = useState<number>();
   useLayoutEffect(() => {
     const box = pair.current;
-    const lean = box?.firstElementChild;
-    if (!active || !box || !lean) return;
+    if (!active || !box) return;
     const header = box.querySelector(".map-pane__local-head");
     const measure = () => {
       const height = box.clientHeight;
       if (!height) return;
       const chrome = Math.ceil(header?.getBoundingClientRect().height ?? 0) + 1;
-      const available = Math.max(height * 0.4, height - lean.getBoundingClientRect().height);
       box.style.setProperty("--paired-graph-chrome", chrome + "px");
-      setLayoutHeight(Math.max(1, Math.floor(available) - chrome));
+      setLayoutHeight(Math.max(1, Math.floor(height * 0.4) - chrome));
     };
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(box);
-    observer.observe(lean);
     if (header) observer.observe(header);
     return () => observer.disconnect();
   }, [active]);
@@ -149,7 +147,7 @@ function usePairedGraphSize(active: boolean) {
   return { pair, layoutHeight, onPaintedHeight };
 }
 
-export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structures, signals, ties, readingStops = ties.stops, readingSourceReady = true, pin, decl = null, declModule, held = null, alignment = null, hoverRef, leanSlot, inert, onRecord, onInspect, onDecl, onRelease, placeOf, onOpenTie, mode, graphRequested, onMode, onCombine, onPoint, onName, passageHref, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
+export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie = null, stage, structures, signals, ties, readingStops = ties.stops, readingSourceReady = true, pin, decl = null, declModule, held = null, alignment = null, hoverRef, leanSlot, inert, onRecord, onInspect, onDecl, onRelease, placeOf, onOpenTie, mode, graphRequested, onMode, onCombine, onPoint, onName, passageHref, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
   const paperReferenceProps = { referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone };
   const edition = useEdition();
   const { graph } = edition;
@@ -385,7 +383,8 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
 
   // ---- What the dock and the Lean view show ----------------------------------------------
 
-  const openRecord = pin?.record ?? (decl ? recordOfDecl(alignment, decl) : null);
+  const openRecord = pin?.record ?? (inspectedTie !== null ? ties.index.ties[inspectedTie].record : null)
+    ?? (decl ? recordOfDecl(alignment, decl) : null);
   const heldFirst = held?.records.find(onGraph) ?? null;
   const following = (): LeanOpen => {
     if (follow.tie !== null) return { via: "follow", record: followRecord, tie: follow.tie, decl: null };
@@ -397,8 +396,8 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
       const name = tools.declOf(previewCard);
       return name ? { via: "point", record: null, tie: null, decl: name, declModule: tools.rowOf(name)?.module } : { via: "point", record: previewCard, tie: null, decl: null };
     }
-    if (decl) return { via: "pin", record: null, tie: null, decl, declModule };
-    if (pin) return { via: "pin", record: pin.record, tie: pin.tie, decl: null };
+    if (decl) return { via: "pin", record: inspectedTie === null ? null : openRecord, tie: inspectedTie, decl, declModule };
+    if (pin) return { via: "pin", record: pin.record, tie: inspectedTie ?? pin.tie, decl: null };
     if (held) {
       if (heldFirst) return { via: "pin", record: heldFirst, tie: statementFor(ties, heldFirst), decl: null };
       if (held.decl) return { via: "pin", record: null, tie: null, decl: held.decl, declModule: tools.rowOf(held.decl)?.module };
@@ -406,16 +405,16 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
     }
     return following();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [previewCard, tools, decl, declModule, pin, held, heldFirst, ties, followRecord, follow.tie, anchor, passage]);
+  }, [previewCard, tools, decl, declModule, inspectedTie, openRecord, pin, held, heldFirst, ties, followRecord, follow.tie, anchor, passage]);
   const leanOpen = useMemo<LeanOpen>(() => {
-    if (pin || decl) return { via: "pin", record: openRecord, tie: decl ? null : (pin?.tie ?? null), decl, declModule };
+    if (pin || decl) return { via: "pin", record: openRecord, tie: inspectedTie ?? pin?.tie ?? null, decl, declModule };
     if (heldFirst) return { via: "pin", record: heldFirst, tie: statementFor(ties, heldFirst), decl: null };
     if (held?.decl) return { via: "pin", record: null, tie: null, decl: held.decl, declModule: tools.rowOf(held.decl)?.module };
     if (held) return { via: "pin", record: null, tie: null, decl: null, topics: passageTopics(ties, held.anchor) };
     if (pointed) return { via: "point", record: pointed.record, tie: pointed.tie, decl: null };
     return following();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pin, decl, openRecord, declModule, held, heldFirst, tools, ties, pointed, followRecord, follow.tie, anchor, passage]);
+  }, [pin, decl, openRecord, declModule, inspectedTie, held, heldFirst, tools, ties, pointed, followRecord, follow.tie, anchor, passage]);
 
   // Auto shows the overview at the top. Away from the top the last linked passage stays in the pane.
   const unlinked = mode === "graph" && !leanSlot && follow.atTop === true && !pin && !decl && !held;

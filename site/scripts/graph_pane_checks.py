@@ -71,6 +71,7 @@ PAIRED_GEOMETRY = """() => {
     graph: box(split?.querySelector(':scope > .map-pane__local')),
     canvas: box(split?.querySelector('.map-pane__local .fg__scroll')),
     intrinsic,
+    leanFloor: 9 * parseFloat(getComputedStyle(document.documentElement).fontSize),
     subjects: split?.querySelectorAll('.map-pane__local .fg__card[data-band="subject"]').length ?? 0,
   };
 }"""
@@ -99,10 +100,10 @@ def paired_geometry(page: Page) -> tuple[bool, dict]:
     # Size from the physical paint and the width available before fitting in height.
     # The SVG marker and stroke bounds allow a few pixels of variation at either end.
     margin = 8
-    width_scale = min(1.15, (canvas["width"] - 2 * margin) / world_width)
+    width_scale = min(0.85, (canvas["width"] - 2 * margin) / world_width)
     fitted_height = world_height * width_scale + 2 * margin
     preferred_graph = fitted_height + graph["height"] - canvas["height"]
-    minimum_graph = min(0.4 * pane["height"], preferred_graph)
+    minimum_graph = min(preferred_graph, max(0.4 * pane["height"], pane["height"] - layout["leanFloor"]))
     expected_lean = min(layout["intrinsic"], pane["height"] - minimum_graph)
     expected_graph = pane["height"] - expected_lean
     layout.update(expected_lean=expected_lean, expected_graph=expected_graph)

@@ -28,7 +28,7 @@ Five consequences follow for the design.
 
 ## The three views
 
-When a linked passage has both Lean and recorded neighbours, the reader opens the Lean statement and passage annotation above the local dependency graph. The annotation uses the paper’s reading size. A shallow drawing leaves more room for a long annotation. The graph fills the remaining pane, with its cards, labels and arrows centred in the available width and height. The AI-written credit follows the annotation, in the Sources and details summary when shown.
+When a linked passage has both Lean and recorded neighbours, the combined pane shows the passage annotation, then the Lean, then the local dependency graph. Clicking a graph card keeps this order and shows the annotation tied to that card when there is one. The drawing reserves the height it needs to fit its cards, labels and arrows at reading size, and the annotation and Lean use the rest. You can scroll that top area when its content is longer than the space available. The AI-written credit follows the annotation, in the Sources and details summary when shown.
 
 **Minimise graph** switches to separate Lean and Graph tabs. In that layout the Lean tab gives the statement the full pane and the Graph tab shows the drawing with its details dock. **Combine views** restores the automatic layout. Readers with a separate **Passage** view use it for the account of the paragraph across papers and the comparison of statement and Lean.
 

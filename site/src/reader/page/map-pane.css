@@ -648,24 +648,24 @@ html[data-right-sheet] {
   flex: 1;
 }
 
-/* Reserve only the graph's preferred height for a long declaration.
-   Give the graph the full remainder so its camera can centre the drawing there. */
+/* Use the graph's fitted height and leave a scrollable reading area above it. */
 .map-pane__paired {
-  --paired-graph-size: calc(var(--paired-graph-paint, 100%) + var(--paired-graph-chrome, 0px));
+  --paired-graph-size: calc(var(--paired-graph-paint, calc(40% - var(--paired-graph-chrome, 0px))) + var(--paired-graph-chrome, 0px));
+  --paired-graph-reserve: min(var(--paired-graph-size), max(40%, calc(100% - 9rem)));
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   min-width: 0;
 }
-.map-pane__paired[data-overview-fallback] { --paired-graph-size: 40%; }
+.map-pane__paired[data-overview-fallback] { --paired-graph-reserve: 40%; }
 /* A reference's preview over the whole map: the map is what locates it, so it keeps most of the
    pane and a long statement scrolls above it. */
 .map-pane__paired[data-reference-map] > .lean-page { max-height: 42%; overflow-y: auto; overscroll-behavior: contain; }
 .map-pane__paired[data-reference-map] > .map-pane__local { min-height: 58%; }
 .map-pane__paired > .lean-page {
   flex: 0 1 auto;
-  max-height: calc(100% - min(40%, var(--paired-graph-size)));
+  max-height: calc(100% - var(--paired-graph-reserve));
 }
 .map-pane__paired > .lean-page > .lean-page__scroll {
   flex: 0 1 auto;
@@ -675,7 +675,7 @@ html[data-right-sheet] {
   flex: 1 1 0;
   flex-direction: column;
   box-sizing: border-box;
-  min-height: min(40%, var(--paired-graph-size));
+  min-height: var(--paired-graph-reserve);
   min-width: 0;
   border-top: 1px solid var(--rule-control);
 }

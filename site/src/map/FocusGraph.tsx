@@ -693,7 +693,7 @@ export function FocusGraph(props: FocusGraphProps) {
         if (!receive) lastPaint.current = null;
         if (receive && stage && bounds) {
           const margin = embedded ? 8 : FIT_MARGIN;
-          const widthScale = Math.min(FIT_MAX, (stage.clientWidth - 2 * margin) / bounds.w);
+          const widthScale = Math.min(embedded ? MIN_READ : FIT_MAX, (stage.clientWidth - 2 * margin) / bounds.w);
           if (widthScale <= 0) return;
           const paintedHeight = bounds.h * widthScale + 2 * margin + (embedded ? 0 : TOOLS_ROOM);
           const height = Math.ceil(Math.max(paintedHeight, listedNow.current ? layoutHeight : 0));

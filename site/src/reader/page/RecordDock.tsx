@@ -222,7 +222,9 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
     setChosen(0);
     setFull(false);
   }
-  const row = open.decl ? null : (rows[Math.min(chosen, rows.length - 1)] ?? null);
+  const row = open.decl
+    ? rows.find((item) => item.name === open.decl && (!open.declModule || !item.module || item.module === open.declModule)) ?? null
+    : rows[Math.min(chosen, rows.length - 1)] ?? null;
   const name = open.decl ?? row?.name ?? null;
   // The graph above a phrase's card follows the declaration its card shows.
   useEffect(() => {
@@ -281,14 +283,19 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [from]);
 
+  const inLean = Boolean(onOpenGraph);
+  const annotationRow = tie?.rows ? row as unknown as PhraseLean | null : null;
+  const phraseAnnotation = annotationRow?.annotation;
+  const annotation = inLean && phraseAnnotation;
+
   // The whole column is one scroller, so a new declaration starts at its top.
-  const showing = `${row?.module ?? open.declModule ?? ""}:${name}:${full}`;
+  const showing = `${row?.module ?? open.declModule ?? ""}:${name}:${at}:${full}`;
   useLayoutEffect(() => {
     if (scroller.current) scroller.current.scrollTop = 0;
   }, [showing]);
   // Bring the tied lines into view as the Lean arrives after a reader action.
   useEffect(() => {
-    if (!phrase) return;
+    if (!phrase || annotation) return;
     const bring = () => {
       // Only in answer to the reader: an address opened on load leaves the column where it is.
       if (sinceInput() > READER_ACT_MS) return true;
@@ -306,7 +313,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
     };
     const timers = [60, 250, 600, 1200].map((ms) => window.setTimeout(bring, ms));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [showing, phrase]);
+  }, [showing, phrase, annotation]);
 
   const empty = !record && !name;
   // Where each paper states this step. Under a phrase's card it follows the comparison and the note.
@@ -329,10 +336,6 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
         <div className="lean-wait is-compact">Loading the Lean source</div>
       </div>
     );
-  const inLean = Boolean(onOpenGraph);
-  const annotationRow = phrase ? row as unknown as PhraseLean | null : null;
-  const phraseAnnotation = annotationRow?.annotation;
-  const annotation = inLean && phraseAnnotation;
   const references = { referenceTargets, onPaperReference, paperReferenceHref };
   const relatedPaper = phrase && open.tie !== null && <OurStatements phrase={tie?.phrase} />;
   const passage = inLean && quote && <PaperPassage key={tie?.at} quote={quote} collapsible />;

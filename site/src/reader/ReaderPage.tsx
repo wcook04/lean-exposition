@@ -952,8 +952,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     : pin || held
       ? paneForStatement(selectedTieIndex === null ? undefined : ties.index.ties[selectedTieIndex], loadedAlignment, selectedRecord)
       : undefined;
-  // A record chosen in the graph keeps the pane on the graph, focused on it.
-  const fixedMode = requestedMode ?? (graphPick ? "graph" : selectedMode);
+  // Graph navigation keeps the combined pane unless the reader chose a separate tab.
+  const fixedMode = requestedMode ?? (graphPick ? "lean" : selectedMode);
   const getMode = () => {
     if (fixedMode) return fixedMode;
     const follow = paneFollow.get();
@@ -2419,6 +2419,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     onRecord: openFromMap,
     onDecl: openDeclHere,
     onInspect: inspectFromGraph,
+    inspectedTie: graphTie,
     onBack: graphPick ? backFromGraph : undefined,
     backTitle,
     held: graphPick ? null : held,
