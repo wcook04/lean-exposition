@@ -330,7 +330,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
   const names = useMemo(() => rows.map((item) => item.name), [rows]);
   // Until what the card reads from is in, the whole column, its head included (the title is the
   // paper's own once its notes arrive), is one waiting box: the head, card and Lean come together.
-  if (name && holding && !slot)
+  if (name && holding && !slot && !annotation)
     return (
       <div className="lean-page" data-via={open.via} ref={page} role="region" aria-label="The Lean">
         <div className="lean-wait is-compact">Loading the Lean source</div>
@@ -489,7 +489,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
                   No Lean is linked to this paragraph. Scroll on, or press <kbd>j</kbd> for the next linked passage.
                 </p>
               )
-            ) : name && holding ? (
+            ) : name && holding && !annotation ? (
               <div className="lean-wait is-compact">Loading the Lean source</div>
             ) : name ? (
               <>

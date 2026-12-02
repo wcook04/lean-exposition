@@ -620,7 +620,7 @@ export const DeclView = memo(function DeclView({ decl, module, shell, relation, 
   const body = (
     <>
       {!showSources && context}
-      {showSources && passageNote}
+      {passageNote}
       <CodeView code={statement} label={`Statement of ${decl.short}. Tab reaches a name; the arrow keys move between names.`} onRead={read} onOpen={onOpen} lit={isLit} />
       {!showSources && definitions}
       {foldLines > 0 && !bare && (
@@ -748,15 +748,15 @@ export function LeanBlock({ name, module: moduleName, relation, note, fidelity, 
   const whereReady = useModulesSettled(wanted);
   const unavailable = (reason: ReactNode) => (
     <>
-      <p className="lean-note">{reason}</p>
       {passageNote}
+      <p className="lean-note">{reason}</p>
       {(passageNote || foldSources) && <SourcesAndDetails annotated={Boolean(passageNote)}>{below}</SourcesAndDetails>}
     </>
   );
   if (state.status === "missing") return unavailable("This edition does not include the Lean source.");
   if (shell && !row) return unavailable(<>No declaration named <code>{name}</code> in this source.</>);
   if (loaded.status === "failed") return unavailable("The Lean source for this declaration could not be loaded.");
-  if (!shell || loaded.status !== "ready" || (!passageNote && (!extras || !whereReady))) return <div className={`lean-wait${compact ? " is-compact" : ""}`}>Loading the Lean source</div>;
+  if (!shell || loaded.status !== "ready" || (!passageNote && (!extras || !whereReady))) return <>{passageNote}<div className={`lean-wait${compact ? " is-compact" : ""}`}>Loading the Lean source</div></>;
   const decl = declIn(loaded.module, name);
   if (!decl) return unavailable(<>No declaration named <code>{name}</code> in {loaded.module.module}.</>);
   return <DeclView key={`${loaded.module.module}:${name}`} decl={decl} module={loaded.module} shell={shell} relation={relation} note={note} fidelity={fidelity} proofOpen={proofOpen} compact={compact} depth={depth} noDependencies={noDependencies} foldDependencies={foldDependencies} noTerms={noTerms} clause={clause} below={below} passageNote={passageNote} bare={bare} lines={lines} quietLines={quietLines} pointed={pointed} onName={onName} fill={fill} previewSlot={previewSlot} foldSources={foldSources} noPapers={noPapers} noHead={noHead} />;

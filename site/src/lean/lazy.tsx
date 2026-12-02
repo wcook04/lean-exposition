@@ -14,11 +14,12 @@ export const startLeanViewer = viewer.start;
 export function LazyLeanBlock(props: LeanBlockProps) {
   return (
     <Suspense
-      fallback={
+      fallback={<>
+        {props.passageNote}
         <div className={`lean-wait${props.compact ? " is-compact" : ""}`} style={{ padding: "12px 0", fontSize: "var(--fs-sm)", color: "var(--ink-3)" }}>
           Loading the Lean source
         </div>
-      }
+      </>}
     >
       <LeanBlock {...props} />
     </Suspense>
