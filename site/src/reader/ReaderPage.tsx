@@ -227,19 +227,36 @@ const OPENED = "opened";
 interface Opened {
   steps: number;
 }
-/** On the entry "Go to passage" pushed: the entry before the first graph click, and its view. */
-const GRAPH_RETURN = "graphReturn";
-interface GraphReturn {
-  key: string;
-  graph?: boolean;
-  lean?: boolean;
-  /** The text's reading position at the first graph click, measured while it was laid out there. */
-  position?: ReadingPosition | null;
-  /** The window's scroll then: the last resort when the position no longer resolves. */
-  y?: number;
-  /** In the PDF: the reading line's page, its height there in PDF units, the line and the column's horizontal place. */
-  pdf?: { page: number; y: number; inset: number; x: number; scrolled: boolean } | null;
+/** The line and graph subject left behind by one graph click. */
+interface GraphStop {
+  pick: GraphInspection | null;
+  title?: string;
+  y: number;
+  unstarted: boolean;
+  position: ReadingPosition | null;
+  pdf: GraphPdfPlace | null;
 }
+interface GraphPdfPlace extends PdfLocation {
+  inset: number;
+  x: number;
+  scrolled: boolean;
+}
+
+function animatePaperScroll(target: () => number, isCurrent: () => boolean, done?: () => void) {
+  const from = window.scrollY;
+  const started = performance.now();
+  const duration = prefersReducedMotion() ? 0 : 300;
+  const move = (now: number) => {
+    if (!isCurrent()) return;
+    const progress = duration ? Math.min(1, (now - started) / duration) : 1;
+    const eased = progress * progress * (3 - 2 * progress);
+    window.scrollTo({ top: Math.max(0, from + (target() - from) * eased), behavior: "instant" });
+    if (progress < 1) requestAnimationFrame(move);
+    else done?.();
+  };
+  requestAnimationFrame(move);
+}
+
 const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"]);
 
 function cssPx(name: string, fallback: number): number {
@@ -466,20 +483,17 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
   const [held, setHeld] = useState<HeldParagraph | null>(null);
   const heldRef = useRef(held);
   heldRef.current = held;
-  /** A record or declaration chosen in the graph: the pane's subject while the paper stays where it was. */
+  /** The selected graph card and the reading places leading to it. */
   const [graphPick, setGraphPick] = useState<GraphInspection | null>(null);
   const graphPickRef = useRef(graphPick);
   graphPickRef.current = graphPick;
-  /** What the pane showed before each card chosen in its graph, and its name: Back steps through them to the selection. */
-  const pickTrail = useRef<{ pick: GraphInspection | null; title?: string }[]>([]);
-  useEffect(() => {
-    if (!graphPick) pickTrail.current = [];
-  }, [graphPick]);
-  /** The reader's place before the first graph click, kept across any number of further clicks. */
-  const graphOrigin = useRef<(GraphReturn & { held: HeldParagraph | null }) | null>(null);
-  /** Return to original, under way: what to put back once Back has reached that entry. */
-  const graphReturning = useRef<(GraphReturn & { held: HeldParagraph | null }) | null>(null);
-  const [, setGraphReturnShown] = useState(0);
+  const pickTrail = useRef<GraphStop[]>([]);
+  const graphNavigation = useRef(0);
+  const clearGraphTrail = useCallback(() => {
+    graphNavigation.current++;
+    pickTrail.current = [];
+    setGraphPick(null);
+  }, []);
   /** On a narrow window: the inspector is closed over a selection that is still held. */
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
   const [chooser, setChooser] = useState<string | null>(null);
@@ -603,7 +617,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
   );
 
   const jumpTo = useCallback(
-    async (anchor: string, options: { smooth?: boolean; focus?: boolean } = {}) => {
+    async (anchor: string, options: { smooth?: boolean | "always"; focus?: boolean; isCurrent?: () => boolean } = {}) => {
       const body = bodyRef.current;
       if (!body) return false;
       const hit = resolveAnchor(doc, anchor);
@@ -613,7 +627,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       }
       setNotice(null);
       await body.ensure([hit.part - 1, hit.part, hit.part + 1]);
-      if (bodyRef.current !== body) return false;
+      if (bodyRef.current !== body || options.isCurrent?.() === false) return false;
       const root = paperRef.current;
       let target = hit.id ? root?.querySelector<HTMLElement>(`#${CSS.escape(hit.id)}`) : body.partElement(hit.part);
       // A passage whose section heading closes the part before it lands with that heading in view.
@@ -623,7 +637,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       }
       if (!target) return false;
       const distance = Math.abs(target.getBoundingClientRect().top);
-      const smooth = !!options.smooth && !prefersReducedMotion() && distance < window.innerHeight * 1.5;
+      const smooth = !!options.smooth && !prefersReducedMotion() && (options.smooth === "always" || distance < window.innerHeight * 1.5);
       target.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : ("instant" as ScrollBehavior) });
       if (!smooth) body.hold(target);
       if (options.focus) {
@@ -637,7 +651,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       // A smooth scroll can be cut short by parts rendering on the way; land exactly.
       const entry = entryKey();
       const settle = () => {
-        if (!target.isConnected || entryKey() !== entry) return;
+        if (!target.isConnected || options.isCurrent?.() === false || entryKey() !== entry) return;
         // Edition and history controls can wrap. Leave the heading below the strip as rendered.
         const delta = target.getBoundingClientRect().top - (readingTop() + 16);
         if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" as ScrollBehavior });
@@ -703,7 +717,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
         const parts = lines ? partsOfLines(doc.parts, lines) : [];
         if (!lines || !parts.length) return false;
         await body.ensure(options.scroll === false ? [parts[0] - 1, ...parts, parts[parts.length - 1] + 1] : [parts[0] - 2, parts[0] - 1, ...parts, parts[parts.length - 1] + 1, parts[parts.length - 1] + 2]);
-        if (bodyRef.current !== body) return false;
+        if (bodyRef.current !== body || options.isCurrent?.() === false) return false;
         const blocks = parts.flatMap((part) => blocksOf(body.partElement(part), part === parts[parts.length - 1] ? doc.parts[part].lines.end : doc.parts[part + 1]?.lines.start - 1, lines));
         if (!blocks.length) return false;
         blocks.forEach((el) => el.setAttribute("data-slice", ""));
@@ -837,32 +851,14 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     const fromPop = !!existing && existing !== previousKey;
     keyRef.current = historyKey();
     setVisit(visitOrigin());
-    // A graph selection belongs to the entry it was made on.
-    if (keyRef.current !== previousKey) {
-      setGraphPick(null);
-      graphOrigin.current = null;
-    }
-    // Back and Forward restore an earlier subject and place; a paragraph held since then is not part of it,
-    // unless Return to original is bringing back the place before a graph click, paragraph and view.
-    const returning = graphReturning.current;
-    graphReturning.current = null;
-    const back = fromPop && returning?.key === keyRef.current ? returning : null;
-    if (back) {
-      setHeld(back.held?.block?.isConnected ? back.held : null);
-      const mode = back.lean ? "lean" : back.graph ? "graph" : undefined;
-      viewKept.current = mode;
-      if (!!route.graph !== !!back.graph || !!route.lean !== !!back.lean) {
-        navigate({ ...route, graph: back.graph || undefined, lean: back.lean || undefined }, { replace: true });
-      }
-    } else if (fromPop) setHeld(null);
+    if (keyRef.current !== previousKey) clearGraphTrail();
+    if (fromPop) setHeld(null);
     const anchorChanged = route.anchor !== lastAnchor.current;
     lastAnchor.current = route.anchor;
     const atChanged = route.at !== lastAt.current;
     lastAt.current = route.at;
     const from = restoreKey();
-    // Return to original puts back the place measured at the first graph click, over whatever this entry saved since.
-    const saved = back?.position ?? (fromPop ? loadPosition(keyRef.current) : from ? loadPosition(from) : null);
-    if (back?.position) savePosition(back.position);
+    const saved = fromPop ? loadPosition(keyRef.current) : from ? loadPosition(from) : null;
     if (from) patchHistoryState({ lxRestore: undefined });
     // A pin from a sentence, or the address keeping up with the reader: the paper stays.
     const own = selfAt.current === route.at;
@@ -872,10 +868,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       stepped.current = false;
       if (fromPop || anchorChanged || atChanged || route.node || route.decl || (route.page ?? 1) > 1) unstarted.current = false;
     }
-    if (pdfPending || pdfOn || pdfOnly) {
-      if (back?.pdf) restoreGraphPdf.current(back.pdf);
-      return;
-    }
+    if (pdfPending || pdfOn || pdfOnly) return;
     const paperMoves = !own && !saved && (atChanged ? !!route.at : false);
     // Back restores the saved paper position and its exact followed slice independently.
     const restoreFollow = !!saved && !!route.at && !route.node && !route.decl;
@@ -885,8 +878,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     if (saved) {
       void restorePosition(saved).then((ok) => {
         if (ok || entryKey() !== keyRef.current) return;
-        if (back?.y !== undefined) window.scrollTo({ top: back.y, behavior: "instant" as ScrollBehavior });
-        else if (anchorChanged && route.anchor) void jumpTo(route.anchor);
+        if (anchorChanged && route.anchor) void jumpTo(route.anchor);
       });
     } else if (paperMoves) {
       // landSlice has the page.
@@ -896,7 +888,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       saveNow();
     }
     selfAnchor.current = undefined;
-  }, [route, pdfPending, pdfOn, pdfOnly, jumpTo, landSlice, restorePosition, saveNow]);
+  }, [route, pdfPending, pdfOn, pdfOnly, jumpTo, landSlice, restorePosition, saveNow, clearGraphTrail]);
 
   // ---- What is on the right page ------------------------------------------------------
 
@@ -924,6 +916,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
   const stepped = useRef(false);
   const stepRequest = useRef(0);
   const unstarted = useRef(!route.at && !route.node && !route.decl && !route.anchor && (route.page ?? 1) === 1);
+  const graphAt = graphPick?.target && "at" in graphPick.target ? graphPick.target.at : undefined;
+  const graphTie = graphPick?.target && "at" in graphPick.target ? graphPick.target.tie ?? null : null;
   const scrolledPdf = useRef(false);
   const pointed = useRef<number | null>(null);
   const pointAtRef = useRef<(t: number | null, record?: string) => void>(() => undefined);
@@ -935,12 +929,12 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       // Highlight only what is at the reading line, even when the pane keeps another subject.
       const followed = signals.follow.get().tie;
       paperHighlight.set(followed === null ? null : { tie: followed, at: ties.index.ties[followed].at });
-      statements.light("pin", pin?.tie ?? null);
-      statements.light("follow", pin ? null : followed);
+      statements.light("pin", graphTie ?? pin?.tie ?? null);
+      statements.light("follow", graphTie !== null || pin ? null : followed);
     };
     paint();
     return signals.follow.subscribe(paint);
-  }, [paperHighlight, pin, signals, statements, ties]);
+  }, [graphTie, paperHighlight, pin, signals, statements, ties]);
 
   useEffect(() => {
     statements.light("on", pin ? null : current.current);
@@ -1065,11 +1059,11 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       setReadingFollow({ tie, anchor, part, atTop });
       // The address keeps up with the reader once they have stopped, never as a history entry.
       window.clearTimeout(addressTimer);
-      if (atTop || tie === null || pinRef.current || referenceOrigin.current) return;
+      if (atTop || tie === null || pinRef.current || graphPickRef.current || referenceOrigin.current) return;
       addressTimer = window.setTimeout(() => {
         const here = hereRef.current;
         const at = ties.index.ties[tie].at;
-        if (referenceOrigin.current || current.current !== tie || here.at === at || here.node || here.beside || here.pdf) return;
+        if (graphPickRef.current || referenceOrigin.current || current.current !== tie || here.at === at || here.node || here.beside || here.pdf) return;
         selfAt.current = at;
         navigate({ ...here, at }, { replace: true });
       }, 1400);
@@ -1165,6 +1159,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       stepped.current = false;
       unstarted.current = false;
       stepRequest.current++;
+      graphNavigation.current++;
       if (hereRef.current.pdf || pdfOnly) scrolledPdf.current = true;
     };
     const onKeyScroll = (event: KeyboardEvent) => {
@@ -1426,8 +1421,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
    * reader now is. The paper stays in place, and an explicit view choice stays in effect.
    */
   const closeLean = useCallback(() => {
-    setGraphPick(null);
-    graphOrigin.current = null;
+    clearGraphTrail();
     setHeld(null);
     setSheetCollapsed(false);
     referenceOrigin.current = null;
@@ -1436,7 +1430,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     clearReferenceLanding();
     setReferencePin(null);
     releaseInPlace();
-  }, [releaseInPlace, clearReferenceLanding]);
+  }, [releaseInPlace, clearReferenceLanding, clearGraphTrail]);
 
   const closeMap = useCallback(() => {
     showMap(false);
@@ -1609,10 +1603,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
         : stepTarget(by, stepFromHere(), stepWays);
       if (next == null) return;
       unstarted.current = false;
-      if (graphPickRef.current) {
-        setGraphPick(null);
-        graphOrigin.current = null;
-      }
+      if (graphPickRef.current) clearGraphTrail();
       const tie = ties.index.ties[next];
       if (referenceOrigin.current) {
         referenceOrigin.current = null;
@@ -1649,7 +1640,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
         statements.first(next)?.focus({ preventScroll: true });
       });
     },
-    [doc, ties, statements, setReadingFollow, landSlice, pdfOn, pdfOnly, pdfByAt, clearReferenceLanding, preview, stepFromHere, stepWays],
+    [doc, ties, statements, setReadingFollow, landSlice, pdfOn, pdfOnly, pdfByAt, clearReferenceLanding, clearGraphTrail, preview, stepFromHere, stepWays],
   );
 
   useEffect(() => {
@@ -1663,10 +1654,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
           event.preventDefault();
           closeVisit();
         } else if (graphPickRef.current) {
-          // Back to what the pane showed before the graph click; the paper has not moved.
           event.preventDefault();
-          setGraphPick(null);
-          graphOrigin.current = null;
+          backFromGraph();
         } else if (inspect && (mid || paneOn)) {
           event.preventDefault();
           closeInspector();
@@ -1712,7 +1701,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [route.beside, inspect, sectionsSide, mid, action, closeVisit, closeInspector, sheetOpen, paneOn, closeSheet, closeLean, step, stepModel, openStatement, setMode, held]);
+  }, [route.beside, inspect, sectionsSide, mid, action, closeVisit, closeInspector, sheetOpen, paneOn, closeSheet, closeLean, step, stepModel, openStatement, setMode, held, backFromGraph]);
 
   // ---- Clicks inside the paper ---------------------------------------------------------
 
@@ -1889,107 +1878,114 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     const record = ties.index.ties[t].record;
     return (isPhraseLayer(ties) && phraseTitle(ties, t)) || (record ? recordName(record) : undefined);
   };
-  const paneTitleRef = useRef(paneTitle);
-  paneTitleRef.current = paneTitle;
 
-  /**
-   * A card or name chosen among a selection's neighbours in the graph (what it uses, what uses it):
-   * the pane turns to it and the paper stays where it is, with no history entry. The place before
-   * the first such click is kept for Return to original, through any number of further clicks.
-   */
-  const inspectFromGraph = useCallback(
-    (id: string, decl?: { name: string; module?: string }) => {
-      if (!graphPickRef.current || !graphOrigin.current) {
-        const here = hereRef.current;
-        // The exact place, measured now: the entry's generic saved position can drift before Return.
-        graphOrigin.current = {
-          key: entryKey(), graph: here.graph, lean: here.lean, held: heldRef.current,
-          position: pdfOn ? null : measurePosition(), y: window.scrollY, pdf: pdfOn ? pdfPlaceAtLine() : null,
-        };
-      }
-      // In the PDF only a statement with a mark on its pages is somewhere Go can land.
-      const placed = (t: number) => !pdfOn || !!pdfByAt.get(ties.index.ties[t].at)?.boxes[0];
-      let statement: number | null = null;
-      if (decl) {
-        // The declaration's statements, by its module when the graph names one; with no module, only when unambiguous.
-        const matches = ties.stops.filter((t) => {
-          const tie = ties.index.ties[t];
-          const rows = [...(tie.name ? [{ name: tie.name, module: tie.module }] : []), ...(tie.rows ?? [])];
-          return rows.some((row) => row.name === decl.name && (!decl.module || !row.module || row.module === decl.module));
-        });
-        const modules = new Set(matches.flatMap((t) => {
-          const tie = ties.index.ties[t];
-          return [...(tie.name === decl.name && tie.module ? [tie.module] : []), ...(tie.rows ?? []).filter((row) => row.name === decl.name && row.module).map((row) => row.module)];
-        }));
-        statement = !decl.module && modules.size > 1 ? null : (matches.find(placed) ?? null);
-      } else {
-        const named = statementFor(ties, id);
-        // The record's own statement, else another of its statements the PDF marks.
-        statement = named !== null && placed(named) ? named : (ties.byRecord.get(id)?.find((t) => ties.stops.includes(t) && placed(t)) ?? null);
-      }
-      // A passage of the typeset text is no destination in the PDF.
-      const target = inspectionTarget(statement, (t) => ties.index.ties[t].at, decl || pdfOn ? null : firstPassageFor(structure, [id]));
-      pickTrail.current.push({ pick: graphPickRef.current, title: paneTitleRef.current(graphPickRef.current) });
-      setGraphPick(decl ? { decl, target } : { record: id, target });
-      setSheetCollapsed(false);
-    },
-    [ties, structure, pdfOn, pdfByAt],
-  );
-  /** The pick's destination in the format on screen: none when the PDF cannot land on it. */
-  const pickTarget = (pick: GraphInspection | null) => {
-    const target = pick?.target;
-    if (!target || !pdfOn) return target ?? null;
-    return "at" in target && pdfByAt.get(target.at)?.boxes[0] ? target : null;
+  const startGraphMove = () => {
+    const request = ++graphNavigation.current;
+    const key = entryKey();
+    restoring.current?.();
+    referenceNavigation.current++;
+    stepRequest.current++;
+    // Stop an in-flight landing even when the next card has no paper location.
+    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    return () => request === graphNavigation.current && entryKey() === key;
   };
 
-  /** Back: the pane shows what it showed before the last card chosen in its graph, down to the selection itself. */
-  const backFromGraph = useCallback(() => {
-    const previous = pickTrail.current.pop()?.pick ?? null;
-    if (!previous) graphOrigin.current = null;
-    setGraphPick(previous);
-    setSheetCollapsed(false);
-  }, []);
-  /** The name of what Back returns to, recorded when the pane left it. */
-  const backTitle = graphPick ? pickTrail.current[pickTrail.current.length - 1]?.title : undefined;
-
-  /** Go to passage: the paper follows the graph selection's mapped passage, as one history entry. */
-  const goToGraphPick = () => {
-    const pick = graphPickRef.current;
-    const origin = graphOrigin.current;
-    const target = pickTarget(pick);
-    if (!target || !origin) return;
-    const here = hereRef.current;
-    setGraphPick(null);
-    graphOrigin.current = null;
-    setHeld(null);
-    const clear = { node: undefined, decl: undefined, declModule: undefined, beside: undefined };
-    if ("at" in target) {
-      const page = pdfOn ? pdfByAt.get(target.at)?.boxes[0]?.[0] : undefined;
-      go({ ...here, ...clear, anchor: undefined, at: target.at, page });
-      if (!pdfOn && here.at === target.at) void landSlice(target.at, { smooth: true });
-    } else {
-      go({ ...here, ...clear, at: undefined, anchor: target.anchor, page: undefined });
-      if (!pdfOn && here.anchor === target.anchor) void jumpTo(target.anchor, { smooth: true });
+  /** Open a neighbour and bring its mapped passage to the reading line. */
+  const inspectFromGraph = (id: string, decl?: { name: string; module?: string }) => {
+    const placed = (at: string) => !pdfOn || !!pdfByAt.get(at)?.boxes[0];
+    const placedTie = (t: number) => placed(ties.index.ties[t].at);
+    const named = statementFor(ties, id);
+    const block = ties.index.canonical?.[id];
+    const atBlock = block ? `b${block[1]}-${block[2]}` : undefined;
+    let statement: number | null = null;
+    if (decl) {
+      // A declaration name without a module must resolve unambiguously in the paper.
+      const modules = new Set<string>();
+      const matches = ties.stops.filter((t) => {
+        const tie = ties.index.ties[t];
+        const rows = [...(tie.name ? [{ name: tie.name, module: tie.module }] : []), ...(tie.rows ?? [])];
+        const linked = rows.filter((row) => row.name === decl.name && (!decl.module || !row.module || row.module === decl.module));
+        for (const row of linked) if (row.module) modules.add(row.module);
+        return linked.length > 0;
+      });
+      if (decl.module || modules.size <= 1) {
+        if (named !== null && matches.includes(named) && placedTie(named)) statement = named;
+        else {
+          // As in the essay reader, prefer the nearest occurrence when a declaration is
+          // discussed in more than one place. An explicit statement takes priority.
+          const from = pdfOn ? pdfByte.current : doc.parts[signals.part.get()]?.span.start;
+          const rank = (t: number) => {
+            const tie = ties.index.ties[t];
+            const byte = ties.index.segments[ties.segmentsOf[t][0]]?.[0];
+            return {
+              stated: tie.role === "statement" || tie.role === "definition",
+              distance: from === undefined || byte === undefined ? 0 : Math.abs(byte - from),
+            };
+          };
+          statement = matches.filter(placedTie).sort((a, b) => {
+            const x = rank(a), y = rank(b);
+            return Number(y.stated) - Number(x.stated) || x.distance - y.distance;
+          })[0] ?? null;
+        }
+      }
+    } else if (named !== null && placedTie(named)) statement = named;
+    else if (!atBlock || !placed(atBlock)) {
+      statement = ties.byRecord.get(id)?.find((t) => ties.stops.includes(t) && placedTie(t)) ?? null;
     }
-    writeEntry(GRAPH_RETURN, { key: origin.key, graph: origin.graph, lean: origin.lean, position: origin.position, y: origin.y, pdf: origin.pdf } satisfies GraphReturn);
-    graphReturning.current = null;
-    graphHeld.current = { key: origin.key, held: origin.held };
-    setGraphReturnShown((n) => n + 1);
+    // Without a mapping in this view the card can still be inspected in the pane.
+    const target = inspectionTarget(statement, (t) => ties.index.ties[t].at,
+      decl || pdfOn ? null : firstPassageFor(structure, [id]), atBlock && placed(atBlock) ? atBlock : undefined);
+    const previous = graphPickRef.current;
+    pickTrail.current.push({
+      pick: previous,
+      title: paneTitle(previous),
+      y: window.scrollY,
+      unstarted: unstarted.current,
+      position: pdfOn ? null : measurePosition(),
+      pdf: pdfOn ? pdfPlaceAtLine() : null,
+    });
+    const isCurrent = startGraphMove();
+    setGraphPick(decl ? { decl, target } : { record: id, target });
+    setSheetCollapsed(false);
+    if (!target) return;
+    unstarted.current = false;
+    if (pdfOn) {
+      const box = "at" in target ? pdfByAt.get(target.at)?.boxes[0] : undefined;
+      if (box) {
+        scrolledPdf.current = true;
+        scrollOnPdf({ page: box[0], y: box[2] }, isCurrent, undefined, readingLine);
+      }
+    } else if ("at" in target) {
+      void landSlice(target.at, { node: target.tie !== undefined && !decl ? id : undefined, smooth: "always", isCurrent });
+    } else {
+      stepped.current = false;
+      void jumpTo(target.anchor, { smooth: "always", isCurrent });
+    }
   };
-  const graphHeld = useRef<{ key: string; held: HeldParagraph | null } | null>(null);
 
-  /** Return to original: Back to the entry before the first graph click, its place, view and paragraph. */
-  const returnFromGraph = () => {
-    const back = readEntry<GraphReturn>(GRAPH_RETURN);
-    if (!back) return;
-    const held = graphHeld.current?.key === back.key ? graphHeld.current.held : null;
-    graphReturning.current = { ...back, held };
-    window.history.back();
-  };
-  const dismissGraphReturn = () => {
-    writeEntry(GRAPH_RETURN, undefined);
-    setGraphReturnShown((n) => n + 1);
-  };
+  /** Back restores the previous graph subject and the reading line left when it was open. */
+  function backFromGraph() {
+    const previous = pickTrail.current.pop();
+    if (!previous) return;
+    const isCurrent = startGraphMove();
+    setGraphPick(previous.pick);
+    setSheetCollapsed(false);
+    unstarted.current = previous.unstarted;
+    stepped.current = false;
+    paperRef.current?.querySelectorAll("[data-slice]").forEach((el) => el.removeAttribute("data-slice"));
+    const fallback = () => {
+      if (isCurrent()) window.scrollTo({ top: previous.y, behavior: "instant" });
+    };
+    if (previous.pdf && pdfOn) {
+      if (!restoreGraphPdf(previous.pdf, isCurrent)) fallback();
+    } else if (previous.position && !pdfOn) {
+      void restorePosition(previous.position, isCurrent).then((ok) => {
+        if (!ok) fallback();
+        else update.current();
+      });
+    } else fallback();
+  }
+  const backTitle = graphPick ? pickTrail.current.at(-1)?.title : undefined;
 
   /** A declaration's card becomes the subject as one history entry. */
   const openDeclHere = useCallback(
@@ -2219,34 +2215,27 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     };
   }, [subjectKey, stage, pdfOn, clearReferenceLanding]);
 
-  const scrollToReference = (target: () => number, navigation: number, done?: () => void) => {
-    const from = window.scrollY;
-    const started = performance.now();
-    const duration = prefersReducedMotion() ? 0 : 300;
-    const move = (now: number) => {
-      if (referenceNavigation.current !== navigation) return;
-      const progress = duration ? Math.min(1, (now - started) / duration) : 1;
-      const eased = progress * progress * (3 - 2 * progress);
-      window.scrollTo({ top: Math.max(0, from + (target() - from) * eased), behavior: "instant" });
-      if (progress < 1) requestAnimationFrame(move);
-      else done?.();
-    };
-    requestAnimationFrame(move);
-  };
+  const scrollToReference = (target: () => number, navigation: number, done?: () => void) =>
+    animatePaperScroll(target, () => referenceNavigation.current === navigation, done);
 
-  const pdfReferencePage = (page: number) =>
-    paperRef.current?.querySelector<HTMLElement>(`.pdf-view [data-page="${page}"]`) ?? null;
+  function pdfReferencePage(page: number) {
+    return paperRef.current?.querySelector<HTMLElement>(`.pdf-view [data-page="${page}"]`) ?? null;
+  }
 
-  const pdfReferenceScroll = (position: PdfLocation, navigation: number, after?: () => void, inset?: number) => {
+  function scrollOnPdf(position: PdfLocation, isCurrent: () => boolean, done?: () => void, inset = () => readingTop() + 16) {
     const element = pdfReferencePage(position.page);
     const paperWidth = pdfMarks?.pages[position.page - 1]?.[0];
-    if (!element || !paperWidth) return;
-    scrollToReference(() => element.getBoundingClientRect().top + window.scrollY
-      + position.y * element.clientWidth / paperWidth - (inset ?? readingTop() + 16), navigation, after);
-  };
+    if (!element || !paperWidth) return false;
+    animatePaperScroll(() => element.getBoundingClientRect().top + window.scrollY
+      + position.y * element.clientWidth / paperWidth - inset(), isCurrent, done);
+    return true;
+  }
+
+  const pdfReferenceScroll = (position: PdfLocation, navigation: number, done?: () => void, inset?: number) =>
+    scrollOnPdf(position, () => referenceNavigation.current === navigation, done, inset === undefined ? undefined : () => inset);
 
   /** Where the PDF's reading line stands: its page, its height there in PDF units, and the column's horizontal place. */
-  function pdfPlaceAtLine(): NonNullable<GraphReturn["pdf"]> | null {
+  function pdfPlaceAtLine(): GraphPdfPlace | null {
     const line = readingTop() + 16;
     const pages = Array.from(paperRef.current?.querySelectorAll<HTMLElement>(".pdf-view [data-page]") ?? []);
     const element = pages.find((page) => page.getBoundingClientRect().bottom >= line) ?? pages.at(-1);
@@ -2260,21 +2249,20 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
     return { page, y, inset: line, x, scrolled: scrolledPdf.current };
   }
 
-  /** Return to original in the PDF: the same line of the same page, held while the pages and the PDF's own landing settle. */
-  const restoreGraphPdf = useRef<(place: NonNullable<GraphReturn["pdf"]>) => void>(() => undefined);
-  restoreGraphPdf.current = (place) => {
-    restoring.current?.();
-    scrolledPdf.current = place.scrolled;
-    const at = () => {
+  function restoreGraphPdf(place: GraphPdfPlace, isCurrent: () => boolean) {
+    return scrollOnPdf(place, isCurrent, () => {
       const sheet = pdfReferencePage(place.page);
-      const width = pdfMarks?.pages[place.page - 1]?.[0];
-      if (!sheet || !width) return null;
-      const view = sheet.closest<HTMLElement>(".pdf-view");
-      if (view) view.scrollLeft = Math.max(0, place.x * sheet.clientWidth - view.clientWidth / 2);
-      return sheet.getBoundingClientRect().top + window.scrollY + place.y * sheet.clientWidth / width - place.inset;
-    };
-    restoring.current = restoreScroll({ window: at }, { limit: 20000, settle: 3000, refit: true });
-  };
+      const view = sheet?.closest<HTMLElement>(".pdf-view");
+      if (view && sheet) view.scrollLeft = Math.max(0, place.x * sheet.clientWidth - view.clientWidth / 2);
+      scrolledPdf.current = place.scrolled;
+      const top = () => {
+        const width = pdfMarks?.pages[place.page - 1]?.[0];
+        if (!sheet?.isConnected || !width || !isCurrent()) return null;
+        return sheet.getBoundingClientRect().top + window.scrollY + place.y * sheet.clientWidth / width - place.inset;
+      };
+      restoring.current = restoreScroll({ window: top }, { limit: 20000, settle: 3000, refit: true });
+    }, () => place.inset);
+  }
 
   const followPaperReference = (target: PaperReferenceTarget, key: string) => {
     if (pdfOn && (target.page === undefined || target.y === undefined)) return;
@@ -2371,8 +2359,6 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
         ))
       : undefined;
   const inspecting = !!inspect;
-  const graphReturn = readEntry<GraphReturn>(GRAPH_RETURN);
-  const goTarget = pickTarget(graphPick);
   // Beside the right page the inspector takes the Lean page's place instead of a column.
   const columnInspector = inspecting && mid && !paneOn;
   const outlineAvailable = mid && !(columnInspector && !wide) && !(paneOn && !outlineRoom);
@@ -2596,36 +2582,6 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
               <span className="reader-strip__word">Show pane</span>
             </button>
           )}
-          {goTarget && !route.beside && (
-            <div className="reader-strip__visit">
-              <button
-                type="button"
-                className="control reader-strip__return reader-strip__go"
-                title={`Go to ${"at" in goTarget ? placeWords(ties.index.ties[goTarget.tie].anchor ?? undefined, goTarget.at) : placeWords(goTarget.anchor)} in the paper`}
-                onClick={goToGraphPick}
-              >
-                Go to passage
-                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-                  <path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
-          )}
-          {graphReturn && !graphPick && !route.beside && (
-            <div className="reader-strip__visit">
-              <button type="button" className="control reader-strip__return" onClick={returnFromGraph}>
-                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-                  <path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Return to original
-              </button>
-              <button type="button" className="reader-strip__dismiss" aria-label="Stay here and remove the button that returns to the original place" onClick={dismissGraphReturn}>
-                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
-                  <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
-          )}
           {visit && !route.beside && (
             <div className="reader-strip__visit">
               <button type="button" className="control reader-strip__return" onClick={returnToOrigin}>
@@ -2675,8 +2631,8 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
             label={side === "adapted" ? `Adapted edition · ${pdfLabel ?? "PDF"}` : undefined}
             marks={pdfMarks}
             at={route.at}
-            pinned={!!selectedPin}
-            selectionAt={referencePin ? selectedTie?.at : undefined}
+            pinned={!!graphAt || !!selectedPin}
+            selectionAt={graphAt ?? (referencePin ? selectedTie?.at : undefined)}
             shownTie={paperHighlight}
             preview={preview}
             page={route.page}

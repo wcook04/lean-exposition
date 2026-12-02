@@ -57,7 +57,7 @@ export interface HeldParagraph {
 }
 
 interface Props extends PaperReferenceProps {
-  /** Back to what the pane showed before the last card chosen in its graph, and that view's name. */
+  /** Back to the preceding graph subject and reading place. */
   onBack?(): void;
   backTitle?: string;
   onReturnToSelection?: () => void;
@@ -84,7 +84,7 @@ interface Props extends PaperReferenceProps {
   inert?: boolean;
   /** A record was chosen (a card, a link in the route): it becomes the subject. */
   onRecord?(id: string): void;
-  /** A neighbour chosen in the graph: the pane turns to it and the paper stays put. Without it, onRecord and onDecl. */
+  /** A neighbour chosen in the graph: open it and follow its mapped passage. Without it, onRecord and onDecl. */
   onInspect?(id: string, decl?: { name: string; module?: string }): void;
   /** A declaration was chosen: it becomes the subject. */
   onDecl?(name: string, module?: string): void;
@@ -437,7 +437,6 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   const onTrace = useCallback((id: string) => navigate({ view: "map", goal, node: id, trace: "rests" }), [goal]);
   const onTreeSelect = useCallback((id: string | null) => {
     if (!id) return;
-    // Beside a reader that inspects graph choices, the whole map is a graph too: the paper stays put.
     if (onInspect) {
       setPreviewCard(null);
       onSubject(id);

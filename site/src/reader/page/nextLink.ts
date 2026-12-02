@@ -78,19 +78,20 @@ export function hasOpeningMap(
 export interface GraphInspection {
   record?: string;
   decl?: { name: string; module?: string };
-  /** Only a mapping this paper records: a tied statement, else a passage that names the record. */
-  target: { at: string; tie: number } | { anchor: string } | null;
+  /** A mapped statement, its exact block, or a passage that names the record. */
+  target: { at: string; tie?: number } | { anchor: string } | null;
 }
 
 /**
- * The place a graph inspection's passage is mapped to: the statement the tie index gives the
- * record or declaration, else a passage of the paper that names the record. Nothing is inferred.
+ * Use the recorded statement or block before a passage that names the record.
  */
 export function inspectionTarget(
   statement: number | null,
   atOf: (t: number) => string,
   passage: string | null,
+  block?: string,
 ): GraphInspection["target"] {
   if (statement !== null) return { at: atOf(statement), tie: statement };
+  if (block) return { at: block };
   return passage ? { anchor: passage } : null;
 }

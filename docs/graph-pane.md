@@ -41,7 +41,7 @@ The subject is set, in this order of precedence, by:
 3. a paragraph the reader clicked;
 4. the paragraph under the reading line, as the reader scrolls.
 
-A clicked subject holds until the reader clicks something else, presses Escape or chooses to follow the paper again. Escape returns the pane to following the paper.
+A clicked subject holds until the reader clicks something else or chooses to follow the paper again. While following graph cards, Escape acts as the pane’s Back button. With no graph history, Escape releases the paper selection.
 
 For a passage with no linked Lean, the Lean view says "No Lean is linked to this paragraph." The whole proof map can still be read on its own, with no local step selected for that passage.
 
@@ -56,7 +56,7 @@ For a passage with no linked Lean, the Lean view says "No Lean is linked to this
 - On opening, the reader fits the cards, labels and connecting lines with a margin and centres the shape they draw. It enlarges a small neighbourhood up to 1.15 times its original size. Unused column space does not affect the fitted centre. A column can group its cards by topic or kind. A neighbour stands on its own or belongs to one group. Cards shown beneath a group heading count toward that group's total.
 - Clicking a group of eight or fewer opens it in place: all its members stand under its name, joined by a bracket, and the group stays in view. Clicking the group's name again restores the shorter view.
 - Clicking a group of more than eight lists its members in a panel over the side of the drawing the group is on (on the left for what uses the subject, on the right for what it uses), at most 360 pixels wide. The drawing holds its camera when the list opens. In the combined view the area can grow to make room for the list, then return to the fitted height when the list closes. The panel has the group's name and count, a button "Back to the graph", a field "Search these members" over the plain title, number and Lean name of every member of the group, a line such as "1–20 of 36 members" or "3 of 36 members match", twenty members to a page with Previous and Next, each with its whole title, its number and its kind. Pointing at a member previews it in the dock, as pointing at a node does; clicking it makes it the subject. Escape or "Back to the graph" closes the panel and returns the keyboard to the group's button. The search and the page of each group are kept until the subject changes. One panel is open at a time; it fades in over 160ms, at once under reduced motion.
-- Lines between two neighbours are left out. Clicking a neighbour puts it in the middle with its own neighbourhood.
+- Lines between two neighbours are left out. Clicking a neighbour puts it in the middle with its own neighbourhood. When the current rendition of the paper has a mapped passage, the paper scrolls to it, with an immediate jump under reduced motion. The pane’s **Back** button returns to the preceding graph subject and the exact reading position left there.
 
 ### Moving about
 

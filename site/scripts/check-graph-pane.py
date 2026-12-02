@@ -5,7 +5,7 @@ For each paper, at 1440x900 and 2560x1440, the pane is checked while following t
 (two places), after a phrase is clicked and after a neighbour card is clicked, with the shared
 assertions of `graph_pane_checks.py` (`check_graph_pane`, then `check_groups`, which opens the largest group). Then it checks what
 the shared module cannot know about this reader: a click on a phrase or a card keeps the view,
-Escape returns to following the paper, and the dock under the graph is never empty.
+Back restores the reading position, Escape returns to following the paper, and the dock under the graph is never empty.
 
     python site/scripts/check-graph-pane.py http://127.0.0.1:8651/lean-exposition-site/ [--papers short long] [--shots DIR --name sk]
 
@@ -46,6 +46,18 @@ def settle(page: Page, ms: int = 1400) -> None:
 
 def view(page: Page) -> str:
     return page.evaluate("() => document.querySelector('.map-pane')?.dataset.view ?? ''")
+
+
+def reading_place(page: Page) -> dict:
+    """The first visible source line and its offset below the reader controls."""
+    return page.evaluate("""() => {
+      const top = document.querySelector('.reader-strip')?.getBoundingClientRect().bottom ?? 0;
+      const line = [...document.querySelectorAll('.paper [data-line]')].find((el) => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 && box.bottom > top + 4;
+      });
+      return { y: scrollY, line: line?.dataset.line, inset: line?.getBoundingClientRect().top };
+    }""")
 
 
 def click_phrase(page: Page, nth: int) -> bool:
@@ -259,6 +271,7 @@ def main() -> int:
                 if card.count():
                     want = card.get_attribute("data-card")
                     card.scroll_into_view_if_needed()
+                    before = reading_place(page)
                     card.click()
                     settle(page)
                     subjects = page.evaluate("() => [...document.querySelectorAll('.fg__card[data-band=subject]')].map((c) => c.dataset.card)")
@@ -269,7 +282,20 @@ def main() -> int:
                     failures += check_graph_pane(page, f"{label}: card clicked", dock=DOCK)
                     failures += check_groups(page, f"{label}: card clicked")
                     shot("card")
-                # Escape follows the paper again and keeps the view.
+                    back = page.locator(".map-pane__back").first
+                    back.click()
+                    settle(page)
+                    returned = reading_place(page)
+                    # Typesetting more of the manuscript can change the document's total height.
+                    same_line = (
+                        before.get("line") is not None and before.get("line") == returned.get("line")
+                        and abs(before["inset"] - returned["inset"]) <= 6
+                    )
+                    if not same_line and abs(returned["y"] - before["y"]) > 6:
+                        failures.append(f"{label}: Back restored {returned}, expected {before}")
+                    if back.count():
+                        failures.append(f"{label}: Back left a graph selection open")
+                # Escape releases the original phrase selection and keeps the view.
                 page.keyboard.press("Escape")
                 settle(page)
                 query = parse_qs(urlsplit(page.url).query)

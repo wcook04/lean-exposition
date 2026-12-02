@@ -60,6 +60,7 @@ describe("what the pane opens on, and where a graph choice goes", () => {
 
   it("offers a statement, else a recorded passage, else nothing", () => {
     expect(inspectionTarget(3, at, "p")).toEqual({ at: at(3), tie: 3 });
+    expect(inspectionTarget(null, at, "p", "b10-20")).toEqual({ at: "b10-20" });
     expect(inspectionTarget(null, at, "p")).toEqual({ anchor: "p" });
     expect(inspectionTarget(null, at, null)).toBeNull();
   });
