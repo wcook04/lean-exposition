@@ -355,9 +355,17 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
 
   const [previewCard, setPreviewCard] = useState<string | null>(null);
   const previewTimer = useRef(0);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const waitForPointer = useRef(false);
+  const keepSubject = useCallback(() => {
+    waitForPointer.current = true;
+    window.clearTimeout(previewTimer.current);
+    setPreviewCard(null);
+  }, []);
   const onCardHover = useCallback((id: string | null) => {
     window.clearTimeout(previewTimer.current);
     if (!id) return setPreviewCard(null);
+    if (waitForPointer.current) return;
     previewTimer.current = window.setTimeout(() => setPreviewCard(id), POINT_DWELL);
   }, []);
   useEffect(() => () => window.clearTimeout(previewTimer.current), []);
@@ -366,13 +374,13 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   /** A card or a link in the route was chosen: it becomes the subject. */
   const onSubject = useCallback(
     (id: string) => {
-      setPreviewCard(null);
+      keepSubject();
       const name = tools.declOf(id);
       if (onInspect) onInspect(id, name ? { name, module: tools.rowOf(name)?.module } : undefined);
       else if (name) onDecl?.(name, tools.rowOf(name)?.module);
       else onRecord?.(id);
     },
-    [tools, onDecl, onRecord, onInspect],
+    [tools, onDecl, onRecord, onInspect, keepSubject],
   );
 
   // ---- What the dock and the Lean view show ----------------------------------------------
@@ -768,10 +776,30 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, stage, structu
   );
 
   return (
-    <section ref={rootRef} tabIndex={-1} className="map-pane" data-view={fill ? "panel" : mode} aria-label="The Lean and the proof map" inert={inert ? true : undefined}>
+    <section
+      ref={rootRef}
+      tabIndex={-1}
+      className="map-pane"
+      data-view={fill ? "panel" : mode}
+      aria-label="The Lean and the proof map"
+      inert={inert ? true : undefined}
+      onPointerMove={(event) => {
+        const next = { x: event.clientX, y: event.clientY };
+        const before = pointer.current;
+        if (!waitForPointer.current) {
+          pointer.current = next;
+          return;
+        }
+        // Recentring can put a different card under the same pointer. Wait for the reader to move.
+        if (before && Math.hypot(next.x - before.x, next.y - before.y) < 6) return;
+        pointer.current = next;
+        waitForPointer.current = false;
+        if (!paired) onCardHover((event.target as Element).closest<HTMLElement>(".fg__card[data-card]")?.dataset.card ?? null);
+      }}
+    >
       {showToolbar && <div className="map-pane__bar">
         {onBack && (
-          <button type="button" className="map-pane__back" onClick={onBack} aria-label={backTitle ? `Back to ${backTitle}` : "Back"}>
+          <button type="button" className="map-pane__back" onClick={() => { keepSubject(); onBack(); }} aria-label={backTitle ? `Back to ${backTitle}` : "Back"}>
             <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
               <path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
