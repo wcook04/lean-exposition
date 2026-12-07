@@ -184,7 +184,7 @@ function Passage({ records, ties, alignment, onPick, onPoint }: { records: reado
   );
 }
 
-export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, onName, from, passageHref, onOpenLean, onOpenGraph, expansionBelow, emptySlot, brief, onBrief, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
+export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, onName, from, passageHref, onOpenLean, onOpenGraph, expansionBelow, emptySlot, brief, onBrief, referenceTargets, onPaperReference, paperReferenceHref, leanIndex, onReturnToSelection, returnTone }: Props) {
   const { graph } = useEdition();
   const page = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -340,7 +340,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
         <div className="lean-wait is-compact">Loading the Lean source</div>
       </div>
     );
-  const references = { referenceTargets, onPaperReference, paperReferenceHref };
+  const references = { referenceTargets, onPaperReference, paperReferenceHref, leanIndex, leanContext: row ?? undefined };
   const annotationProps = {
     reviewed: annotationRow?.annotation_references,
     detail: annotationRow?.annotation_detail,

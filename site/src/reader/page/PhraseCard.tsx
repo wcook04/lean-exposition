@@ -15,6 +15,9 @@ import { fitNow, markWideMaths } from "./PaperBody";
 import site from "@instance/site";
 import { Signal } from "./signal";
 import { useLeanNote } from "../../lean/noteSummaries";
+import { findAnnotationDecl, type LeanIndex } from "../../lean/resolve";
+import { showInHost } from "../../lean/walk";
+import { routeHref } from "../../app/router";
 
 const cache = new Map<Stage, Promise<PhraseNotes | null>>();
 /** Each paper's notes once they have arrived, so a card mounted later has them in its first render. */
@@ -187,6 +190,8 @@ export interface PaperReferenceProps {
   referenceTargets?: Readonly<Record<string, PaperReferenceTarget>>;
   onPaperReference?: (target: PaperReferenceTarget, key: string) => void;
   paperReferenceHref?: (target: PaperReferenceTarget) => string;
+  leanIndex?: LeanIndex;
+  leanContext?: { name: string; module: string };
 }
 
 const REFERENCE_KINDS: Readonly<Record<string, string>> = {
@@ -251,10 +256,37 @@ function linkPaperReferences(html: string, { referenceTargets, paperReferenceHre
   return template.innerHTML;
 }
 
-function referenceClick({ referenceTargets, onPaperReference }: PaperReferenceProps) {
-  if (!referenceTargets || !onPaperReference) return undefined;
+/** Link inline code only where it resolves to a declaration in this edition. */
+function linkLeanReferences(html: string, { leanIndex, leanContext }: PaperReferenceProps): string {
+  if (!leanIndex || typeof document === "undefined") return html;
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  for (const code of template.content.querySelectorAll("code")) {
+    if (code.closest("a, pre, math, .katex")) continue;
+    const row = findAnnotationDecl(leanIndex, code.textContent?.trim() ?? "", leanContext);
+    if (!row) continue;
+    const link = document.createElement("a");
+    link.className = "annotation-lean-reference";
+    link.href = routeHref({ view: "lean", decl: row.name, module: row.module });
+    link.dataset.leanName = row.name;
+    link.dataset.leanModule = row.module;
+    code.replaceWith(link);
+    link.append(code);
+  }
+  return template.innerHTML;
+}
+
+function referenceClick({ referenceTargets, onPaperReference, leanIndex, leanContext }: PaperReferenceProps) {
+  if (!leanIndex && !(referenceTargets && onPaperReference)) return undefined;
   return (event: MouseEvent<HTMLElement>) => {
     if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const lean = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-lean-name]") : null;
+    if (lean?.dataset.leanName && lean.dataset.leanModule) {
+      const { leanName: name, leanModule: module } = lean.dataset;
+      if (showInHost({ name, module, short: name.slice(name.lastIndexOf(".") + 1), from: leanContext?.name })) event.preventDefault();
+      return;
+    }
+    if (!referenceTargets || !onPaperReference) return;
     const source = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[data-paper-reference]");
     const key = source && source.dataset.paperReference;
     const target = key && referenceTargets[key];
@@ -331,8 +363,8 @@ export function ExpandedAnnotation({ markdown, onOpen, ...references }: PaperRef
   const html = useMemo(() => {
     if (!loaded) return null;
     const rendered = renderSlice(markdown, { stage: "", documentPath: "/", documentPaths: {} });
-    return linkPaperReferences(rendered.html, references);
-  }, [loaded, markdown, references.referenceTargets, references.paperReferenceHref]);
+    return linkLeanReferences(linkPaperReferences(rendered.html, references), references);
+  }, [loaded, markdown, references.referenceTargets, references.paperReferenceHref, references.leanIndex, references.leanContext]);
   useLayoutEffect(() => {
     if (html === null || !body.current) return;
     const stop = markWideMaths(body.current);
@@ -359,7 +391,8 @@ export function ExpandedAnnotation({ markdown, onOpen, ...references }: PaperRef
 
 /** The note is edited for this passage and its active declaration. */
 export function PassageAnnotation({ text, reviewed, detail, explanation, creditInSources = false, showExpansion = true, ...references }: PaperReferenceProps & { text: string; reviewed?: readonly AnnotationReference[]; detail?: AnnotationDetail; explanation?: PhraseExplanation; creditInSources?: boolean; showExpansion?: boolean }) {
-  const html = reviewed ? reviewedAnnotation(text, reviewed, references) : linkPaperReferences(noteHtml(text).html, references);
+  const annotated = reviewed ? reviewedAnnotation(text, reviewed, references) : linkPaperReferences(noteHtml(text).html, references);
+  const html = linkLeanReferences(annotated, references);
   const moments = taoMoments(detail, explanation);
   return (
     <section className="phrase-card passage-annotation" aria-label="Passage annotation" onClick={referenceClick(references)}>

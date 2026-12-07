@@ -148,7 +148,6 @@ function usePairedGraphSize(active: boolean) {
 }
 
 export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie = null, stage, structures, signals, ties, readingStops = ties.stops, readingSourceReady = true, pin, decl = null, declModule, held = null, alignment = null, hoverRef, leanSlot, inert, onRecord, onInspect, onDecl, onRelease, placeOf, onOpenTie, mode, graphRequested, onMode, onCombine, onPoint, onName, passageHref, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
-  const paperReferenceProps = { referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone };
   const edition = useEdition();
   const { graph } = edition;
   const rootRef = useRef<HTMLElement>(null);
@@ -220,6 +219,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
 
   const shellState = useLeanShell();
   const shell = shellState.status === "ready" ? shellState.shell : null;
+  const paperReferenceProps = { referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone, leanIndex: shell?.index };
   const places = useMemo(
     () => paperPlaces(ties, (structures[stage]?.paper.sections ?? []).map((s) => ({ start: s.heading_span.start_byte, title: s.title }))),
     [ties, structures, stage],
@@ -861,7 +861,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
           />
           {expansion && (
             <div className="map-pane__expansion phrase-card" data-open={readingExpansion || undefined}>
-              <ExpandedAnnotation key={expansionKey} markdown={expansion} onOpen={setExpanded} {...paperReferenceProps} />
+              <ExpandedAnnotation key={expansionKey} markdown={expansion} onOpen={setExpanded} {...paperReferenceProps} leanContext={phraseRow} />
             </div>
           )}
           {paired && (

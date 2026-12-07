@@ -6,7 +6,7 @@ import type { LeanDeclaration, LeanModule, LeanModules } from "../src/api/lean";
 import type { LeanShell } from "../src/lean/data";
 import { signatureText } from "../src/lean/data";
 import { DeclView, LeanFacts } from "../src/lean/LeanBlock";
-import { AnnotationSources, PassageAnnotation } from "../src/reader/page/PhraseCard";
+import { AnnotationSources, ExpandedAnnotation, PassageAnnotation } from "../src/reader/page/PhraseCard";
 import { buildIndex } from "../src/lean/resolve";
 import { hasLeanHost, hostLean, showInHost } from "../src/lean/walk";
 import { paperBlocks, orderStatements, statementRows } from "../src/search/corpus";
@@ -83,6 +83,36 @@ describe("LeanBlock's props", () => {
     expect(view.querySelector(".lean-block__proof .lean-line.is-lit")).not.toBeNull();
     expect(view.querySelectorAll(".passage-annotation")).toHaveLength(1);
     await act(async () => fold.click());
+  });
+
+  it("walks from a Lean name in a short or expanded annotation to the indexed declaration", async () => {
+    const open = vi.fn();
+    const unhost = hostLean(open);
+    const view = await render(
+      <>
+        <PassageAnnotation text="Use `OAI.helper` at `x`." leanIndex={shell.index} leanContext={{ name: main.name, module: module.module }} />
+        <ExpandedAnnotation markdown="Apply `helper` to $x$." leanIndex={shell.index} />
+      </>,
+    );
+    try {
+      const shortLink = view.querySelector<HTMLAnchorElement>(".passage-annotation a[data-lean-name]")!;
+      expect(shortLink.textContent).toBe("OAI.helper");
+      expect(shortLink.search).toContain("d=OAI.helper");
+      expect(view.querySelector(".passage-annotation code:not(a code)")?.textContent).toBe("x");
+      await act(async () => shortLink.click());
+      const details = view.querySelector("details")!;
+      await act(async () => {
+        details.open = true;
+        details.dispatchEvent(new Event("toggle"));
+      });
+      const expandedLink = details.querySelector<HTMLAnchorElement>("a[data-lean-name]")!;
+      expect(expandedLink.textContent).toBe("helper");
+      expect(details.querySelector(".katex")).not.toBeNull();
+      await act(async () => expandedLink.click());
+      expect(open.mock.calls.map(([walk]) => [walk.name, walk.module])).toEqual([["OAI.helper", module.module], ["OAI.helper", module.module]]);
+    } finally {
+      unhost();
+    }
   });
 
   it("credits a standalone graph annotation below its mathematical text", async () => {

@@ -397,14 +397,14 @@
   margin-top: var(--space-2);
 }
 
-.annotation-paper-reference {
+:is(.annotation-paper-reference, .annotation-lean-reference) {
   color: inherit;
   text-decoration: underline dotted var(--ink-3);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
-.annotation-paper-reference:hover {
+:is(.annotation-paper-reference, .annotation-lean-reference):hover {
   text-decoration-style: solid;
   text-decoration-color: currentColor;
 }

@@ -42,6 +42,20 @@ export function findDecl(index: LeanIndex, name: string, near?: string): DeclRow
   return rows.find((r) => r.module === near) ?? rows.find((r) => root && r.module.startsWith(`${root}.`)) ?? rows.find((r) => !r.module.startsWith("ComparatorChallenges")) ?? rows[0];
 }
 
+/** Resolve a literal code reference in prose against the captured declarations. */
+export function findAnnotationDecl(index: LeanIndex, name: string, context?: { name: string; module: string }): DeclRow | undefined {
+  const exact = findDecl(index, name, context?.module);
+  if (exact) return exact;
+  if (name.length < 3) return undefined;
+  for (const space of namespaceChain(context?.name ?? "")) {
+    const local = findDecl(index, `${space}.${name}`, context?.module);
+    if (local) return local;
+  }
+  if (name.includes(".")) return undefined;
+  const candidates = index.rows.filter((row) => row.short === name);
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
 export type NameTarget =
   | { kind: "decl"; row: DeclRow; term?: DictionaryTerm }
   | { kind: "mathlib"; name: string; words?: string };
