@@ -440,9 +440,11 @@ def readable_card(card, notes_optional=False):
                 : after?.querySelector(":scope > summary > small.lean-block__credit");
             const within = note.querySelector("small.lean-block__credit");
             const authored = credit => credit?.textContent.trim() === "AI-written annotation";
+            const controls = [...note.children].filter(child => child !== body && child !== within);
             return !!body?.innerText.trim() && note.firstElementChild === body
                 && !note.querySelector(".phrase-card__label")
-                && (within ? body.nextElementSibling === within && !below && authored(within) : authored(below));
+                && controls.every(child => child.matches(".passage-annotation__times, .passage-annotation__expansion"))
+                && (within ? note.lastElementChild === within && !below && authored(within) : authored(below));
         }""")
     return "ai-assessed" in text and (notes_optional or "reading note" in text)
 
