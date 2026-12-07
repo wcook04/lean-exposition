@@ -70,8 +70,8 @@ describe("library index search", () => {
   it("says how many papers' contents were searched, and names a paper whose contents failed", async () => {
     const search = await boot(["ns.json"]);
     const { status } = await search("bound");
-    expect(status).toMatch(/Matches in 1 paper of 3\./);
-    expect(status).toContain("Searched the contents of 1 paper and the titles of 1 paper more.");
+    expect(status).toMatch(/Matches in 1 entry of 3\./);
+    expect(status).toContain("Searched the contents of 1 paper and the titles, authors and summaries of 1 entry.");
     expect(status).toContain("The contents of Navier–Stokes blow-up could not be loaded");
     expect(status).not.toMatch(/Loading/);
   });

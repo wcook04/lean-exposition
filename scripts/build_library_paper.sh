@@ -98,6 +98,13 @@ if os.environ.get("LX_ADAPTED") == "1":
     inst["documents"].append(json.loads(Path(f"instances/{paper}/adapted/edition.json").read_text())["document"])
 main = next(d for d in inst["documents"] if d.get("main"))
 dist = Path("site/dist")
+# Keep the upstream paper and Lean notices with the published copy.
+upstream = Path(f"instances/{paper}/upstream")
+notices = [upstream / name for name in ("LICENSE", "NOTICE")]
+if all(path.is_file() for path in notices):
+    (dist / "upstream").mkdir(exist_ok=True)
+    for path in notices:
+        shutil.copyfile(path, dist / "upstream" / path.name)
 shell = (dist / "read" / main["slot"] / "index.html").read_text()
 (dist / "index.html").write_text(shell)
 results = json.loads(Path(f"instances/{paper}/alignment/results.json").read_text())["results"]
