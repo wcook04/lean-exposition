@@ -104,6 +104,7 @@ describe("section aids", async () => {
     expect(el.children).toHaveLength(1);
     expect(el.firstElementChild!.tagName).toBe("P");
     expect(el.firstElementChild!.classList.contains("section-aid")).toBe(true);
+    expect(el.querySelector(".section-aid__label")?.textContent).toBe("Section takeaway.");
     expect(el.querySelector("details")).toBeNull();
     expect(html).toContain("&lt;b&gt; &amp; proves");
     expect(html).not.toContain("<b>");

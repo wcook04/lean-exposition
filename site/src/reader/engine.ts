@@ -159,7 +159,7 @@ export function sectionAidFor(aids: Readonly<Record<string, string>>, title: str
  */
 export function sectionAidHtml(text: string): string {
   const cut = firstSentenceEnd(text);
-  const lead = `<span class="section-aid__label">Formal development in this section.</span> ${aidHtml(text.slice(0, cut))}`;
+  const lead = `<span class="section-aid__label">Section takeaway.</span> ${aidHtml(text.slice(0, cut))}`;
   const who = `<span class="section-aid__who">Reader annotation, AI-drafted.</span>`;
   if (cut >= text.length) return `<p class="section-aid" data-aid>${lead} ${who}</p>`;
   return `<details class="section-aid" data-aid><summary>${lead} <span class="section-aid__more" aria-hidden="true"></span></summary><p>${aidHtml(text.slice(cut).trim())} ${who}</p></details>`;
