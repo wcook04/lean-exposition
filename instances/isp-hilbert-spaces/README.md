@@ -12,3 +12,28 @@ Claude (Anthropic) wrote the paper and formal proof. Terence Tao’s live readin
 | [Evidence graph](evidence-graph.json) and [source lock](upstream/source-lock.json) | Pinned sources, mathematical dependencies, and proof-check status. |
 
 The paper and Lean files are Apache-2.0. The upstream [LICENSE](upstream/LICENSE) and [NOTICE](upstream/NOTICE) accompany the copies. Anthropic’s CI checked Lean, Comparator, and nanoda at the pinned revision. The Library’s text-to-Lean mappings and explanatory notes remain an AI-assisted draft awaiting mathematical review. [Upstream CI](https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606) · [Formalization differences](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/DEVIATIONS.md)
+
+## Validate the reader data
+
+Run these commands from the repository root with the [installed CLI](../../CONTRIBUTING.md#setup). The export can be inspected as JSON before building the shared reader.
+
+```sh
+paper=instances/isp-hilbert-spaces
+out=$(mktemp -d)
+lean-exposition validate "$paper/evidence-graph.json"
+lean-exposition check-alignment "$paper/alignment" \
+  --lean-tree "$paper/upstream/lean" --graph "$paper/evidence-graph.json" \
+  --paper long "$paper/papers/long/absent.md" \
+  --paper short "$paper/papers/short/paper.md" \
+  --paper expository "$paper/papers/expository/absent.md"
+lean-exposition assemble "$paper/evidence-graph.json" \
+  --long "$paper/papers/long/absent.md" "$paper/papers/long/absent.json" \
+  --short "$paper/papers/short/paper.md" "$paper/papers/short/correspondence.json" \
+  --expository "$paper/papers/expository/absent.md" "$paper/papers/expository/absent.json" \
+  --out "$out/bundle"
+python site/scripts/export-static.py "$out/bundle" --lean-tree "$paper/upstream/lean" \
+  --alignment "$paper/alignment" --out "$out/edition" --oracle "$out/oracle"
+python scripts/apply_passage_annotations.py "$paper" "$out/edition" --complete --write
+python scripts/pdf_marks.py "$paper/papers/short/paper.pdf" "$paper/papers/short/paper.md" \
+  "$out/edition/ties/short.json" "$out/pdf-marks.json"
+```
