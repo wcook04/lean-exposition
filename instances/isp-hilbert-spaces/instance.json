@@ -8,7 +8,7 @@
   ],
   "venue": "Research preprint, December 2026",
   "credit_lines": [
-    "Paper and Lean by Claude (Anthropic). Anthropic researchers report that they read and confirmed the argument and helped improve the presentation.",
+    "Paper and Lean by Claude (Anthropic), with reading notes informed by Terence Tao’s walkthrough. Anthropic researchers report that they read and confirmed the argument and helped improve the presentation.",
     "The reading notes draw on Terence Tao’s live walkthrough, Reading the negative answer to the invariant subspace problem. The Library drafted the notes with AI and checked their source passages and video anchors."
   ],
   "licence": "Apache-2.0 for the paper and Lean. Copyright 2026 Anthropic, PBC. See the upstream LICENSE and NOTICE.",
@@ -89,7 +89,7 @@
     {
       "heading": "Read alongside the paper",
       "paragraphs": [
-        "Tao starts with the contradiction and goes back to the finite construction when a detail of the proof needs it. The guide follows that reading order and adds worked notes on the algebra and the formal proof."
+        "After skimming the paper, Tao begins his close reading at the contradiction and goes back to the finite construction as the proof calls for each ingredient. The Library’s notes follow that reading order and work through the algebra and formal proof."
       ],
       "links": [
         {

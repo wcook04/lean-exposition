@@ -24,7 +24,7 @@
       "name": "",
       "lines": [
         1,
-        204
+        225
       ],
       "source_commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
       "topics": [
@@ -559,8 +559,8 @@
     },
     {
       "id": "block-quadratic-lipschitz",
-      "from": "summing over the terms of $p_A$",
-      "to": "\\tag{1}$$",
+      "from": "$$\\|p_A(X)\\| \\le L, \\qquad \\|p_A(X) - p_A(Y)\\| \\le L\\|X-Y\\|, \\qquad \\|p_A(X)X^2 - p_A(Y)Y^2\\| \\le 2L\\|X-Y\\|. \\tag{1}$$",
+      "to": "$$\\|p_A(X)\\| \\le L, \\qquad \\|p_A(X) - p_A(Y)\\| \\le L\\|X-Y\\|, \\qquad \\|p_A(X)X^2 - p_A(Y)Y^2\\| \\le 2L\\|X-Y\\|. \\tag{1}$$",
       "role": "derivation",
       "topic": "blocks",
       "status": "new",
@@ -1456,8 +1456,8 @@
     },
     {
       "id": "tower-tolerance-budget",
-      "from": "then $0 < \\tau_{n+1} \\le \\tau_n/2$ with $$\\gamma_{n+1} := 24L_n\\tau_{n+1} \\le 2^{-n-3}\\min(\\mu_0, \\dots, \\mu_n);$$",
-      "to": "then $0 < \\tau_{n+1} \\le \\tau_n/2$ with $$\\gamma_{n+1} := 24L_n\\tau_{n+1} \\le 2^{-n-3}\\min(\\mu_0, \\dots, \\mu_n);$$",
+      "from": "then $0 < \\tau_{n+1} \\le \\tau_n/2$ with",
+      "to": "then $0 < \\tau_{n+1} \\le \\tau_n/2$ with",
       "role": "derivation",
       "topic": "tower",
       "status": "new",
@@ -1515,8 +1515,8 @@
     },
     {
       "id": "tower-reach-tail",
-      "from": "For $m > n$, $\\gamma_m \\le 2^{-m-2}\\mu_n$, so $$\\textstyle\\sum_{m>n}\\gamma_m \\le \\mu_n/4. \\tag{2}$$",
-      "to": "For $m > n$, $\\gamma_m \\le 2^{-m-2}\\mu_n$, so $$\\textstyle\\sum_{m>n}\\gamma_m \\le \\mu_n/4. \\tag{2}$$",
+      "from": "$$\\textstyle\\sum_{m>n}\\gamma_m \\le \\mu_n/4. \\tag{2}$$",
+      "to": "$$\\textstyle\\sum_{m>n}\\gamma_m \\le \\mu_n/4. \\tag{2}$$",
       "role": "derivation",
       "topic": "tower",
       "status": "new",
@@ -1690,8 +1690,8 @@
     },
     {
       "id": "tower-operator-limit",
-      "from": "By (a), $\\|\\hat T_{n+1} - \\hat T_n\\| = \\|T_{n+1} - T_n\\otimes 1\\| \\le \\tau_{n+1}$, so $T = \\lim\\hat T_n$ exists in norm and $$\\|T\\| \\le 1, \\qquad \\|T - \\hat T_n\\| \\le 2\\tau_{n+1}. \\tag{4}$$",
-      "to": "By (a), $\\|\\hat T_{n+1} - \\hat T_n\\| = \\|T_{n+1} - T_n\\otimes 1\\| \\le \\tau_{n+1}$, so $T = \\lim\\hat T_n$ exists in norm and $$\\|T\\| \\le 1, \\qquad \\|T - \\hat T_n\\| \\le 2\\tau_{n+1}. \\tag{4}$$",
+      "from": "$$\\|T\\| \\le 1, \\qquad \\|T - \\hat T_n\\| \\le 2\\tau_{n+1}. \\tag{4}$$",
+      "to": "$$\\|T\\| \\le 1, \\qquad \\|T - \\hat T_n\\| \\le 2\\tau_{n+1}. \\tag{4}$$",
       "role": "derivation",
       "topic": "tower",
       "status": "new",
@@ -2111,8 +2111,8 @@
     },
     {
       "id": "limit-final-contradiction",
-      "from": "By (2), $$\\operatorname{Re}\\langle q(T)\\xi, \\zeta\\rangle \\ge \\mu/2 - \\rho_N - \\gamma_{N+1} - \\delta_N \\ge \\mu/4 - \\delta_N > 0$$ for large $N$, a contradiction.",
-      "to": "By (2), $$\\operatorname{Re}\\langle q(T)\\xi, \\zeta\\rangle \\ge \\mu/2 - \\rho_N - \\gamma_{N+1} - \\delta_N \\ge \\mu/4 - \\delta_N > 0$$ for large $N$, a contradiction.",
+      "from": "for large $N$, a contradiction.",
+      "to": "for large $N$, a contradiction.",
       "role": "derivation",
       "topic": "argument",
       "status": "new",

@@ -1,7 +1,7 @@
 {
   "schema": "reader-context/1",
   "edition": "short",
-  "paper_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
+  "paper_sha256": "e52d4b41526a11cc52414b7500b705f317b1dadf5506ace2ac190b25c52edef6",
   "notes": [
     {
       "id": "lean-version-pins",

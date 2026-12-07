@@ -245,7 +245,7 @@
     "IspMinimal.Tower.inner_Cop": "Each good path supplies an operator whose real pairing is at least $\\mu$. The other paths contribute zero. Taking the adjoint moves the endpoint map from the operator onto the second vector in the inner product. The resulting average is at least $\\mu/2$ even as the number of paths grows."
   },
   "splitting": {
-    "IspMinimal.Tower.splitting": "Tao asks why average over paths. In the paper’s average, the factor $1/2$ cancels the two factors of $\\sqrt2$ in each endpoint pullback. This makes the two groups ordinary first- and last-slot actions that Split can approximate. Keeping a single normalized path would give a weight of $2^{-(N-n)}$."
+    "IspMinimal.Tower.splitting": "Tao asks why the proof averages over paths. At each branch, the factor $1/2$ cancels the two factors of $\\sqrt2$ in the endpoint pullback. The two groups act on the first and last slots independently, which is the target of Split. If we keep just one good path and set the other actions to zero, we can guarantee only $2^{-(N-n)}\\mu_n$ in the average. Using all the good paths gives the fixed lower bound $\\mu_n/2$."
   },
   "split-empty-path": {
     "IspMinimal.Tower.rho_zero": "At $N=n$ there is one path of length zero and its endpoint map is the identity. The average is just its single admissible operator, already a polynomial in the shift at this level. No approximation is required. In Lean the corresponding sum of splitting errors is empty and has value zero."

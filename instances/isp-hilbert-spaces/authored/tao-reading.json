@@ -2,7 +2,7 @@
   "schema": "tao-reading-sources/2",
   "paper": {
     "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
-    "markdown_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
+    "markdown_sha256": "e52d4b41526a11cc52414b7500b705f317b1dadf5506ace2ac190b25c52edef6",
     "pdf_sha256": "57bb73fb883701080af9beae9872bea6fed070ccf6ca69501d5713c4f51e0b5f"
   },
   "video": {
@@ -327,7 +327,7 @@
       ],
       "observation": "Theorem 1.1 and the Outline share the screen. The cursor sits in the Outline on the line naming the limit of the extended finite operators. The Blocks and slots heading is visible below.",
       "interpretation": "The first tension is between a theorem about the completed space and the finite stages that build it. Every finite block of dimension at least two has an invariant line. The maps that nest the spaces need only preserve vector norms, so a line invariant at one stage need not stay invariant at the next.",
-      "application": "Read the finite and limiting statements together. In Section 4, find the bound comparing successive operators and ask which identity would have to hold to carry an invariant line unchanged from one stage to the next.",
+      "application": "Read the finite and limiting statements together. In Section 4, find the bound comparing successive operators. What exact intertwining identity would suffice to carry every invariant line from one stage to the next?",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/002_163.06s.jpg",
@@ -351,7 +351,7 @@
       ],
       "observation": "The red outline labelled K and d-dim contains marks beginning at e under a curved t arrow. A separate boxed matrix sketch sits above and to the right. The paper’s cyclic-basis sentence is directly to the left.",
       "interpretation": "The drawing makes the successive images of the cyclic vector easy to track. The same basis gives the standard nilpotent shift matrix algebraically. Its entries alone do not give the operator norm unless the norm on the coordinate space is also specified.",
-      "application": "Try the two-vector chain e, te with t²e = 0. Compare the cases where the two vectors are orthogonal and have norms 1 and 1, or 1 and 2. The shift matrix stays the same while the operator norm doubles.",
+      "application": "Try the two-vector chain $e,te$ with $t^2e=0$. Compare the cases where the two vectors are orthogonal and have norms $1,1$ and $1,2$. The matrix in the cyclic basis stays the same while the operator norm doubles.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-8e1d6304",
         "frame": "frames/003_220.000s.jpg",
@@ -376,7 +376,7 @@
       ],
       "observation": "A red underline marks the product in Lemma 3.1. In the right margin a red expression starts with 1 and a term of order zᵈ, followed by a handwritten reference to a root at an inverse.",
       "interpretation": "Two constraints are being read off the same polynomial. The remainder condition fixes its low-degree coefficients, while each nonzero multiplier denotes a reciprocal root. Small interior multipliers place their roots far from zero.",
-      "application": "Multiply the two endpoint factors to get 1 − z². For d ≥ 3, identify the first coefficient the other factors must cancel. Then plug z = 1/u into one nonzero interior factor to check the direction of the root bound.",
+      "application": "Multiply the two endpoint factors to get $1-z^2$. For $d\\ge3$, identify the first coefficient the other factors must cancel. For an interior multiplier $u\\ne0$, check that $1/u$ is a root of $1-uz$. The small multiplier bound puts that root far from the origin.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/004_378.06s.jpg",
@@ -400,8 +400,8 @@
         "reach"
       ],
       "observation": "The screen is back on the §2 slot definitions. A red underline marks A ⊗ 1, and the right margin has a box of repeated diagonal As. The printed line with V⁻ and V⁺ is next to that underline.",
-      "interpretation": "The return to the definitions resolves an ambiguity in reading Reach. The three operations on this line have different effects. Repeated A acts in every slot, E± leaves one slot in place, and V± reads the endpoint into the original space and scales it.",
-      "application": "For three slots, write the outputs of A ⊗ 1, E₊ and V⁺ on the same triple (a,b,c). Use the resulting codomains to check what norm is being measured in the Reach hypothesis.",
+      "interpretation": "The return to the definitions resolves an ambiguity in reading Reach. The repeated action $A\\otimes 1$ acts in every slot. The projection $E_\\pm$ leaves one component in its slot. The map $V^\\pm$ reads the endpoint into the original space and scales it.",
+      "application": "For three slots, write the outputs of $A\\otimes 1$, $E_+$ and $V^+$ on the same triple $(a,b,c)$. Check which output space carries the endpoint norm in the Reach hypothesis.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/005_422.58s.jpg",
@@ -427,7 +427,7 @@
       ],
       "observation": "A red underline marks the pairing in part (b) of Lemma 3.2. Beside the printed lemma, one sketch shows an arrow labelled A connecting two marks. Another sketch is labelled ℓ² and has two handwritten vanishing inner products below it.",
       "interpretation": "Tao sketches the use of Reach while the statement of the finite lemma is still open. A proper closed invariant subspace forces every polynomial pairing with an orthogonal vector to vanish. Reach suggests how to find a positive pairing for specially situated finite vectors, so the later proof has to connect those vectors to the original pair.",
-      "application": "Read the underlined bound next to the opening of Section 5. Label the finite pairing with S and the vanishing pairing with T. Then read the first line of Fibers to identify the maps the proof uses to supply vectors to Reach.",
+      "application": "Read the underlined bound next to the opening of Section 5. Label the finite pairing with $S$ and the vanishing pairing with $T$. Then read the first line of Fibers to identify the maps the proof uses to supply vectors to Reach.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-5e4d8095",
         "frame": "frames/006_537.000s.jpg",
@@ -452,7 +452,7 @@
       ],
       "observation": "Most of the screen shows the end of the Reach and Split proofs. The heading for §4 and its one-dimensional initial data are immediately below. These lines have no red marks in this still.",
       "interpretation": "Tao’s commentary moves past the algebra here to see how the lemma is used. Starting with one iteration makes the dependency visible. The current block fixes the coefficient bound, and the next tolerance must be chosen before the new block supplies its own Reach constant.",
-      "application": "Read the beginning of Section 4 with Lemma 3.2 open beside it. Write the input and output for the first step from K₀ = ℂ. Mark the first place the tolerance is used before returning to the proof of the lemma.",
+      "application": "Read the beginning of Section 4 with Lemma 3.2 open beside it. Write the input and output for the first step from $K_0=\\mathbb C$. Mark the first place the tolerance is used before returning to the proof of the lemma.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/006_612.94s.jpg",
@@ -476,8 +476,8 @@
         "tower-operator-limit"
       ],
       "observation": "The construction and equation (4) are visible on the left. The right margin shows nested red outlines for the spaces, a row of operators above Kₙ, Kₙ₊₁ and ℓ², and a diagonal array of As beside Â.",
-      "interpretation": "The diagonal As picture the paper’s extension operation. Comparing Tₙ₊₁ with copies of Tₙ uses one common space. Extending both operators consistently to ℓ² carries the same norm difference forward, so a sum of finite step errors controls the limit.",
-      "application": "Trace a single A from Kₙ to Kₙ₊₁ in the drawing. Read the hat notation in equation (4) only after writing its next-level action as A ⊗ 1, then sum the next two perturbation bounds to see how the tail estimate starts.",
+      "interpretation": "The copies of $A$ on the diagonal picture the paper’s extension operation. To compare $T_{n+1}$ with copies of $T_n$, put them on the same space. Extending both operators consistently to $\\ell^2$ carries the same norm difference forward, so a sum of finite step errors controls the limit.",
+      "application": "Trace a single $A$ from $K_n$ to $K_{n+1}$ in the drawing. Read the hat notation in equation (4) after writing the next-level action as $A\\otimes 1$. Sum the next two perturbation bounds to see how the tail estimate starts.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/007_791.06s.jpg",
@@ -500,7 +500,7 @@
       ],
       "observation": "Beside the first paragraph of §5, Tao draws a slanted region marked M inside a red box marked ℓ². A curved arrow stays on the region, and another arrow leaves it.",
       "interpretation": "The sketch gives the two vectors different jobs. The orbit of the vector in M remains in M. The printed proof takes the other vector perpendicular to the entire subspace to test that orbit.",
-      "application": "Read the sketch beside the first paragraph and label the inside vector ξ and the orthogonal vector ζ. Keep ζ fixed while varying the polynomial applied to ξ.",
+      "application": "Read the sketch beside the first paragraph and label the inside vector $\\xi$ and the orthogonal vector $\\zeta$. Keep $\\zeta$ fixed while varying the polynomial applied to $\\xi$.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-e76ad1a3",
         "frame": "frames/004_893.000s.jpg",
@@ -574,7 +574,7 @@
       ],
       "observation": "Red arrows descend from the top level through intermediate levels toward Kₙ. Tao writes 2 raised to N−n alongside the arrows while the Fibers formula stays visible on the left.",
       "interpretation": "One first-or-last choice per descent gives the count. Tao considers a random interpretation. The paper uses the uniform mean over all paths in a deterministic construction.",
-      "application": "For two descents, list the four sign strings and assign each weight 1/4. Apply the endpoint identity in (3) twice to check that every path returns the same embedded a.",
+      "application": "For two descents, list the four sign strings and assign each weight $1/4$. Apply the endpoint identity in (3) twice to check that every path returns the same embedded $a$.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-941f65eb",
         "frame": "frames/005_1097.000s.jpg",
@@ -598,7 +598,7 @@
       ],
       "observation": "Under the red projection diagram a cluster sketch sits beside a handwritten “close.” The printed Fibers paragraph with its Chebyshev step is visible at the top of the frame.",
       "interpretation": "The cluster picture suggests what the estimate measures. The center stays fixed along all paths, while the mean-square displacement controls the fraction outside a chosen radius.",
-      "application": "Turn the picture into a count using the printed constants. A path with distance at least 1/4 contributes at least 1/16 to the average square. With average at most 1/64, discard at most a quarter of the paths for each vector.",
+      "application": "Turn the picture into a count using the printed constants. A path with distance at least $1/4$ contributes at least $1/16$ to the average square. With average at most $1/64$, discard at most a quarter of the paths for each vector.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/016_1378.26s.jpg",
@@ -622,7 +622,7 @@
       ],
       "observation": "The cursor rests over the formula that assembles C, at the end of the printed Fibers paragraph. A red circle still marks the path image of v several lines above.",
       "interpretation": "The focus moves from where each path sends the two vectors to what its finite-block operator does. The printed proof uses the same good path for both vectors, chooses one witness for that path, and assigns zero on bad paths.",
-      "application": "Follow one good pair through the Reach inequality. Then apply the formula for C and check that averaging retains at least half the fixed positive margin.",
+      "application": "Follow one good pair through the Reach inequality. Then apply the formula for $C$ and check that averaging retains at least half the fixed positive margin.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T140011-window-0e0e0c9e",
         "frame": "frames/007_1507.000s.jpg",
@@ -646,7 +646,7 @@
         "split-one-error-per-level"
       ],
       "observation": "Fibers and Splitting are visible together. The cursor is near the induction’s base case, the splitting-cost recurrence is underlined, and the right-hand sketch still shows the path count.",
-      "interpretation": "Here Tao asks why the proof averages instead of using one path. Each half-weight cancels the two square-root factors in an endpoint pullback. The average then represents independent actions on orthogonal endpoint blocks. With a single normalized path, its contribution shrinks as the depth increases.",
+      "interpretation": "Here Tao asks why the proof averages over paths. Each half-weight cancels the two square-root factors in an endpoint pullback, so the two branches act independently on orthogonal endpoint blocks. One good path alone guarantees $2^{-(N-n)}\\mu_n$ in the average. The proof uses at least half the paths to guarantee $\\mu_n/2$ at every depth.",
       "application": "Group the average by its top sign. Compare the contribution of one good path, weighted by $2^{-(N-n)}$, with the contribution of at least half the paths, which gives the fixed lower bound $\\mu_n/2$.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T140014-window-d099ab49",
@@ -1050,8 +1050,8 @@
         "split"
       ],
       "observation": "Kimi's reply writes the selector W±, its approximation to x²E±, and the sum for the approximant G₀. Tao says he can see the algebraic reason and describes the construction as approximating endpoint actions with a quadratic factor.",
-      "interpretation": "The paper's selectors approximate the endpoint projections multiplied by x². Writing the requested endpoint actions as p±(t)t² lets their lifts use the factor the selectors already supply. This explains the choice in this construction.",
-      "application": "Have the reader trace one endpoint term from A± = p±(t)t² through p±(x)x²E± and then to p±(S)W±. Use the paper to check the selector bound.",
+      "interpretation": "The paper’s selectors approximate the endpoint projections multiplied by $x^2$. Writing the requested endpoint actions as $p_\\pm(t)t^2$ lets their lifts use the factor the selectors already supply. This explains the choice in this construction.",
+      "application": "Trace one endpoint term from $A_\\pm=p_\\pm(t)t^2$ through $p_\\pm(x)x^2E_\\pm$ and then to $p_\\pm(S)W_\\pm$. Use the paper to check the selector bound.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/039_3568.46s.jpg",
@@ -1100,7 +1100,7 @@
       ],
       "observation": "Tao's blog displays Definition 6 of a barrier, examples and Conjecture 7 (FISP0). He wonders how rapidly growing scales might relate the construction to the finitary formulation. When the page reaches Conjectures 8 and 9, he says the restricted cases might still be true.",
       "interpretation": "The post describes its full finitary formulation as equivalent to the original conjecture. Tao's remarks about growth are a suggested way to understand the link, and his comments about restricted cases leave their status as a follow-up question.",
-      "application": "Compare the barrier quantifier in FISP0 with the one-element tuples and band-limited contractions in the special cases. Identify which hypotheses change before using the new theorem to infer anything about them.",
+      "application": "Compare the barrier quantifier in $\\mathrm{FISP}_0$ with the one-element tuples and band-limited contractions in the special cases. Identify which hypotheses change before using the new theorem to infer anything about them.",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T140029-window-086a6fdd",
         "frame": "frames/007_3711.000s.jpg",

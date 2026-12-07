@@ -48,7 +48,7 @@
     "isp-hilbert-spaces.splitting",
     "isp-hilbert-spaces.limit"
   ],
-  "content_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
+  "content_sha256": "e52d4b41526a11cc52414b7500b705f317b1dadf5506ace2ac190b25c52edef6",
   "graph_sha256": "0adf726709be6763e5db6a87de443a65e5128e082b2112970860b7b1acb22959",
   "passages": [
     {
@@ -66,8 +66,8 @@
       "citation_ids": [],
       "claim_ids": [],
       "evidence_class": "context",
-      "rationale": "Original authorship, abstract and reading-copy source credit.",
-      "text_sha256": "72e45bc134aa9c5a0ecf02b1926612907d99fc57f7b15698374221625aff0cc2"
+      "rationale": "Original authorship and abstract.",
+      "text_sha256": "363e154aa14cdf8081d22b9c358e5992c2b3c4b81369ff64c2f95a027d04ed76"
     },
     {
       "anchor": "sec-1",
@@ -124,7 +124,7 @@
       "claim_ids": [],
       "evidence_class": "context",
       "rationale": "Defines the finite blocks, polynomial ideal and orthogonal slots.",
-      "text_sha256": "b537afc242c115601c608416fb40d7f60cc7128fbe39437594ce7c2118286d2b"
+      "text_sha256": "0fe03006d7bd1718f406581542d65732765f0703952a2efd4e3684fa58bebcb6"
     },
     {
       "anchor": "sec-3",
@@ -146,7 +146,7 @@
       ],
       "evidence_class": "source_argument",
       "rationale": "States and proves the multipliers lemma and inductive step.",
-      "text_sha256": "c0e37f37346c1080092ba6d13b149df0211cd305c0cae8868dfd67330ceb848f"
+      "text_sha256": "b6a0124178ed4f644144377bde9abdb4b026d4bc403f3641ab9ddb01e9639180"
     },
     {
       "anchor": "sec-4",
@@ -176,7 +176,7 @@
       ],
       "evidence_class": "source_argument",
       "rationale": "Constructs the nested blocks and the limiting operator.",
-      "text_sha256": "afa2f7e677d6d5ac2c8c92bd1e72743d190c6ae6d4af9aa9a73496cf521b44f3"
+      "text_sha256": "b27b553760450aa3c4ffb2750f2021eac481960240260d80064f0154881ad353"
     },
     {
       "anchor": "sec-5",
@@ -227,7 +227,7 @@
       ],
       "evidence_class": "source_argument",
       "rationale": "Proves Theorem 1.1 through Fibers, Splitting and Limit.",
-      "text_sha256": "42174c9bd98638092197e71169c1fd92f85ea5177d9f70704b825efdbc2db579"
+      "text_sha256": "a2a6d2bbf315dce7aa95685ff20e018ee6efcd9ce186b62fd66009f200e9d818"
     },
     {
       "anchor": "sec-6",

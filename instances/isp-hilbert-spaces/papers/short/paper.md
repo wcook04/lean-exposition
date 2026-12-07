@@ -18,8 +18,6 @@ We construct a bounded linear operator $T$ on the Hilbert space $\ell^2$ whose o
 
 </section>
 
-Markdown reading copy converted from the original TeX. Copyright © 2026 Anthropic, PBC. All rights reserved. [Source TeX](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex) · [Original PDF](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf) · [Apache-2.0 license](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/LICENSE)
-
 <!-- /passage:sec-a-counterexample-to-the-invariant-subspace-problem-on-ell2 -->
 
 <a id="1"></a>
@@ -56,7 +54,9 @@ Section [2](#2) fixes notation for *blocks* (finite-dimensional nilpotent operat
 
 Spaces are complex, $B(K)$ is the algebra of bounded operators on $K$, $\langle\cdot,\cdot\rangle$ is linear in the first variable, and $\mathbb C[t]$ denotes the polynomials in an operator $t$. A *block* $(K,t)$ is a Hilbert space $K$ of dimension $d \ge 1$ with $t \in B(K)$, $t^d = 0$, and a cyclic vector $e$ (so $e, te, \dots, t^{d-1}e$ is a basis, not necessarily orthogonal). Then $\operatorname{ran} t^k = \operatorname{span}\{t^je : j \ge k\}$ has dimension $d-k$ and equals $\ker t^{d-k}$ (it lies in it, and both have dimension $d-k$). Every $v \ne 0$ is $t^kp(t)e$ with $p(0) \ne 0$ ($k$ the first non-zero coordinate); $p(t) = p(0)(1-Y)$ with $Y \in t\,\mathbb C[t]$ nilpotent, so $p(t)$ is invertible in $\mathbb C[t]$. Hence $v \in \operatorname{ran}t^m$ iff $m \le k$, and $\mathbb C[t]v = \operatorname{ran}t^k$. $\;$(B)
 
-Let $I(t) = t^2\mathbb C[t]$ and $I_1(t) = \{A \in I(t) : \|A\| \le 1\}$. As $t^2, \dots, t^{d-1}$ are independent (apply them to $e$), each $A \in I(t)$ is uniquely $p_A(t)t^2$ with $p_A = \sum_{i<d-2}c_iz^i$, and $A \mapsto \sum(i+1)|c_i|$ is a norm on the finite-dimensional space $I(t)$; let $L(t)$ be the larger of $1$ and its maximum on the compact set $I_1(t)$. For contractions $X, Y$ on the same space, $X^k - Y^k = \sum_{i<k}X^i(X-Y)Y^{k-1-i}$ gives $\|X^k - Y^k\| \le k\|X - Y\|$; summing over the terms of $p_A$ (and using $i+2 \le 2(i+1)$), for $A \in I_1(t)$ and $L = L(t)$: $$\|p_A(X)\| \le L, \qquad \|p_A(X) - p_A(Y)\| \le L\|X-Y\|, \qquad \|p_A(X)X^2 - p_A(Y)Y^2\| \le 2L\|X-Y\|. \tag{1}$$
+Let $I(t) = t^2\mathbb C[t]$ and $I_1(t) = \{A \in I(t) : \|A\| \le 1\}$. As $t^2, \dots, t^{d-1}$ are independent (apply them to $e$), each $A \in I(t)$ is uniquely $p_A(t)t^2$ with $p_A = \sum_{i<d-2}c_iz^i$, and $A \mapsto \sum(i+1)|c_i|$ is a norm on the finite-dimensional space $I(t)$; let $L(t)$ be the larger of $1$ and its maximum on the compact set $I_1(t)$. For contractions $X, Y$ on the same space, $X^k - Y^k = \sum_{i<k}X^i(X-Y)Y^{k-1-i}$ gives $\|X^k - Y^k\| \le k\|X - Y\|$; summing over the terms of $p_A$ (and using $i+2 \le 2(i+1)$), for $A \in I_1(t)$ and $L = L(t)$:
+
+$$\|p_A(X)\| \le L, \qquad \|p_A(X) - p_A(Y)\| \le L\|X-Y\|, \qquad \|p_A(X)X^2 - p_A(Y)Y^2\| \le 2L\|X-Y\|. \tag{1}$$
 
 On the orthogonal sum $K^D$ of $D$ copies of $K$ ($D \ge 3$) write $v = (v_0, \dots, v_{D-1})$, $[b]_j$ for $b$ in slot $j$, $A \otimes 1$ for $A$ acting in every slot, $V^-v = \sqrt2\,v_0$, $V^+v = \sqrt2\,v_{D-1}$, $E_-$, $E_+$ for the projections onto slot $0$ and slot $D-1$, and $A_- \oplus 0 \oplus \dots \oplus 0 \oplus A_+$ for $v \mapsto [A_-v_0]_0 + [A_+v_{D-1}]_{D-1}$ (its norm is $\max\|A_\pm\|$). $\sum_\pm$ is the sum of the $+$ term and the $-$ term.
 
@@ -94,7 +94,11 @@ On the orthogonal sum $K^D$ of $D$ copies of $K$ ($D \ge 3$) write $v = (v_0, \d
 
 *(b)* $S^{d^2} = \varepsilon^dy^d$. As $(y\eta)_0 = -t\eta_0$ and $t^d = 0$, vectors in $\operatorname{ran}S^{d^2}$ vanish in slot $0$. As $y[b]_{D-1} = [tb]_{D-1}$, slot $D-1$ lies in $\ker S^{d^2} = \operatorname{ran}S^{Q-d^2}$. For $v, w$ as in (b), $v_0 \ne 0$ and $w_{D-1} \ne 0$. By (B) for the block $(K^D,S)$ (as $v \notin \operatorname{ran}S^{d^2}$), $I(S)v = S^2\mathbb C[S]v = \operatorname{ran}S^{k+2}$ with $k < d^2$, which contains $\operatorname{ran}S^{d^2+1} \supseteq \operatorname{ran}S^{Q-d^2}$ because $Q - d^2 \ge d^2 + d$. So some $A_0 \in I(S)$ has $A_0v = [w_{D-1}]_{D-1}$, and $\langle A_0v, w\rangle = \|w_{D-1}\|^2 > 0$, so $A_0 \ne 0$ and $A_0/\|A_0\| \in I_1(S)$. Thus $\varphi(v,w) = \max_{A \in I_1(S)}\operatorname{Re}\langle Av, w\rangle$ is positive on the set of pairs in (b). It is continuous, as $|\varphi(v,w) - \varphi(v',w')| \le \|v-v'\|\|w\| + \|v'\|\|w-w'\|$, and that set is compact and non-empty (it contains $v = w = ([b]_0 + [b]_{D-1})/\sqrt2$, $\|b\| = 1$); let $\mu$ be the minimum of $\varphi$ on it.
 
-*(c)* Let $\sigma = E_+ - E_-$ and $Z = x\sigma$. As $\sigma$ commutes with $x$ and $\sigma^2 \pm \sigma = 2E_\pm$, $Z^2 \pm xZ = 2x^2E_\pm$. As $y - Z$ is $v \mapsto (0, u_1tv_1, \dots, u_{D-2}tv_{D-2}, 0) + \tau(0, v_0, \dots, v_{D-2})$, $\|y - Z\| \le 2\tau$. So $$\|y^2 - Z^2\| = \|y(y-Z) + (y-Z)Z\| \le 6\tau, \qquad \|Sy - xZ\| = \|S(y-Z) + (S-x)Z\| \le 3\tau,$$ and $W_\pm = \frac12(y^2 \pm Sy)$ has $\|W_\pm - x^2E_\pm\| \le \frac92\tau$, with $W_\pm = \frac12(\varepsilon^{-2}S^{2d} \pm \varepsilon^{-1}S^{d+1}) \in I(S)$. For $A_\pm \in I_1(t)$ with $p_\pm = p_{A_\pm}$, put $G_0 = \sum_\pm p_\pm(S)W_\pm \in I(S)$ and $C = \sum_\pm p_\pm(x)x^2E_\pm = A_- \oplus 0 \oplus \dots \oplus 0 \oplus A_+$. Then $G_0 - C = \sum_\pm[p_\pm(S)(W_\pm - x^2E_\pm) + (p_\pm(S) - p_\pm(x))x^2E_\pm]$, so (1) for the contractions $S, x$ gives $\|G_0 - C\| \le 2(\frac92 + 1)L\tau \le \beta := 12L\tau$. As $\|C\| \le 1$, $G = G_0/(1+\beta) \in I_1(S)$ and $\|G - C\| \le \beta\|G\| + \beta \le 24L\tau$. □
+*(c)* Let $\sigma = E_+ - E_-$ and $Z = x\sigma$. As $\sigma$ commutes with $x$ and $\sigma^2 \pm \sigma = 2E_\pm$, $Z^2 \pm xZ = 2x^2E_\pm$. As $y - Z$ is $v \mapsto (0, u_1tv_1, \dots, u_{D-2}tv_{D-2}, 0) + \tau(0, v_0, \dots, v_{D-2})$, $\|y - Z\| \le 2\tau$. So
+
+$$\|y^2 - Z^2\| = \|y(y-Z) + (y-Z)Z\| \le 6\tau, \qquad \|Sy - xZ\| = \|S(y-Z) + (S-x)Z\| \le 3\tau,$$
+
+and $W_\pm = \frac12(y^2 \pm Sy)$ has $\|W_\pm - x^2E_\pm\| \le \frac92\tau$, with $W_\pm = \frac12(\varepsilon^{-2}S^{2d} \pm \varepsilon^{-1}S^{d+1}) \in I(S)$. For $A_\pm \in I_1(t)$ with $p_\pm = p_{A_\pm}$, put $G_0 = \sum_\pm p_\pm(S)W_\pm \in I(S)$ and $C = \sum_\pm p_\pm(x)x^2E_\pm = A_- \oplus 0 \oplus \dots \oplus 0 \oplus A_+$. Then $G_0 - C = \sum_\pm[p_\pm(S)(W_\pm - x^2E_\pm) + (p_\pm(S) - p_\pm(x))x^2E_\pm]$, so (1) for the contractions $S, x$ gives $\|G_0 - C\| \le 2(\frac92 + 1)L\tau \le \beta := 12L\tau$. As $\|C\| \le 1$, $G = G_0/(1+\beta) \in I_1(S)$ and $\|G - C\| \le \beta\|G\| + \beta \le 24L\tau$. □
 
 <!-- /passage:sec-3 -->
 
@@ -104,7 +108,21 @@ On the orthogonal sum $K^D$ of $D$ copies of $K$ ($D \ge 3$) write $v = (v_0, \d
 
 <!-- passage:sec-4 -->
 
-Let $K_0 = \mathbb C$, $T_0 = 0$, $\tau_0 = \mu_0 = 1$. Given the block $(K_n,T_n)$ and $\mu_0, \dots, \mu_n > 0$, choose in this order: $L_n = L(T_n)$; then $0 < \tau_{n+1} \le \tau_n/2$ with $$\gamma_{n+1} := 24L_n\tau_{n+1} \le 2^{-n-3}\min(\mu_0, \dots, \mu_n);$$ then, by Lemma [3.2](#lem:2) for $(K_n,T_n)$ and $\tau = \tau_{n+1}$ (inside which $D$ and the $u_j$, then $R$, then $\varepsilon$, then $S$, then $\mu$ are chosen), $K_{n+1} = K_n^D$, $T_{n+1} = S$, $\mu_{n+1} = \mu$. The hypothesis of Lemma [3.2](#lem:2) holds at each step by induction: $\tau_m \le 2^{-m}$ and (a) give $\|T_n\| + \tau_{n+1} \le \sum_{1\le m\le n+1}\tau_m < 1$. For $m > n$, $\gamma_m \le 2^{-m-2}\mu_n$, so $$\textstyle\sum_{m>n}\gamma_m \le \mu_n/4. \tag{2}$$ Embed $K_{m-1} \subset K_m$ isometrically by $b \mapsto ([b]_0 + [b]_{D-1})/\sqrt2$, with the step's own $D = D_m$. With $V_m^\pm : K_m \to K_{m-1}$ the maps $V^\pm$ of the step to level $m$, $$V_m^\pm b = b \ (b \in K_{m-1}), \qquad \tfrac12\textstyle\sum_\pm\|V_m^\pm v\|^2 = \|v_0\|^2 + \|v_{D-1}\|^2 \le \|v\|^2 \ (v \in K_m). \tag{3}$$ The completion of $\bigcup K_m$ is separable and, as $\dim K_{m+1} \ge 3\dim K_m$, infinite-dimensional; so it is unitarily equivalent to $\ell^2$. We fix such an equivalence and regard $K_0 \subset K_1 \subset \cdots$ as subspaces of $\ell^2$; the coordinates of $\ell^2$ play no role below. Let $P_m$ be the orthogonal projection onto $K_m$; $P_m\xi \to \xi$ for all $\xi \in \ell^2$, as the $K_m$ increase and their union is dense. For $A \in B(K_n)$, $A\otimes 1$ extends $A$ (it maps $([b]_0 + [b]_{D-1})/\sqrt2$ to $([Ab]_0 + [Ab]_{D-1})/\sqrt2$) with the same norm; iterating, $A$ extends to $\hat A \in B(\ell^2)$, $A \mapsto \hat A$ is an isometric unital homomorphism, and $\widehat{A\otimes 1} = \hat A$. (On each $K_m$, $m > n$, $\hat A$ is $A \otimes 1 \otimes \dots \otimes 1$, as opposed to the extension of $A$ by zero.) By (a), $\|\hat T_{n+1} - \hat T_n\| = \|T_{n+1} - T_n\otimes 1\| \le \tau_{n+1}$, so $T = \lim\hat T_n$ exists in norm and $$\|T\| \le 1, \qquad \|T - \hat T_n\| \le 2\tau_{n+1}. \tag{4}$$
+Let $K_0 = \mathbb C$, $T_0 = 0$, $\tau_0 = \mu_0 = 1$. Given the block $(K_n,T_n)$ and $\mu_0, \dots, \mu_n > 0$, choose in this order: $L_n = L(T_n)$; then $0 < \tau_{n+1} \le \tau_n/2$ with
+
+$$\gamma_{n+1} := 24L_n\tau_{n+1} \le 2^{-n-3}\min(\mu_0, \dots, \mu_n);$$
+
+then, by Lemma [3.2](#lem:2) for $(K_n,T_n)$ and $\tau = \tau_{n+1}$ (inside which $D$ and the $u_j$, then $R$, then $\varepsilon$, then $S$, then $\mu$ are chosen), $K_{n+1} = K_n^D$, $T_{n+1} = S$, $\mu_{n+1} = \mu$. The hypothesis of Lemma [3.2](#lem:2) holds at each step by induction: $\tau_m \le 2^{-m}$ and (a) give $\|T_n\| + \tau_{n+1} \le \sum_{1\le m\le n+1}\tau_m < 1$. For $m > n$, $\gamma_m \le 2^{-m-2}\mu_n$, so
+
+$$\textstyle\sum_{m>n}\gamma_m \le \mu_n/4. \tag{2}$$
+
+Embed $K_{m-1} \subset K_m$ isometrically by $b \mapsto ([b]_0 + [b]_{D-1})/\sqrt2$, with the step's own $D = D_m$. With $V_m^\pm : K_m \to K_{m-1}$ the maps $V^\pm$ of the step to level $m$,
+
+$$V_m^\pm b = b \ (b \in K_{m-1}), \qquad \tfrac12\textstyle\sum_\pm\|V_m^\pm v\|^2 = \|v_0\|^2 + \|v_{D-1}\|^2 \le \|v\|^2 \ (v \in K_m). \tag{3}$$
+
+The completion of $\bigcup K_m$ is separable and, as $\dim K_{m+1} \ge 3\dim K_m$, infinite-dimensional; so it is unitarily equivalent to $\ell^2$. We fix such an equivalence and regard $K_0 \subset K_1 \subset \cdots$ as subspaces of $\ell^2$; the coordinates of $\ell^2$ play no role below. Let $P_m$ be the orthogonal projection onto $K_m$; $P_m\xi \to \xi$ for all $\xi \in \ell^2$, as the $K_m$ increase and their union is dense. For $A \in B(K_n)$, $A\otimes 1$ extends $A$ (it maps $([b]_0 + [b]_{D-1})/\sqrt2$ to $([Ab]_0 + [Ab]_{D-1})/\sqrt2$) with the same norm; iterating, $A$ extends to $\hat A \in B(\ell^2)$, $A \mapsto \hat A$ is an isometric unital homomorphism, and $\widehat{A\otimes 1} = \hat A$. (On each $K_m$, $m > n$, $\hat A$ is $A \otimes 1 \otimes \dots \otimes 1$, as opposed to the extension of $A$ by zero.) By (a), $\|\hat T_{n+1} - \hat T_n\| = \|T_{n+1} - T_n\otimes 1\| \le \tau_{n+1}$, so $T = \lim\hat T_n$ exists in norm and
+
+$$\|T\| \le 1, \qquad \|T - \hat T_n\| \le 2\tau_{n+1}. \tag{4}$$
 
 <!-- /passage:sec-4 -->
 
@@ -120,7 +138,11 @@ Let $K_0 = \mathbb C$, $T_0 = 0$, $\tau_0 = \mu_0 = 1$. Given the block $(K_n,T_
 
 *Splitting.* For any family $A_s \in I_1(T_n)$, with $C = \mathbb E_s(V^s)^*A_sV^s$, there is $A \in I_1(T_N)$ with $\|A - C\| \le \rho_N := \sum_{n<m\le N}\gamma_m$. We induct on $N$. For $N = n$ take $A = C$. For $N > n$, sort by $s_N$: since $\frac12(V^-)^*BV^-v = [Bv_0]_0$ and $\frac12(V^+)^*BV^+v = [Bv_{D-1}]_{D-1}$, $C = C_- \oplus 0 \oplus \dots \oplus 0 \oplus C_+$ with $C_\pm$ of the same form at level $N-1$. Replacing $C_\pm$ by the $A_\pm \in I_1(T_{N-1})$ given by the induction hypothesis costs $\max_\pm\|A_\pm - C_\pm\| \le \rho_{N-1}$, and Split (Lemma [3.2](#lem:2)(c), with $L = L_{N-1}$, $\tau = \tau_N$) gives $A = G$ at a further cost $\gamma_N$; $\rho_{N-1} + \gamma_N = \rho_N$.
 
-*Limit.* Take $A$ from Splitting for the family of Fibers; as $\|v\|, \|w\| \le 1$, $\operatorname{Re}\langle Av, w\rangle \ge \mu/2 - \rho_N$. Write $A = p_A(T_N)T_N^2$ and $q = z^2p_A$; then $\hat A = q(\hat T_N)$, and (1), (4) give $\|q(T) - \hat A\| \le 4L_N\tau_{N+1} \le \gamma_{N+1}$. As $\|\hat A\| \le 1$, $\hat Av = Av$ and $\|\xi\| = \|\zeta\| = 1$, $|\langle\hat A\xi, \zeta\rangle - \langle Av, w\rangle| \le \delta_N$ and $|\langle(q(T) - \hat A)\xi, \zeta\rangle| \le \gamma_{N+1}$. By (2), $$\operatorname{Re}\langle q(T)\xi, \zeta\rangle \ge \mu/2 - \rho_N - \gamma_{N+1} - \delta_N \ge \mu/4 - \delta_N > 0$$ for large $N$, a contradiction. □
+*Limit.* Take $A$ from Splitting for the family of Fibers; as $\|v\|, \|w\| \le 1$, $\operatorname{Re}\langle Av, w\rangle \ge \mu/2 - \rho_N$. Write $A = p_A(T_N)T_N^2$ and $q = z^2p_A$; then $\hat A = q(\hat T_N)$, and (1), (4) give $\|q(T) - \hat A\| \le 4L_N\tau_{N+1} \le \gamma_{N+1}$. As $\|\hat A\| \le 1$, $\hat Av = Av$ and $\|\xi\| = \|\zeta\| = 1$, $|\langle\hat A\xi, \zeta\rangle - \langle Av, w\rangle| \le \delta_N$ and $|\langle(q(T) - \hat A)\xi, \zeta\rangle| \le \gamma_{N+1}$. By (2),
+
+$$\operatorname{Re}\langle q(T)\xi, \zeta\rangle \ge \mu/2 - \rho_N - \gamma_{N+1} - \delta_N \ge \mu/4 - \delta_N > 0$$
+
+for large $N$, a contradiction. □
 
 <!-- /passage:sec-5 -->
 
