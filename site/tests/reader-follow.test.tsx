@@ -267,13 +267,14 @@ describe("MapPane", async () => {
     expect(signals.shownTie.get()).toBeNull();
   });
 
-  it("keeps unlinked passages in the selected tab", () => {
+  it("keeps an unlinked opening in the selected tab", () => {
     show("changed-cases", { mode: "lean" });
     expect(container.querySelector(".map-pane .tree")).toBeNull();
     expect(container.querySelector(".map-pane__lean .lean-page")).not.toBeNull();
     expect(signals.shownTie.get()).toBeNull();
 
-    show("changed-cases", { mode: "graph" });
+    show(null, { mode: "graph" });
+    act(() => signals.follow.set({ tie: null, anchor: null, part: 0, atTop: true }));
     expect(container.querySelector(".map-pane .tree")).not.toBeNull();
     expect(container.querySelector(".map-pane__unlinked")?.textContent).toBe("Whole proof map");
     expect(container.querySelector(".map-pane__dock")).toBeNull();
@@ -332,6 +333,43 @@ describe("MapPane", async () => {
     expect(container.querySelector(".map-pane__paired .map-pane__local")).not.toBeNull();
     expect(container.querySelector(".mode-toggle")).toBeNull();
     expect(document.activeElement).toBe(button("Minimise graph"));
+  });
+
+  it("opens an expanded annotation after the Lean and returns the same graph when closed", async () => {
+    const row: PhraseLean = {
+      name: "Example.result", module: "Example", line: 1, end_line: 2, lines: [1, 2], relation: "states", note: "",
+      annotation: "The short note.", annotation_detail: { expanded_markdown: "The longer explanation uses $x$.", sources: [] },
+    };
+    const annotatedTies = tieModel({
+      meaning: "",
+      passages: [],
+      segments: [[0, 5, [0]]],
+      ties: [{ record: goal, role: "statement", lean: true, name: row.name, module: row.module, lines: row.lines,
+        anchor: "contact-and-gap", at: "b0-5", rows: [row] }],
+    });
+    show(null, { pin: { record: goal, tie: 0 }, ties: annotatedTies, mode: "lean" });
+    const lean = container.querySelector(".lean-page")!;
+    const graph = container.querySelector<HTMLElement>(".map-pane__local")!;
+    const details = container.querySelector<HTMLDetailsElement>(".map-pane__expansion details")!;
+    expect(lean.nextElementSibling).toBe(details.parentElement);
+    expect(details.parentElement!.nextElementSibling).toBe(graph);
+    expect(container.querySelectorAll(".passage-annotation__expansion")).toHaveLength(1);
+    expect(details.open).toBe(false);
+    expect(graph.hidden).toBe(false);
+
+    await act(async () => {
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(details.querySelector(".katex")).not.toBeNull();
+    expect(graph.hidden).toBe(true);
+
+    await act(async () => {
+      details.open = false;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(container.querySelector(".map-pane__local")).toBe(graph);
+    expect(graph.hidden).toBe(false);
   });
 
   it("opens the drawing on a narrow pane when Graph is explicitly requested", () => {

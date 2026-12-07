@@ -63,6 +63,8 @@ interface Props extends PaperReferenceProps {
   onOpenLean?(): void;
   /** In the Lean view: show what this uses, and what uses it, in the graph. */
   onOpenGraph?(): void;
+  /** The paired pane puts the expansion under this dock, in space shared with the graph. */
+  expansionBelow?: boolean;
   /** Stands where "No Lean is linked to this paragraph" would: where to start, before the paper's first link. */
   emptySlot?: ReactNode;
   /** Under the drawing: a short card (title, the comparison's verdict, Open its Lean) until the reader opens it. */
@@ -182,7 +184,7 @@ function Passage({ records, ties, alignment, onPick, onPoint }: { records: reado
   );
 }
 
-export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, onName, from, passageHref, onOpenLean, onOpenGraph, emptySlot, brief, onBrief, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
+export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, onName, from, passageHref, onOpenLean, onOpenGraph, expansionBelow, emptySlot, brief, onBrief, referenceTargets, onPaperReference, paperReferenceHref, onReturnToSelection, returnTone }: Props) {
   const { graph } = useEdition();
   const page = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -228,10 +230,10 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
     ? rows.find((item) => item.name === open.decl && (!open.declModule || !item.module || item.module === open.declModule)) ?? null
     : rows[Math.min(chosen, rows.length - 1)] ?? null;
   const name = open.decl ?? row?.name ?? null;
-  // The graph above a phrase's card follows the declaration its card shows.
+  // The graph and expansion follow the declaration that this passage's card shows.
   useEffect(() => {
-    dockDecl.set(phrase && row ? { name: row.name, module: row.module } : null);
-  }, [phrase, row]);
+    dockDecl.set(phrase && row && open.tie !== null ? { stage, tie: open.tie, name: row.name, module: row.module } : null);
+  }, [phrase, row, open.tie, stage]);
   useEffect(() => () => dockDecl.set(null), []);
   const titleOf = (decl: string) => part?.titles[decl] ?? plainName(alignment, decl);
   const plain = phrase && name
@@ -386,7 +388,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
       clause={row?.clause}
       lines={row?.lines}
       compact
-      passageNote={annotation ? <PassageAnnotation text={annotation} creditInSources {...annotationProps} /> : undefined}
+      passageNote={annotation ? <PassageAnnotation text={annotation} creditInSources showExpansion={!expansionBelow} {...annotationProps} /> : undefined}
       foldDependencies={inLean && phrase}
       onName={onName}
       noPapers

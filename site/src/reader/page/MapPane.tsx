@@ -26,7 +26,7 @@ import { ModeToggle, type PaneMode } from "./ModeToggle";
 import { POINT_DWELL, rightPreview, rightPreviewPlace, type Pin, type ReaderSignals } from "./rightPage";
 import { useSignal, useSlowSignal } from "./signal";
 import { noteHtml } from "../math";
-import { dockDecl, prefetchPhraseNotes, type PaperReferenceProps } from "./PhraseCard";
+import { dockDecl, ExpandedAnnotation, prefetchPhraseNotes, type PaperReferenceProps } from "./PhraseCard";
 import { loadComparator } from "../../lean/comparatorMark";
 import { loadLeanNotes } from "../../lean/noteSummaries";
 import { loadOurs } from "../../lean/ours";
@@ -261,22 +261,26 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
   );
   const onGraph = useCallback((id: string) => graph.nodes.has(id), [graph]);
   const asSubject = useCallback((id: string): Subject => (graph.nodes.get(id)?.kind === "declaration" ? { kind: "decl", name: tools.declOf(id)! } : { kind: "records", ids: [id] }), [graph, tools]);
+  const phraseIndex = pin || decl ? inspectedTie ?? pin?.tie ?? null : held ? null : pointed ? pointed.tie : follow.tie;
+  const phraseTie = phraseIndex === null ? undefined : ties.index.ties[phraseIndex];
+  const shownHere = shown?.stage === stage && shown.tie === phraseIndex ? shown : null;
+  const phraseRows = phraseTie?.lean ? phraseTie.rows : undefined;
+  const phraseRow = decl
+    ? phraseRows?.find((row) => row.name === decl && (!declModule || declModule === row.module))
+    : phraseRows?.find((row) => row.name === shownHere?.name && row.module === shownHere.module) ?? phraseRows?.[0];
 
   const fresh = useMemo((): { subject: Subject; why: Why } | null => {
     if (decl) return { subject: { kind: "decl", name: decl }, why: "decl" };
     // In the split layout the graph follows the exact declaration displayed above it,
     // including an alternative declaration chosen for the same words.
-    if (mode === "lean" && !separate) {
-      const tie = pin ? pinTie : held ? undefined : ties.index.ties[(pointed?.tie ?? follow.tie) ?? -1];
-      const row = tie?.rows?.find(item => item.name === shown?.name) ?? tie?.rows?.[0];
-      if (row) return { subject: { kind: "decl", name: row.name }, why: pin ? "phrase" : "follow" };
-    }
+    if (mode === "lean" && !separate && phraseRow)
+      return { subject: { kind: "decl", name: phraseRow.name }, why: pin ? "phrase" : "follow" };
     if (pin) {
       if (onGraph(pin.record)) return { subject: asSubject(pin.record), why: "pin" };
       if (pin.tie !== null && pinTie?.rows?.length) {
         const steps = showSteps ? stepsNear(pin.tie) : [];
         if (steps.length) return { subject: { kind: "records", ids: steps }, why: "steps" };
-        return { subject: { kind: "decl", name: shown?.name ?? pinTie.rows[0].name }, why: "phrase" };
+        return { subject: { kind: "decl", name: phraseRow?.name ?? pinTie.rows[0].name }, why: "phrase" };
       }
     }
     if (held) {
@@ -289,7 +293,7 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
     const first = follow.tie !== null ? ties.index.ties[follow.tie].rows?.[0]?.name : undefined;
     if (first) return { subject: { kind: "decl", name: first }, why: "follow" };
     return null;
-  }, [decl, pin, pinTie, mode, separate, pointed, onGraph, asSubject, showSteps, stepsNear, shown, held, followRecord, follow.tie, ties]);
+  }, [decl, pin, pinTie, mode, separate, phraseRow, onGraph, asSubject, showSteps, stepsNear, held, followRecord, follow.tie, ties]);
   // A paragraph with nothing tied to it keeps the last subject, and the line over the drawing says whose it is.
   // Before anything has been tied, the statement nearest the reading position, or else the main result,
   // so the graph is never blank and never draws a whole passage at once.
@@ -653,7 +657,14 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
   const heldList = held?.ties?.length && !pin && !decl && onOpenTie ? <ParagraphLinks ties={ties} list={held.ties} onOpen={(t) => onOpenTie(t)} onPoint={onPoint} /> : null;
   const guide = guideOpen && guideStage ? <GuidePanel stage={guideStage} onClose={() => setGuideOpen(false)} /> : null;
   const fill = !!leanSlot || !!guide;
-  const graphSize = usePairedGraphSize(pairedLocal && !fill);
+  const expansion = mode === "lean" && !separate && !fill && !preview && !heldList && phraseRow?.annotation
+    ? phraseRow.annotation_detail?.expanded_markdown
+    : undefined;
+  const expansionKey = expansion ? JSON.stringify([stage, phraseIndex, phraseRow?.module, phraseRow?.name]) : null;
+  const [expanded, setExpanded] = useState(false);
+  useLayoutEffect(() => setExpanded(false), [expansionKey]);
+  const readingExpansion = !!expansion && expanded;
+  const graphSize = usePairedGraphSize(pairedLocal && !fill && !readingExpansion);
   const graphTools = mode === "graph" && !fill && !unlinked;
   const showToolbar = !!onBack || !!guideStage || (!fill && tabbed) || graphTools;
   const visible = mode === "lean" || overviewFallback ? leanOpen : dockOpen;
@@ -842,13 +853,19 @@ export const MapPane = memo(function MapPane({ onBack, backTitle, inspectedTie =
             alignment={alignment}
             slot={preview ?? heldList}
             onOpenGraph={() => onMode("graph")}
+            expansionBelow={!!expansion}
             onPick={(id) => onRecord?.(id)}
             onPoint={onPoint}
             onName={onName}
             passageHref={passageHref ?? ((s, a) => routeHref({ view: "read", stage: s, anchor: a }))}
           />
+          {expansion && (
+            <div className="map-pane__expansion phrase-card" data-open={readingExpansion || undefined}>
+              <ExpandedAnnotation key={expansionKey} markdown={expansion} onOpen={setExpanded} {...paperReferenceProps} />
+            </div>
+          )}
           {paired && (
-            <section className="map-pane__local" aria-label={overviewFallback || referenceMap ? "Whole-paper graph" : "Local dependency graph"}>
+            <section className="map-pane__local" hidden={readingExpansion} aria-label={overviewFallback || referenceMap ? "Whole-paper graph" : "Local dependency graph"}>
               <div className="map-pane__drawing">
                 <GraphBoundary scope={overviewFallback || referenceMap ? "the whole-paper graph" : `graph around ${focus!.subjects.join(", ")}`}>{drawing}</GraphBoundary>
               </div>

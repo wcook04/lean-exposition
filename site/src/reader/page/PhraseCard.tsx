@@ -56,8 +56,11 @@ export function usePhraseNotes(stage: Stage, wanted: boolean): PhraseNotes | nul
   return wanted ? notes : null;
 }
 
-/** The declaration a phrase's card shows (its selected tab), for the graph above it. */
-export const dockDecl = new Signal<{ name: string; module: string } | null>(null, (a, b) => a?.name === b?.name && a?.module === b?.module);
+/** The declaration a phrase's card shows, for the graph and expansion paired with it. */
+export const dockDecl = new Signal<{ stage: Stage; tie: number; name: string; module: string } | null>(
+  null,
+  (a, b) => a?.stage === b?.stage && a?.tie === b?.tie && a?.name === b?.name && a?.module === b?.module,
+);
 
 /** A declaration pointed at in the Lean pane; the paper lights the phrases it states. */
 export const declLight = new Signal<string | null>(null);
@@ -322,7 +325,7 @@ function timestamp(second: number) {
   return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`;
 }
 
-function ExpandedAnnotation({ markdown, ...references }: PaperReferenceProps & { markdown: string }) {
+export function ExpandedAnnotation({ markdown, onOpen, ...references }: PaperReferenceProps & { markdown: string; onOpen?(open: boolean): void }) {
   const body = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const html = useMemo(() => {
@@ -337,11 +340,17 @@ function ExpandedAnnotation({ markdown, ...references }: PaperReferenceProps & {
     return stop;
   }, [html]);
   return (
-    <details className="phrase-card__notes passage-annotation__expansion" onToggle={(event) => {
-      if (!event.currentTarget.open) return;
-      setLoaded(true);
-      if (body.current) fitNow(body.current);
-    }}>
+    <details
+      className="phrase-card__notes passage-annotation__expansion"
+      onClick={referenceClick(references)}
+      onToggle={(event) => {
+        const open = event.currentTarget.open;
+        onOpen?.(open);
+        if (!open) return;
+        setLoaded(true);
+        if (body.current) fitNow(body.current);
+      }}
+    >
       <summary>Expanded annotation</summary>
       {html !== null && <div ref={body} className="prose" dangerouslySetInnerHTML={{ __html: html }} />}
     </details>
@@ -349,7 +358,7 @@ function ExpandedAnnotation({ markdown, ...references }: PaperReferenceProps & {
 }
 
 /** The note is edited for this passage and its active declaration. */
-export function PassageAnnotation({ text, reviewed, detail, explanation, creditInSources = false, ...references }: PaperReferenceProps & { text: string; reviewed?: readonly AnnotationReference[]; detail?: AnnotationDetail; explanation?: PhraseExplanation; creditInSources?: boolean }) {
+export function PassageAnnotation({ text, reviewed, detail, explanation, creditInSources = false, showExpansion = true, ...references }: PaperReferenceProps & { text: string; reviewed?: readonly AnnotationReference[]; detail?: AnnotationDetail; explanation?: PhraseExplanation; creditInSources?: boolean; showExpansion?: boolean }) {
   const html = reviewed ? reviewedAnnotation(text, reviewed, references) : linkPaperReferences(noteHtml(text).html, references);
   const moments = taoMoments(detail, explanation);
   return (
@@ -366,7 +375,7 @@ export function PassageAnnotation({ text, reviewed, detail, explanation, creditI
           ))}
         </div>
       )}
-      {detail && <ExpandedAnnotation key={detail.expanded_markdown} markdown={detail.expanded_markdown} {...references} />}
+      {showExpansion && detail && <ExpandedAnnotation key={detail.expanded_markdown} markdown={detail.expanded_markdown} {...references} />}
       {!creditInSources && <small className="lean-block__credit">AI-written annotation</small>}
     </section>
   );
