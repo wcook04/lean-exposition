@@ -570,7 +570,7 @@ export const DeclView = memo(function DeclView({ decl, module, shell, relation, 
       )}
       <ComparatorMark name={decl.name} />
       {checksOnConstant(decl.name).map((check) => <LaterCheckNote key={check.constant} check={check} />)}
-      {!passageNote && !relation && !note && <LeanReadingNote name={decl.name} />}
+      {!passageNote && !relation && !note && <LeanReadingNote name={decl.name} module={module.module} index={shell.index} />}
       {!relation && fidelity?.fidelity && (
         <div className="lean-block__link">
           <FidelityLine row={fidelity} />

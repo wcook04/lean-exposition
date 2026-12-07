@@ -52,7 +52,7 @@ it("lets reading keys pass through its tour and undoes the sample expansion on E
   const close = vi.fn(() => root.render(null));
   try {
     opener.focus();
-    await act(async () => root.render(<ReaderTour onClose={close} />));
+    await act(async () => root.render(<ReaderTour capabilities={{ passages: true, lean: true, expansion: true, graph: true }} onClose={close} />));
     const next = () => document.querySelector<HTMLButtonElement>(".reader-tour__next")!;
     expect(document.activeElement).toBe(next());
     const arrow = new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true });
@@ -75,6 +75,23 @@ it("lets reading keys pass through its tour and undoes the sample expansion on E
   }
 });
 
+it("offers only the tour steps available in the current edition", async () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  const close = vi.fn();
+  try {
+    await act(async () => root.render(<ReaderTour capabilities={{ passages: false, lean: false, expansion: false, graph: false }} onClose={close} />));
+    const tour = document.querySelector(".reader-tour")!;
+    expect(tour.querySelector("h2")?.textContent).toBe("Find a section");
+    expect(tour.querySelector("[aria-label='Step 1 of 1']")).not.toBeNull();
+    expect(tour.querySelector(".reader-tour__next")?.textContent).toBe("Done");
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+  }
+});
+
 // ---------------------------------------------------------------- section aids
 
 describe("section aids", async () => {
@@ -93,6 +110,8 @@ describe("section aids", async () => {
     expect(sectionAidFor(aids, "Whole Title Here")).toBe("By whole title.");
     expect(sectionAidFor(aids, "2 Background")).toBe("By title without number.");
     expect(sectionAidFor(aids, "A Proof of the lemma")).toBe("By appendix letter.");
+    expect(sectionAidFor(aids, "Appendix A. Proof of the lemma")).toBe("By appendix letter.");
+    expect(sectionAidFor({ "The flow on $\\mathbb R^3$": "The whole-space flow." }, "The flow on \\mathbb R^3")).toBe("The whole-space flow.");
     expect(sectionAidFor(aids, "7 Something else")).toBeNull();
     expect(sectionAidFor(aids, "Introduction")).toBeNull();
   });
@@ -127,6 +146,14 @@ describe("section aids", async () => {
     const body = details.querySelector(":scope > p")!.textContent!;
     expect(body).toContain("It then extends it to the closure. Nothing else is formalised.");
     expect(body).not.toContain("admissible flow");
+  });
+
+  it("keeps a short authored takeaway visible and its detailed note behind the disclosure", () => {
+    const el = document.createElement("div");
+    el.innerHTML = sectionAidHtml("The next wave starts here.\n\nThe formal argument estimates both residual terms.");
+    expect(el.querySelector("summary")?.textContent).toContain("The next wave starts here.");
+    expect(el.querySelector("summary")?.textContent).not.toContain("residual");
+    expect(el.querySelector("details > p")?.textContent).toContain("The formal argument estimates both residual terms.");
   });
 
   const source = [

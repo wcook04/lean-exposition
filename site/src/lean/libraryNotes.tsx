@@ -5,8 +5,9 @@
 
 import { NoteBody } from "../reader/page/PhraseCard";
 import { useLeanNote } from "./noteSummaries";
+import type { LeanIndex } from "./resolve";
 
-export function LeanReadingNote({ name }: { name: string }) {
+export function LeanReadingNote({ name, module, index }: { name: string; module: string; index: LeanIndex }) {
   const note = useLeanNote(name);
   if (!note) return null;
   return (
@@ -14,7 +15,7 @@ export function LeanReadingNote({ name }: { name: string }) {
       <p className="lean-block__relation">
         <strong>Reading note</strong> <span className="lean-reading-note__who">· AI-drafted</span>
       </p>
-      <NoteBody text={note.text} summary={note.summary} className="lean-reading-note__text" />
+      <NoteBody text={note.text} summary={note.summary} className="lean-reading-note__text" leanIndex={index} leanContext={{ name, module }} />
     </div>
   );
 }

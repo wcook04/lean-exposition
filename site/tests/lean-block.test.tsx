@@ -6,8 +6,8 @@ import type { LeanDeclaration, LeanModule, LeanModules } from "../src/api/lean";
 import type { LeanShell } from "../src/lean/data";
 import { signatureText } from "../src/lean/data";
 import { DeclView, LeanFacts } from "../src/lean/LeanBlock";
-import { AnnotationSources, ExpandedAnnotation, PassageAnnotation } from "../src/reader/page/PhraseCard";
-import { buildIndex } from "../src/lean/resolve";
+import { AnnotationSources, ExpandedAnnotation, NoteBody, PassageAnnotation } from "../src/reader/page/PhraseCard";
+import { buildIndex, findAnnotationDecl } from "../src/lean/resolve";
 import { hasLeanHost, hostLean, showInHost } from "../src/lean/walk";
 import { paperBlocks, orderStatements, statementRows } from "../src/search/corpus";
 
@@ -113,6 +113,20 @@ describe("LeanBlock's props", () => {
     } finally {
       unhost();
     }
+  });
+
+  it("links legacy reading notes and leaves ambiguous names for the reader to interpret", async () => {
+    const index = buildIndex({
+      modules: ["Paper.Local", "Other.Copy"],
+      names: [["Paper.same", "theorem", 0, 1, 2], ["Paper.same", "theorem", 1, 3, 4], ["Paper.unique", "def", 0, 5, 6]],
+    });
+    expect(findAnnotationDecl(index, "Paper.same")).toBeUndefined();
+    expect(findAnnotationDecl(index, "same")).toBeUndefined();
+    expect(findAnnotationDecl(index, "same", { name: "Paper.result", module: "Other.Copy" })?.line).toBe(3);
+    const view = await render(<NoteBody text="Compare `Paper.same` with `unique`." leanIndex={index} />);
+    expect(view.querySelector("a[data-lean-name]")?.textContent).toBe("unique");
+    expect(view.querySelectorAll("a[data-lean-name]")).toHaveLength(1);
+    expect(view.querySelector("code")?.textContent).toBe("Paper.same");
   });
 
   it("credits a standalone graph annotation below its mathematical text", async () => {

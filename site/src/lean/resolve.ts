@@ -42,18 +42,32 @@ export function findDecl(index: LeanIndex, name: string, near?: string): DeclRow
   return rows.find((r) => r.module === near) ?? rows.find((r) => root && r.module.startsWith(`${root}.`)) ?? rows.find((r) => !r.module.startsWith("ComparatorChallenges")) ?? rows[0];
 }
 
-/** Resolve a literal code reference in prose against the captured declarations. */
+// Build the short-name lookup once per edition. Large indexes have tens of thousands of names.
+const annotationShortNames = new WeakMap<LeanIndex, Map<string, DeclRow | null>>();
+
+function unambiguous(rows: readonly DeclRow[], module?: string): DeclRow | undefined {
+  if (rows.length === 1) return rows[0];
+  const local = rows.filter((row) => row.module === module);
+  return local.length === 1 ? local[0] : undefined;
+}
+
+/** Resolve a literal code reference in prose without guessing among duplicate declarations. */
 export function findAnnotationDecl(index: LeanIndex, name: string, context?: { name: string; module: string }): DeclRow | undefined {
-  const exact = findDecl(index, name, context?.module);
-  if (exact) return exact;
-  if (name.length < 3) return undefined;
+  const exact = index.byName.get(name);
+  if (exact) return unambiguous(exact, context?.module);
+  if (name.length < 2) return undefined;
   for (const space of namespaceChain(context?.name ?? "")) {
-    const local = findDecl(index, `${space}.${name}`, context?.module);
-    if (local) return local;
+    const local = index.byName.get(`${space}.${name}`);
+    if (local) return unambiguous(local, context?.module);
   }
-  if (name.includes(".")) return undefined;
-  const candidates = index.rows.filter((row) => row.short === name);
-  return candidates.length === 1 ? candidates[0] : undefined;
+  if (name.length < 3 || name.includes(".")) return undefined;
+  let byShort = annotationShortNames.get(index);
+  if (!byShort) {
+    byShort = new Map();
+    for (const row of index.rows) byShort.set(row.short, byShort.has(row.short) ? null : row);
+    annotationShortNames.set(index, byShort);
+  }
+  return byShort.get(name) ?? undefined;
 }
 
 export type NameTarget =

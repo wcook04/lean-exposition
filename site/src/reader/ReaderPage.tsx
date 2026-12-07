@@ -11,7 +11,7 @@
 // A chosen treatment elsewhere still opens as a visit over the paper, which stays where it was.
 
 import site from "@instance/site";
-import { startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, startTransition, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Alignment } from "../api/lean";
 import type { Stage } from "../api/types";
 import { describeError, loadPaperStructure, useEdition, useResource } from "../app/data";
@@ -126,7 +126,15 @@ function followSharedTarget(route: ReadRoute, loaded: LoadedDocument): ReadRoute
   return { ...route, at, anchor, node: undefined, decl: undefined, declModule: undefined };
 }
 
-export function ReaderPage({ route, onHelp }: { route: ReadRoute; onHelp?(): void }) {
+const ReaderTour = lazy(() => import("./ReaderTour").then((m) => ({ default: m.ReaderTour })));
+
+export interface ReaderHelp {
+  open: boolean;
+  onOpen(): void;
+  onClose(): void;
+}
+
+export function ReaderPage({ route, help }: { route: ReadRoute; help?: ReaderHelp }) {
   const loaded = useDocument(route.stage);
   // The other accounts' structures name destinations; the paper never waits for them.
   const others = useResource<Structures>("reader:structures", () =>
@@ -163,7 +171,7 @@ export function ReaderPage({ route, onHelp }: { route: ReadRoute; onHelp?(): voi
       <ReaderSkeleton words={`Loading the ${account.toLowerCase()}…`} />
     );
   }
-  return <Reader key={route.stage} route={readRoute} loaded={loaded.value} structures={structures} onHelp={onHelp} />;
+  return <Reader key={route.stage} route={readRoute} loaded={loaded.value} structures={structures} help={help} />;
 }
 
 function useMedia(query: string): boolean {
@@ -311,7 +319,7 @@ interface GoOptions {
   restore?: string;
 }
 
-function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loaded: LoadedDocument; structures: Structures; onHelp?(): void }) {
+function Reader({ route, loaded, structures, help }: { route: ReadRoute; loaded: LoadedDocument; structures: Structures; help?: ReaderHelp }) {
   const editionData = useEdition();
   const { graph, snapshot } = editionData;
   const edition = snapshot.cache_key;
@@ -1543,6 +1551,12 @@ function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loade
   const stepModel = useMemo(() => pdfOn
     ? { ...ties, stops: ties.stops.filter((t) => pdfByAt.get(ties.index.ties[t].at)?.boxes.length) }
     : ties, [pdfOn, pdfByAt, ties]);
+  const tourCapabilities = useMemo(() => ({
+    passages: stepModel.stops.length > 0,
+    lean: ties.index.ties.some((tie) => tie.lean),
+    expansion: ties.index.ties.some((tie) => tie.lean && tie.rows?.some((row) => row.annotation && row.annotation_detail)),
+    graph: graph.nodes.size > 0,
+  }), [stepModel, ties, graph]);
 
   const referencePinRef = useRef(referencePin);
   referencePinRef.current = referencePin;
@@ -2598,7 +2612,7 @@ function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loade
               </button>
             </div>
           )}
-          {onHelp && <TourButton onClick={onHelp} />}
+          {help && <TourButton onClick={help.onOpen} />}
         </div>
 
         {/* Every width shows who made what, the phone too: the paper's own line, then the status
@@ -2719,7 +2733,7 @@ function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loade
       )}
 
       {sheetMounted && (
-        <RightSheet onClose={closeSheet} visible={sheetShown} help={onHelp && <TourButton onClick={onHelp} />}>
+        <RightSheet onClose={closeSheet} visible={sheetShown} help={help && <TourButton onClick={help.onOpen} />}>
           <GraphBoundary scope={`sheet beside ${route.stage}`}>
             <Suspense fallback={<p className="right-sheet__wait">Loading the Lean</p>}>
               <MapPane {...paneProps} />
@@ -2800,6 +2814,11 @@ function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loade
           onPromote={promote}
           onFollow={(s, anchor) => go({ ...here, beside: { stage: s, anchor } })}
         />
+      )}
+      {help?.open && (
+        <Suspense fallback={null}>
+          <ReaderTour capabilities={tourCapabilities} onClose={help.onClose} />
+        </Suspense>
       )}
     </div>
   );

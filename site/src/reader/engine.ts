@@ -149,16 +149,22 @@ function firstSentenceEnd(text: string): number {
 /** The aid for a heading: by its number, by its whole title, or by its title without its number. */
 export function sectionAidFor(aids: Readonly<Record<string, string>>, title: string): string | null {
   const plain = stripMarks(title).replace(/\s+/g, " ").trim();
-  const number = plain.match(/^((?:\d+|[A-Z])(?:\.\d+)*)\.?(?:\s|$)/)?.[1];
-  return aids[plain] ?? (number ? aids[number] : undefined) ?? aids[plain.replace(/^((?:\d+|[A-Z])(?:\.\d+)*)\.?\s+/, "")] ?? null;
+  const numbered = plain.replace(/^Appendix (?=[A-Z](?:\.|\s|$))/, "");
+  const number = numbered.match(/^((?:\d+|[A-Z])(?:\.\d+)*)\.?(?:\s|$)/)?.[1];
+  const exact = aids[plain] ?? (number ? aids[number] : undefined) ?? aids[numbered.replace(/^((?:\d+|[A-Z])(?:\.\d+)*)\.?\s+/, "")];
+  if (exact) return exact;
+  // The reading outline keeps the TeX but drops the delimiters from the heading.
+  const mathHeading = Object.keys(aids).find((key) => key.includes("$") && key.replace(/\$([^$]+)\$/g, "$1").replace(/\s+/g, " ").trim() === plain);
+  return mathHeading ? aids[mathHeading] : null;
 }
 
 /**
- * The annotation set under a section's head. Its first sentence shows; the rest opens in place.
+ * The annotation under a section's head. An opening paragraph or the first sentence shows.
  * A `<details>`, so it needs no script and nothing moves unless the reader opens it.
  */
 export function sectionAidHtml(text: string): string {
-  const cut = firstSentenceEnd(text);
+  const divider = text.indexOf("\n\n");
+  const cut = divider < 0 ? firstSentenceEnd(text) : divider;
   const lead = `<span class="section-aid__label">Section takeaway.</span> ${aidHtml(text.slice(0, cut))}`;
   const who = `<span class="section-aid__who">Reader annotation, AI-drafted.</span>`;
   if (cut >= text.length) return `<p class="section-aid" data-aid>${lead} ${who}</p>`;

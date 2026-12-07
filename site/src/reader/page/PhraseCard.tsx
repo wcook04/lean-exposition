@@ -72,13 +72,14 @@ export const declLight = new Signal<string | null>(null);
  * A reading note in a card: its summary first when it has one, with a "more" control that expands
  * the whole note in place; a note without a summary shows whole, as before.
  */
-export function NoteBody({ text, summary, className = "phrase-card__text", initiallyOpen = false }: { text: string; summary?: string; className?: string; initiallyOpen?: boolean }) {
+export function NoteBody({ text, summary, className = "phrase-card__text", initiallyOpen = false, ...references }: PaperReferenceProps & { text: string; summary?: string; className?: string; initiallyOpen?: boolean }) {
   const [open, setOpen] = useState(initiallyOpen);
-  if (!summary || summary.trim() === text.trim()) return <p className={className} dangerouslySetInnerHTML={{ __html: noteHtml(text).html }} />;
+  const onClick = referenceClick(references);
+  if (!summary || summary.trim() === text.trim()) return <p className={className} onClick={onClick} dangerouslySetInnerHTML={{ __html: annotationHtml(text, references) }} />;
   return (
     <>
-      <p className={`${className} note-summary`}>
-        <span dangerouslySetInnerHTML={{ __html: noteHtml(open ? text : summary).html }} />{" "}
+      <p className={`${className} note-summary`} onClick={onClick}>
+        <span dangerouslySetInnerHTML={{ __html: annotationHtml(open ? text : summary, references) }} />{" "}
         <button type="button" className="note-more" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? "less" : "more"}
         </button>
@@ -274,6 +275,10 @@ function linkLeanReferences(html: string, { leanIndex, leanContext }: PaperRefer
     link.append(code);
   }
   return template.innerHTML;
+}
+
+function annotationHtml(text: string, references: PaperReferenceProps): string {
+  return linkLeanReferences(linkPaperReferences(noteHtml(text).html, references), references);
 }
 
 function referenceClick({ referenceTargets, onPaperReference, leanIndex, leanContext }: PaperReferenceProps) {
@@ -591,8 +596,8 @@ function Explanation({ explanation, showOpen = true, ...references }: PaperRefer
       <p className="phrase-card__label">
         What these words say <span>AI-drafted</span>
       </p>
-      <p className="phrase-card__text" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: linkPaperReferences(noteHtml(explanation.text).html, references) }} />
-      {showOpen && explanation.grounded === false && explanation.open && <p className="phrase-card__open" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: linkPaperReferences(noteHtml(explanation.open).html, references) }} />}
+      <p className="phrase-card__text" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: annotationHtml(explanation.text, references) }} />
+      {showOpen && explanation.grounded === false && explanation.open && <p className="phrase-card__open" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: annotationHtml(explanation.open, references) }} />}
       <AnnotationSources explanation={explanation} {...references} />
     </div>
   );
@@ -608,10 +613,10 @@ export function AnnotationSources({ explanation, ...references }: PaperReference
         {sources.map((source) => (
           <li key={`${source.ref}:${source.where ?? ""}`}>
             {source.url ? <a href={source.url}>{source.title}</a> : source.title}
-            {source.where && <>, {source.url ? source.where : <span dangerouslySetInnerHTML={{ __html: linkPaperReferences(noteHtml(source.where).html, references) }} />}</>}
+            {source.where && <>, {source.url ? source.where : <span dangerouslySetInnerHTML={{ __html: annotationHtml(source.where, references) }} />}</>}
             {source.supports && (
               <>
-                : <span dangerouslySetInnerHTML={{ __html: noteHtml(source.supports).html }} />
+                : <span dangerouslySetInnerHTML={{ __html: annotationHtml(source.supports, references) }} />
               </>
             )}
           </li>
@@ -651,7 +656,7 @@ export function PhraseCard({ row, note, quote, merged, phrase, names, explanatio
   const readingNote = note && (
     <div className="phrase-card__note">
       <p className="phrase-card__label">Reading note <span>AI-drafted</span></p>
-      <NoteBody text={note} initiallyOpen={inLean} summary={leanNote && leanNote.text.trim() === note.trim() ? leanNote.summary : undefined} />
+      <NoteBody text={note} initiallyOpen={inLean} summary={leanNote && leanNote.text.trim() === note.trim() ? leanNote.summary : undefined} {...references} />
     </div>
   );
   if (row.annotation) return <PassageAnnotation text={row.annotation} reviewed={row.annotation_references} detail={row.annotation_detail} explanation={explanation} {...references} />;
@@ -671,7 +676,7 @@ export function PhraseCard({ row, note, quote, merged, phrase, names, explanatio
           <Verdict key={i} assessment={assessment} words={words} />
         ))}
         {row.matters && <Matters matters={row.matters} mainResult={mainResult} />}
-        {inLean && explanation?.grounded === false && explanation.open && <p className="phrase-card__open" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: linkPaperReferences(noteHtml(explanation.open).html, references) }} />}
+        {inLean && explanation?.grounded === false && explanation.open && <p className="phrase-card__open" onClick={referenceClick(references)} dangerouslySetInnerHTML={{ __html: annotationHtml(explanation.open, references) }} />}
       </div>
       {foldNotes ? (
         <details className="phrase-card__notes" open>
