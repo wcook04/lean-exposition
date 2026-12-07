@@ -13,6 +13,7 @@
   ],
   "licence": "Apache-2.0 for the paper and Lean. Copyright 2026 Anthropic, PBC. See the upstream LICENSE and NOTICE.",
   "companion_credit": "Live reading and explanatory approach by Terence Tao.",
+  "host": "Hosted by Will Cook in his reading library, with credit to the authors.",
   "review": "The Library checked the returned annotations against the pinned sources and tested their worked examples. The passage-to-Lean mappings retain their recorded review states.",
   "source": {
     "upstream": {
@@ -59,21 +60,25 @@
     {
       "id": "statement",
       "name": "The counterexample",
+      "description": "The theorem on complex Hilbert space and its Lean formulations.",
       "family": "setup"
     },
     {
       "id": "blocks",
       "name": "The finite shift and its slots",
+      "description": "Cyclic nilpotent blocks, reciprocal roots, and the return between slots.",
       "family": "setup"
     },
     {
       "id": "tower",
       "name": "Nesting the finite blocks",
+      "description": "Endpoint embeddings, successive perturbations, and the limiting operator.",
       "family": "construction"
     },
     {
       "id": "argument",
       "name": "The invariant-subspace contradiction",
+      "description": "Fibers and Splitting preserve a positive pairing through the limit.",
       "family": "construction"
     }
   ],

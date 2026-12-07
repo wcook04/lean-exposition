@@ -431,8 +431,12 @@ def main() -> None:
                 continue
             paper = inst["id"]
             main_doc = next(d for d in inst["documents"] if d.get("main"))
-            pages = [{"title": d["title"], "href": f"{BASE}{d['href']}" if d.get("href") else f"{BASE}{paper}/{d['slug']}/"}
-                     for d in inst["documents"] if not d.get("main") and (d.get("slug") or d.get("href"))]
+            pages = []
+            for doc in inst["documents"]:
+                if doc.get("main") or not (doc.get("slug") or doc.get("href")):
+                    continue
+                href = doc.get("href") or f"{paper}/{doc['slug']}/"
+                pages.append({"title": doc["title"], "href": href if href.startswith(("https://", "http://")) else f"{BASE}{href}"})
             pdf = (main_doc.get("pdf") or {}).get("url")
             if pdf:
                 pages.append({"title": "The authors’ PDF", "href": pdf})

@@ -1,0 +1,1 @@
+--phrase polynomial-invariance --result theorem-1.1 --decl IspMinimal.Tower.no_invariant_subspace --section 5 --lean-addresses

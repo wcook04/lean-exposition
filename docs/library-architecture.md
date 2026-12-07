@@ -308,9 +308,11 @@ the short or expanded note, the SHA-256 of that exact slice, and IDs from the
 row’s source list. A change to any bound text requires review of its anchors.
 
 The static tie row’s optional `annotation_detail` contains
-`expanded_markdown`, `reading`, and `sources`. The current reader continues to
-display the short `annotation` string. The authored details retain the
-sentence evidence and research provenance for editors.
+`expanded_markdown`, `reading`, and `sources`. The shared reader shows the short
+`annotation` first and renders the expansion with the manuscript’s KaTeX
+pipeline on demand. Timestamped walkthrough citations can appear directly
+under the short annotation. The authored details retain the sentence evidence
+and research provenance for editors.
 
 To validate or update a local copy of a built reader, pass its `edition`
 directory to the same script.

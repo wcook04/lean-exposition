@@ -13,6 +13,11 @@
    "sentence": "Proves that there are smooth, compactly supported, divergence-free initial data on ℝ³, and smooth divergence-free data on the torus, whose solutions of the unforced three-dimensional Navier–Stokes equations blow up in finite time, with the profile obtained from a numerical certificate the authors will release."
   },
   {
+   "id": "isp-hilbert-spaces",
+   "library": true,
+   "sentence": "Constructs a bounded operator on complex ℓ² whose only closed invariant subspaces are zero and the whole space."
+  },
+  {
    "id": "erdos-257",
    "library": true,
    "sentence": "Proves that the sum of 1/(2ᵃ − 1) over an infinite set A is irrational when A satisfies a weighted summability condition, has a summable divisor cover, or lies in a union of one set of each kind, at every integer base b ≥ 2; Erdős’s question for every infinite A stays open.",

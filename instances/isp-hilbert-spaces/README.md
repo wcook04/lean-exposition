@@ -12,6 +12,10 @@ Claude (Anthropic) wrote the paper and formal proof. Terence Tao’s live readin
 | [Proof route](generated/route.json), [section aids](generated/section-aids.json), and [glossary](generated/glossary.json) | Reading aids for the existing Euler and Navier–Stokes reader engine. |
 | [Evidence graph](evidence-graph.json) and [source lock](upstream/source-lock.json) | Pinned sources, mathematical dependencies, and proof-check status. |
 
+Select a marked passage to read its short annotation. Open **Expanded annotation**
+for the worked calculation and use the timestamp links to jump to Tao’s
+walkthrough.
+
 Anthropic, PBC holds the 2026 copyright. The paper and Lean files are Apache-2.0. The upstream [LICENSE](upstream/LICENSE) and [NOTICE](upstream/NOTICE) accompany the copies. Anthropic’s CI checked Lean, Comparator, and nanoda at the pinned revision. The Library reviewed the returned annotations against the pinned manuscript and Lean declarations, with separate checks of the illustrative calculations. Tao receives credit beside the reading moves drawn from his walkthrough. The broader passage-to-Lean mappings retain their recorded review states. [Upstream CI](https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606) · [Formalization differences](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/DEVIATIONS.md)
 
 ## Validate the reader data

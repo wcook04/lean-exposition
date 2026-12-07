@@ -4,10 +4,11 @@
 // The note's mathematics is typeset with KaTeX, and its `names` are set as code.
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { loadPhraseNotes, type AnnotationReference, type ComparisonMatters, type MergedPhrase, type PhraseAssessment, type PhraseExplanation, type PhraseLean, type PhraseNotes, type PhraseTopic } from "../../api/lean";
+import { loadPhraseNotes, type AnnotationDetail, type AnnotationReference, type ComparisonMatters, type MergedPhrase, type PhraseAssessment, type PhraseExplanation, type PhraseLean, type PhraseNotes, type PhraseTopic } from "../../api/lean";
 import type { Stage } from "../../api/types";
 import { FIDELITIES, isFidelity, NOT_ASSESSED, NOT_ASSESSED_DETAIL, phraseVerdict, type Fidelity } from "../../compare/fidelityWords";
 import { cardKeys, conventionsFor, useAids } from "../aids";
+import { renderSlice } from "../engine";
 import { escapeHtml, noteHtml, renderTex } from "../math";
 import { plainNumber } from "../texBreaks";
 import { fitNow, markWideMaths } from "./PaperBody";
@@ -292,12 +293,80 @@ function reviewedAnnotation(text: string, reviewed: readonly AnnotationReference
   }).html;
 }
 
+function taoMoments(detail?: AnnotationDetail, explanation?: PhraseExplanation) {
+  const sources = [
+    ...(detail?.sources ?? []).map((source) => ({ url: source.url, text: [source.kind, source.credit, source.locator].join(" ") })),
+    ...(explanation?.citations ?? []).map((source) => ({ url: source.url, text: source.title })),
+  ];
+  const moments = new Map<string, { url: string; video: string; second: number }>();
+  const taoVideos = new Set<string>();
+  for (const source of sources) {
+    if (!source.url || !/^https:\/\/(?:www\.)?youtube\.com\/watch\?/.test(source.url)) continue;
+    const url = new URL(source.url);
+    const video = url.searchParams.get("v");
+    if (!video || !/^[\w-]{11}$/.test(video)) continue;
+    if (/\btao\b/i.test(source.text)) taoVideos.add(video);
+    const time = url.searchParams.get("t")?.match(/^(\d+)s?$/);
+    if (!time) continue;
+    const second = Number(time[1]);
+    if (!Number.isSafeInteger(second)) continue;
+    moments.set(`${video}:${second}`, { url: source.url, video, second });
+  }
+  return [...moments.values()].filter(({ video }) => taoVideos.has(video)).sort((a, b) => a.second - b.second);
+}
+
+function timestamp(second: number) {
+  const hours = Math.floor(second / 3600);
+  const minutes = Math.floor(second / 60) % 60;
+  const seconds = String(second % 60).padStart(2, "0");
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`;
+}
+
+function ExpandedAnnotation({ markdown, ...references }: PaperReferenceProps & { markdown: string }) {
+  const body = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const html = useMemo(() => {
+    if (!loaded) return null;
+    const rendered = renderSlice(markdown, { stage: "", documentPath: "/", documentPaths: {} });
+    return linkPaperReferences(rendered.html, references);
+  }, [loaded, markdown, references.referenceTargets, references.paperReferenceHref]);
+  useLayoutEffect(() => {
+    if (html === null || !body.current) return;
+    const stop = markWideMaths(body.current);
+    fitNow(body.current);
+    return stop;
+  }, [html]);
+  return (
+    <details className="phrase-card__notes passage-annotation__expansion" onToggle={(event) => {
+      if (!event.currentTarget.open) return;
+      setLoaded(true);
+      if (body.current) fitNow(body.current);
+    }}>
+      <summary>Expanded annotation</summary>
+      {html !== null && <div ref={body} className="prose" dangerouslySetInnerHTML={{ __html: html }} />}
+    </details>
+  );
+}
+
 /** The note is edited for this passage and its active declaration. */
-export function PassageAnnotation({ text, reviewed, creditInSources = false, ...references }: PaperReferenceProps & { text: string; reviewed?: readonly AnnotationReference[]; creditInSources?: boolean }) {
+export function PassageAnnotation({ text, reviewed, detail, explanation, creditInSources = false, ...references }: PaperReferenceProps & { text: string; reviewed?: readonly AnnotationReference[]; detail?: AnnotationDetail; explanation?: PhraseExplanation; creditInSources?: boolean }) {
   const html = reviewed ? reviewedAnnotation(text, reviewed, references) : linkPaperReferences(noteHtml(text).html, references);
+  const moments = taoMoments(detail, explanation);
   return (
     <section className="phrase-card passage-annotation" aria-label="Passage annotation" onClick={referenceClick(references)}>
       <p className="passage-annotation__text" dangerouslySetInnerHTML={{ __html: html }} />
+      {moments.length > 0 && (
+        <div className="passage-annotation__times" role="group" aria-label="Terence Tao’s walkthrough">
+          <span>Terence Tao</span>
+          {moments.map(({ url, second }) => (
+            <a key={url} className="annotation-paper-reference" href={url} target="_blank" rel="noopener noreferrer"
+              aria-label={`Watch Terence Tao at ${timestamp(second)} (opens in a new tab)`}>
+              {timestamp(second)}
+            </a>
+          ))}
+        </div>
+      )}
+      {detail && <ExpandedAnnotation key={detail.expanded_markdown} markdown={detail.expanded_markdown} {...references} />}
       {!creditInSources && <small className="lean-block__credit">AI-written annotation</small>}
     </section>
   );
@@ -543,7 +612,7 @@ export function PhraseCard({ row, note, quote, merged, phrase, names, explanatio
       <NoteBody text={note} initiallyOpen={inLean} summary={leanNote && leanNote.text.trim() === note.trim() ? leanNote.summary : undefined} />
     </div>
   );
-  if (row.annotation) return <PassageAnnotation text={row.annotation} reviewed={row.annotation_references} {...references} />;
+  if (row.annotation) return <PassageAnnotation text={row.annotation} reviewed={row.annotation_references} detail={row.annotation_detail} explanation={explanation} {...references} />;
   const foldNotes = inLean && Boolean(explanation?.text || note);
   return (
     <section className={inLean ? "phrase-card phrase-card--lean" : "phrase-card"} aria-label="These words and how the Lean compares with them">

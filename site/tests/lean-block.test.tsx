@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LeanDeclaration, LeanModule, LeanModules } from "../src/api/lean";
 import type { LeanShell } from "../src/lean/data";
 import { signatureText } from "../src/lean/data";
@@ -27,10 +27,15 @@ const shell: LeanShell = {
 
 let root: Root | undefined;
 let host: HTMLDivElement | undefined;
+beforeEach(() => {
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+});
 afterEach(async () => {
   if (root) await act(async () => root!.unmount());
   host?.remove();
   root = undefined;
+  vi.unstubAllGlobals();
 });
 
 async function render(node: React.ReactNode): Promise<HTMLDivElement> {
@@ -90,6 +95,40 @@ describe("LeanBlock's props", () => {
     expect(text.nextElementSibling).toBe(annotation.lastElementChild);
     expect(annotation.lastElementChild?.textContent).toBe("AI-written annotation");
     expect(annotation.querySelectorAll(".lean-block__credit")).toHaveLength(1);
+  });
+
+  it("opens the expanded Markdown with shared KaTeX and offers direct, deduplicated Tao links", async () => {
+    const seconds = "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=882s";
+    const hour = "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3635s";
+    const view = await render(<PassageAnnotation
+      text="The short explanation."
+      detail={{
+        expanded_markdown: "### Work it out\n\nLet $x$ be the input.\n\n$$x^2 + 1$$",
+        sources: [
+          { kind: "tao-walkthrough", locator: "Tao’s sketch", url: seconds },
+          { kind: "literature", locator: "A different speaker", url: "https://www.youtube.com/watch?v=9-5YJ6SoF9o&t=37s" },
+        ],
+      }}
+      explanation={{ text: "Background", citations: [
+        { ref: "sketch", title: "Terence Tao’s sketch", url: seconds },
+        { ref: "later", title: "Terence Tao’s later comparison", url: hour },
+      ] }}
+    />);
+    const times = [...view.querySelectorAll<HTMLAnchorElement>(".passage-annotation__times a")];
+    expect(times.map((a) => [a.textContent?.trim(), a.href, a.target])).toEqual([
+      ["14:42", seconds, "_blank"],
+      ["1:00:35", hour, "_blank"],
+    ]);
+    const details = view.querySelector<HTMLDetailsElement>(".passage-annotation__expansion")!;
+    expect(details.open).toBe(false);
+    expect(details.querySelector(".prose")).toBeNull();
+    await act(async () => {
+      details.open = true;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(details.querySelector("h3")?.textContent).toBe("Work it out");
+    expect(details.querySelector(".prose p .katex")).not.toBeNull();
+    expect(details.querySelector(".math-display .katex-display")).not.toBeNull();
   });
 
   it("links resolvable equation lists, numbered statements and sections in annotation prose", async () => {

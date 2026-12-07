@@ -202,8 +202,10 @@ const site = {
     // Addresses of guides and companion pages the library no longer publishes: each opens the paper.
     removed: PAPER.removed_pages ?? [],
     external: PAPER.documents
-      .filter((d) => d.href && !d.slot)
-      .map((d) => ({ title: d.title, job: sentence(`${d.title}: the ${d.noun}`), href: `${LIBRARY_ROOT}${d.href}` })),
+      .flatMap(({ href, slot, title, noun }) => href && !slot ? [{
+        title, job: sentence(`${title}: the ${noun}`),
+        href: /^https?:\/\//i.test(href) ? href : `${LIBRARY_ROOT}${href}`,
+      }] : []),
     companions: BUILT
       .filter((d) => d.kind === "companion")
       .map((d) => ({ slot: d.slot, id: d.id, title: d.title, group: d.group ?? "", group_title: d.group_title ?? "", order: d.order ?? 0 }))

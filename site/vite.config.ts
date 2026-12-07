@@ -18,6 +18,7 @@ export const INSTANCE = selectInstance(process.env.LX_INSTANCE);
 const REPO = "..";
 const EXAMPLE = `${REPO}/${INSTANCE.example}`;
 const PAPERS_DIR = `${REPO}/${INSTANCE.papers}`;
+const REFERENCE_STAGES = INSTANCE.stages ?? ["long", "short", "expository"];
 /** True while vitest runs: an absent input then gives an empty value, where a build stops. */
 const TESTING = Boolean(process.env.VITEST);
 
@@ -327,7 +328,9 @@ function siteFactsModule(facts: SiteFacts): Plugin {
 export function referenceModule(stage: string): string {
   const path = resolve(ALIGNMENT, `references-${stage}.json`);
   if (!existsSync(path)) {
-    if (TESTING) return `export default ${JSON.stringify({ paper: stage, targets: {}, sources: {}, references: [] })};`;
+    if (TESTING || !REFERENCE_STAGES.includes(stage)) {
+      return `export default ${JSON.stringify({ paper: stage, targets: {}, sources: {}, references: [] })};`;
+    }
     throw new Error(missingInput(path, `the ${stage} paper's reference table`));
   }
   const table = JSON.parse(readFileSync(path, "utf8"));
@@ -613,7 +616,7 @@ function requireInputs(): void {
   const needed: [string, string][] = [
     [`${EXAMPLE}/evidence-graph.json`, "the evidence graph"],
     [ALIGNMENT, "the alignment folder"],
-    ...["long", "short", "expository"].map((stage): [string, string] => [`${ALIGNMENT}/references-${stage}.json`, `the ${stage} paper's reference table`]),
+    ...REFERENCE_STAGES.map((stage): [string, string] => [`${ALIGNMENT}/references-${stage}.json`, `the ${stage} paper's reference table`]),
     ...PDF_DOWNLOADS.map((pdf): [string, string] => [pdf.file, `the PDF published as ${pdf.name}`]),
   ];
   const absent = needed.filter(([path]) => !existsSync(resolve(path)));

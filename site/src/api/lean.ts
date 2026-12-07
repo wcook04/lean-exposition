@@ -224,9 +224,15 @@ export interface AnnotationReference {
   key: string;
 }
 
+export interface AnnotationDetail {
+  expanded_markdown: string;
+  sources: readonly { kind: string; locator: string; url?: string; credit?: string }[];
+}
+
 export interface PhraseLean extends FidelityFields {
   /** Edited note for this passage and this declaration in this edition. */
   annotation?: string;
+  annotation_detail?: AnnotationDetail;
   /** An empty list records a review with no local destination. */
   annotation_references?: AnnotationReference[];
   name: string;

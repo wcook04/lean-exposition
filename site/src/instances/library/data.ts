@@ -8,7 +8,7 @@ export interface LibraryPdf { file: string; sha256?: string; bytes?: number; url
  * One document of the paper. A document in this build has a slot: one of the three accounts (long,
  * short, expository) or a companion's own page name (digest, library-07). A document of the same paper
  * read in another build (a fourth document, or the page a guide belongs to) has no slot and an `href`,
- * its address under the library root ("pcp/reading-guide/").
+ * either under the library root ("pcp/reading-guide/") or an absolute HTTP(S) source link.
  */
 export interface LibraryDocument {
   id: string;

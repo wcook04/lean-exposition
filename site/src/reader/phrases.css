@@ -376,6 +376,27 @@
   box-decoration-break: clone;
 }
 
+.passage-annotation__times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+  font: var(--fs-ui)/var(--lh-ui) var(--font-sans);
+}
+
+.passage-annotation__times a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.passage-annotation__expansion {
+  margin-top: var(--space-2);
+}
+
 .annotation-paper-reference {
   color: inherit;
   text-decoration: underline dotted var(--ink-3);

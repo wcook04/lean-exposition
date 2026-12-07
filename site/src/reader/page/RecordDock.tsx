@@ -337,6 +337,12 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
       </div>
     );
   const references = { referenceTargets, onPaperReference, paperReferenceHref };
+  const annotationProps = {
+    reviewed: annotationRow?.annotation_references,
+    detail: annotationRow?.annotation_detail,
+    explanation: tie?.explanation,
+    ...references,
+  };
   const relatedPaper = phrase && open.tie !== null && <OurStatements phrase={tie?.phrase} />;
   const passage = inLean && quote && <PaperPassage key={tie?.at} quote={quote} collapsible />;
   const choices = !open.decl && rows.length > 1 && !full && (
@@ -378,7 +384,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
       clause={row?.clause}
       lines={row?.lines}
       compact
-      passageNote={annotation ? <PassageAnnotation text={annotation} reviewed={annotationRow?.annotation_references} creditInSources {...references} /> : undefined}
+      passageNote={annotation ? <PassageAnnotation text={annotation} creditInSources {...annotationProps} /> : undefined}
       foldDependencies={inLean && phrase}
       onName={onName}
       noPapers
@@ -447,7 +453,7 @@ export function LeanDock({ open, ties, stage, alignment, slot, onPick, onPoint, 
       )}
       {!slot && onBrief && !empty && (
         <div className="lean-page__brief">
-          {brief && phrase && row && (phraseAnnotation ? <PassageAnnotation text={phraseAnnotation} reviewed={annotationRow?.annotation_references} {...references} /> : (
+          {brief && phrase && row && (phraseAnnotation ? <PassageAnnotation text={phraseAnnotation} {...annotationProps} /> : (
             <section className="phrase-card phrase-card--brief" aria-label="How the Lean compares with these words, in short">
               {assessmentsOf(row as unknown as PhraseLean, tie?.merged)
                 .slice(0, 1)
