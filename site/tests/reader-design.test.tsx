@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PhraseLean } from "../src/api/lean";
+import { ReaderTour } from "../src/reader/ReaderTour";
 
 vi.mock("@instance/site", async (importOriginal) => {
   const original = (await importOriginal()) as { default: Record<string, unknown> };
@@ -34,6 +35,44 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+it("lets reading keys pass through its tour and undoes the sample expansion on Escape", async () => {
+  vi.useFakeTimers();
+  const host = document.createElement("div");
+  host.innerHTML = '<button type="button">Help</button><div class="map-pane"><div class="map-pane__expansion"><details><summary>Expanded annotation</summary></details></div></div><div class="mount"></div>';
+  document.body.append(host);
+  const opener = host.querySelector("button")!;
+  const details = host.querySelector("details")!;
+  const summary = host.querySelector("summary")!;
+  const rect = new DOMRect(20, 100, 150, 34);
+  vi.spyOn(summary, "getClientRects").mockReturnValue([rect] as unknown as DOMRectList);
+  vi.spyOn(summary, "getBoundingClientRect").mockReturnValue(rect);
+  const root = createRoot(host.querySelector(".mount")!);
+  const close = vi.fn(() => root.render(null));
+  try {
+    opener.focus();
+    await act(async () => root.render(<ReaderTour onClose={close} />));
+    const next = () => document.querySelector<HTMLButtonElement>(".reader-tour__next")!;
+    expect(document.activeElement).toBe(next());
+    const arrow = new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true });
+    next().dispatchEvent(arrow);
+    expect(arrow.defaultPrevented).toBe(false);
+    await act(async () => next().click());
+    await act(async () => next().click());
+    await act(async () => vi.advanceTimersByTime(710));
+    expect(details.open).toBe(true);
+    const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    await act(async () => next().dispatchEvent(escape));
+    expect(escape.defaultPrevented).toBe(true);
+    expect(close).toHaveBeenCalledOnce();
+    expect(details.open).toBe(false);
+    expect(document.activeElement).toBe(opener);
+  } finally {
+    await act(async () => root.unmount());
+    host.remove();
+    vi.useRealTimers();
+  }
 });
 
 // ---------------------------------------------------------------- section aids
@@ -179,7 +218,7 @@ const flush = async () => {
 
 describe("the subject band", async () => {
   const { SubjectBand } = await import("../src/reader/page/SubjectBand");
-  const words = () => container.querySelector(".subject-band__words")!.textContent;
+  const words = () => container.querySelector(".subject-band__words, .subject-band__state > .visually-hidden")!.textContent;
   const live = () => container.querySelector('[aria-live="polite"]')!.textContent;
 
   it("says each state in words", () => {

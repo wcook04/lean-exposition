@@ -13,6 +13,7 @@ import { PAGES, usePrefetchOnIntent } from "./prefetch";
 import { useKeptPlace } from "./restore";
 import { AddressNotice } from "./AddressNotice";
 import { mainGoalOf } from "./mainGoal";
+import site from "@instance/site";
 
 const FrontPage = lazyCode(PAGES.home, (m) => m.FrontPage);
 const MapPage = lazyCode(PAGES.map, (m) => m.MapPage);
@@ -24,6 +25,7 @@ const AboutPage = lazyCode(PAGES.about, (m) => m.AboutPage);
 const SearchPage = lazyCode(PAGES.search, (m) => m.SearchPage);
 const SearchPalette = lazy(() => import("../search/SearchPalette").then((m) => ({ default: m.SearchPalette })));
 const KeysHelp = lazy(() => import("./KeysHelp").then((m) => ({ default: m.KeysHelp })));
+const ReaderTour = lazy(() => import("../reader/ReaderTour").then((m) => ({ default: m.ReaderTour })));
 
 export function App() {
   useLinkInterception();
@@ -31,13 +33,14 @@ export function App() {
   const route = useRoute();
   const [searching, setSearching] = useState(false);
   const [helping, setHelping] = useState(false);
+  const readerTour = route.view === "read" && site.library?.paper === "isp-hilbert-spaces";
   useKeptPlace(route.view);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      if (typing) return;
+      if (typing || event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
       if (event.key === "/" || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k")) {
         event.preventDefault();
         setSearching(true);
@@ -81,7 +84,7 @@ export function App() {
         <main id="main" className="app__main" tabIndex={-1}>
           <Suspense fallback={route.view === "home" ? <FrontHero /> : <Skeleton view={route.view} />}>
             <PageGuard view={route.view}>
-              <Page route={route} onSearch={() => setSearching(true)} />
+              <Page route={route} onSearch={() => setSearching(true)} onHelp={readerTour ? () => setHelping(true) : undefined} />
             </PageGuard>
           </Suspense>
         </main>
@@ -92,7 +95,7 @@ export function App() {
         )}
         {helping && (
           <Suspense fallback={null}>
-            <KeysHelp onClose={() => setHelping(false)} />
+            {readerTour ? <ReaderTour onClose={() => setHelping(false)} /> : <KeysHelp onClose={() => setHelping(false)} />}
           </Suspense>
         )}
       </EditionProvider>
@@ -100,14 +103,14 @@ export function App() {
   );
 }
 
-function Page({ route, onSearch }: { route: Route; onSearch(): void }) {
+function Page({ route, onSearch, onHelp }: { route: Route; onSearch(): void; onHelp?(): void }) {
   switch (route.view) {
     case "home":
       return <FrontPage />;
     case "map":
       return <MapGate route={route} />;
     case "read":
-      return <ReaderPage route={route} />;
+      return <ReaderPage route={route} onHelp={onHelp} />;
     case "checks":
       return <ChecksPage route={route} />;
     case "compare":

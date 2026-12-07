@@ -126,7 +126,7 @@ function followSharedTarget(route: ReadRoute, loaded: LoadedDocument): ReadRoute
   return { ...route, at, anchor, node: undefined, decl: undefined, declModule: undefined };
 }
 
-export function ReaderPage({ route }: { route: ReadRoute }) {
+export function ReaderPage({ route, onHelp }: { route: ReadRoute; onHelp?(): void }) {
   const loaded = useDocument(route.stage);
   // The other accounts' structures name destinations; the paper never waits for them.
   const others = useResource<Structures>("reader:structures", () =>
@@ -163,7 +163,7 @@ export function ReaderPage({ route }: { route: ReadRoute }) {
       <ReaderSkeleton words={`Loading the ${account.toLowerCase()}…`} />
     );
   }
-  return <Reader key={route.stage} route={readRoute} loaded={loaded.value} structures={structures} />;
+  return <Reader key={route.stage} route={readRoute} loaded={loaded.value} structures={structures} onHelp={onHelp} />;
 }
 
 function useMedia(query: string): boolean {
@@ -311,7 +311,7 @@ interface GoOptions {
   restore?: string;
 }
 
-function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: LoadedDocument; structures: Structures }) {
+function Reader({ route, loaded, structures, onHelp }: { route: ReadRoute; loaded: LoadedDocument; structures: Structures; onHelp?(): void }) {
   const editionData = useEdition();
   const { graph, snapshot } = editionData;
   const edition = snapshot.cache_key;
@@ -2598,6 +2598,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
               </button>
             </div>
           )}
+          {onHelp && <TourButton onClick={onHelp} />}
         </div>
 
         {/* Every width shows who made what, the phone too: the paper's own line, then the status
@@ -2718,7 +2719,7 @@ function Reader({ route, loaded, structures }: { route: ReadRoute; loaded: Loade
       )}
 
       {sheetMounted && (
-        <RightSheet onClose={closeSheet} visible={sheetShown}>
+        <RightSheet onClose={closeSheet} visible={sheetShown} help={onHelp && <TourButton onClick={onHelp} />}>
           <GraphBoundary scope={`sheet beside ${route.stage}`}>
             <Suspense fallback={<p className="right-sheet__wait">Loading the Lean</p>}>
               <MapPane {...paneProps} />
@@ -2853,6 +2854,14 @@ function Crumbs({ signals, outline, place, phone, hint, phrases, onJump }: { sig
 }
 
 const NO_PREVIEW = new Signal<LinkPreview | null>(null);
+
+function TourButton({ onClick }: { onClick(): void }) {
+  return (
+    <button type="button" className="control control--plain reader-tour-trigger" aria-label="How to use this reader" aria-haspopup="dialog" aria-keyshortcuts="?" title="How to use this reader (?)" onClick={onClick}>
+      ?
+    </button>
+  );
+}
 
 /** "12 of 86" between two arrows: the tied statements, one at a time. j and k do the same. */
 function StepControls({ signals, ties, pinned, previewing, onStep }: { signals: ReaderSignals; ties: TieModel; pinned?: number | null; previewing?: boolean; onStep(by: 1 | -1): void }) {

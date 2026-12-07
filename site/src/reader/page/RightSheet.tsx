@@ -4,7 +4,7 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-export function RightSheet({ onClose, visible = true, children }: { onClose(): void; visible?: boolean; children: ReactNode }) {
+export function RightSheet({ onClose, visible = true, help, children }: { onClose(): void; visible?: boolean; help?: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!visible) return;
@@ -17,9 +17,10 @@ export function RightSheet({ onClose, visible = true, children }: { onClose(): v
     };
   }, [visible]);
   return (
-    <aside ref={ref} className="right-sheet" hidden={!visible} aria-label="The Lean and the graph for what you selected" tabIndex={-1}>
+    <aside ref={ref} className="right-sheet" hidden={!visible} data-help={help ? "" : undefined} aria-label="The Lean and the graph for what you selected" tabIndex={-1}>
       <PaneClose onClose={onClose} />
       {children}
+      {help}
     </aside>
   );
 }
