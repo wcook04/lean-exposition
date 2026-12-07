@@ -149,6 +149,7 @@ export function MapPage({ route }: { route: MapRoute }) {
 
   const edgeObj = useMemo(() => (route.edge ? graph.edges.find((e) => e.key === route.edge) : undefined), [graph, route.edge]);
   const edgeKey = edgeObj?.key;
+  const edgeFromTitle = edgeObj ? recordTitle(edgeObj.from, graph.nodes.get(edgeObj.from)?.label ?? edgeObj.from) : "";
   const selected = !edgeKey && route.node && graph.nodes.has(route.node) ? route.node : undefined;
   const requestedGoal = route.goal && graph.nodes.has(route.goal) ? route.goal : fallbackGoal;
   const selectionIds = useMemo(() => (edgeObj ? [edgeObj.from, edgeObj.to] : selected ? [selected] : []), [edgeObj, selected]);
@@ -581,10 +582,10 @@ export function MapPage({ route }: { route: MapRoute }) {
                 <button
                   type="button"
                   className="linklike"
-                  title={`Open the argument for ${graph.nodes.get(edgeObj!.from)?.label ?? ""}`}
+                  title={`Open the argument for ${edgeFromTitle}`}
                   onClick={() => go({ goal: edgeObj!.from })}
                 >
-                  Open the argument for {graph.nodes.get(edgeObj!.from)?.label}
+                  Open the argument for {edgeFromTitle}
                 </button>
               </>
             ) : (

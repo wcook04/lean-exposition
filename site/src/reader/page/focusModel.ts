@@ -201,7 +201,8 @@ export function makeFocus(input: FocusInput, index = indexFocusGraph(input.graph
     }
     for (const [module, row] of counts) fileTopic.set(module, [...row.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0]);
   }
-  const declTitleOf = (name: string) => shell?.plain.get(name) ?? declTitle(alignment as never, name) ?? lastName(name).replace(/_/g, " ");
+  const declTitleOf = (name: string) =>
+    shell?.plain.get(name) ?? declTitle(alignment as never, name) ?? shortTitle(`lean.${name}`, lastName(name).replace(/_/g, " "));
 
   /** A record's declarations: those the alignment links it to, then those its `formalizes` links name. */
   const recordDecls = (id: string): string[] => {

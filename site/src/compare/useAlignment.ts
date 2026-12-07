@@ -136,10 +136,10 @@ export function useRecordAlignment(id: string | null | undefined): RecordAlignme
   return settledFull?.records[id] ?? (loaded?.id === id ? loaded.row : null);
 }
 
-/** A record's short title for tiles. It ships in the bundle, so it is there at first paint. */
+/** A record's display title. It ships in the bundle, so it is there at first paint. */
 export function shortTitle(id: string, label: string): string {
   const line = RECORD_INDEX[id];
-  return (typeof line === "string" ? line : line?.short) || label;
+  return (typeof line === "string" ? line : line?.graphTitle || line?.short) || label;
 }
 
 /** The authored title for a paper argument card, where the reader supplies one. */

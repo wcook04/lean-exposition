@@ -10,6 +10,7 @@ import { get } from "../../api/client";
 import { describeError, useEdition, useResource } from "../../app/data";
 import { navigate, routeHref } from "../../app/router";
 import { PAPER_NAMES } from "../../app/papers";
+import { shortTitle } from "../../compare/useAlignment";
 import { kindName } from "../../map/labels";
 import { sectionLabel } from "../../map/TheoremPlate";
 import { RecordPanel } from "../../panels/RecordPanel";
@@ -186,7 +187,7 @@ function RecordRow({ id, graph, selected, onSelect }: { id: string; graph: ArgGr
           {n.origin.label}
         </span>
       </span>
-      <span className={`record-row__title${n.kind === "declaration" ? " lean" : ""}`}>{n.label}</span>
+      <span className={`record-row__title${n.kind === "declaration" ? " lean" : ""}`}>{shortTitle(n.id, n.label)}</span>
     </button>
   );
 }
@@ -203,7 +204,7 @@ function Relations({ id, graph, onSelect, onFull }: { id: string; graph: ArgGrap
           {RELATION_NAME[edge.kind]}
         </span>
         <button type="button" className={`relation__target${n.kind === "declaration" ? " lean" : ""}`} onClick={() => onSelect(other)}>
-          {n.label}
+          {shortTitle(n.id, n.label)}
         </button>
       </li>
     );

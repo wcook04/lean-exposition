@@ -13,7 +13,7 @@ it("keeps the authored record lines and plain titles available synchronously", (
   const lines = Object.entries(recordIndex());
   expect(lines.length).toBeGreaterThan(0);
   // Read titles before expanding title-only entries into full lines.
-  expect(lines.map(([id]) => shortTitle(id, id))).toEqual(lines.map(([id, line]) => line.short || id));
+  expect(lines.map(([id]) => shortTitle(id, id))).toEqual(lines.map(([id, line]) => line.graphTitle || line.short || id));
   expect(lines.map(([id]) => recordLine(id))).toEqual(lines.map(([, line]) => line));
   expect(recordLine("missing-record-index-test")).toBeUndefined();
   expect(shortTitle("missing-record-index-test", "Graph label")).toBe("Graph label");

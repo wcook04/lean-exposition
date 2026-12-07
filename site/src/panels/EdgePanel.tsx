@@ -7,7 +7,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import type { Stage } from "../api/types";
 import { useEdition } from "../app/data";
-import { recordLine } from "../compare/useAlignment";
+import { recordLine, shortTitle } from "../compare/useAlignment";
 import { routeHref } from "../app/router";
 import { Accounts } from "./Accounts";
 import type { LeanStep } from "./model";
@@ -92,7 +92,7 @@ export function EdgePanel({ edgeKey, onClose, onSelect, onEcho, onWalk, passageH
   const w = edge.warrant;
   const app = edge.application ? applicationView(edge.application, edge.application.record) : null;
   const href = passageHref ?? ((stage: Stage, anchor: string) => routeHref({ view: "read", stage, anchor, node: consumer.id }));
-  const label = (id: string) => graph.nodes.get(id)?.label ?? id;
+  const label = (id: string) => shortTitle(id, graph.nodes.get(id)?.label ?? id);
   // That no one has reviewed an explanation is true of nearly every step, so it waits with
   // the other notes on the record; a review that has an outcome stays in the header.
   const reviewed = w && ["passed", "failed", "unavailable"].includes(w.status);
@@ -114,7 +114,7 @@ export function EdgePanel({ edgeKey, onClose, onSelect, onEcho, onWalk, passageH
         onPointerEnter={() => onEcho?.(new Set([id]))}
         onPointerLeave={() => onEcho?.(new Set([edge.from, edge.to]))}
       >
-        {node.kind === "declaration" ? recordLine(id)?.short || node.label : node.label}
+        {label(id)}
       </button>
     );
   };

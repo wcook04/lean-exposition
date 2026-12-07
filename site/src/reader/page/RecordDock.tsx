@@ -95,10 +95,12 @@ export function recordOfDecl(alignment: Alignment | null, name: string): string 
 
 const lastName = (name: string) => name.slice(name.lastIndexOf(".") + 1);
 
-/** A declaration's name in words: the authored one, else its record's title, else its last part with spaces. */
+/** The authored declaration title, with the linked record and Lean name as fallbacks. */
 export function plainName(alignment: Alignment | null, name: string): string {
   const authored = alignment?.names?.[name];
   if (authored) return authored;
+  const indexed = shortTitle(`lean.${name}`, "");
+  if (indexed) return indexed;
   const record = recordOfDecl(alignment, name);
   if (record) return shortTitle(record, alignment!.records[record].short || record);
   return lastName(name).replace(/_/g, " ");

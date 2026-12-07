@@ -4,6 +4,7 @@
 // by type, so any of them can be opened as a step.
 
 import { useEffect, useId, useRef, useState } from "react";
+import { shortTitle } from "../../compare/useAlignment";
 import type { ArgEdge, ArgGraph } from "../../model/graph";
 import { relationName } from "../labels";
 
@@ -37,7 +38,7 @@ export function SimplifiedMap({ graph, hidden, onChoose }: { graph: ArgGraph; hi
   }, [open]);
 
   if (!hidden.length) return null;
-  const label = (nodeId: string) => graph.nodes.get(nodeId)?.label ?? nodeId;
+  const label = (nodeId: string) => shortTitle(nodeId, graph.nodes.get(nodeId)?.label ?? nodeId);
   const n = hidden.length;
   return (
     <div className="sim" ref={root} onPointerDown={(event) => event.stopPropagation()}>

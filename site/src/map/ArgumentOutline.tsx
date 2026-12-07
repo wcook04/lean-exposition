@@ -17,12 +17,18 @@ import type { ArgEdge, ArgGraph } from "../model/graph";
 import { pathFromGoal, reach, usesOf } from "./treeModel";
 import { recordMark } from "./leanMarks";
 import { noInputsWords } from "./labels";
-import { recordLine } from "../compare/useAlignment";
+import { graphRecordTitle, shortTitle } from "../compare/useAlignment";
 import { LeanGlyph } from "./LeanGlyph";
 import { markWords } from "../model/leanStatus";
 import "./outline.css";
 
 type Within = ReadonlySet<string> | undefined;
+
+function outlineTitle(graph: ArgGraph, id: string): string {
+  const node = graph.nodes.get(id);
+  const label = node?.label ?? id;
+  return node?.kind === "declaration" ? shortTitle(id, label) : graphRecordTitle(id) ?? label;
+}
 
 /** Indented levels before the outline refocuses on a branch instead of indenting further. */
 export const MAX_DEPTH = 3;
@@ -115,6 +121,7 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
   const top = trail[trail.length - 1];
   const topNode = graph.nodes.get(top)!;
   const goalNode = graph.nodes.get(goal)!;
+  const goalLabel = outlineTitle(graph, goal);
   const home = useMemo(() => homeParents(graph, top, within), [graph, top, within]);
   const argument = useMemo(() => reach(graph, goal, within), [graph, goal, within]);
   const inputs = useMemo(() => outlineChildren(graph, top, within), [graph, top, within]);
@@ -197,6 +204,7 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
         const canOpen = isHome && n > 0;
         const inline = canOpen && depth < MAX_DEPTH;
         const mark = recordMark(edge.to, node);
+        const title = outlineTitle(graph, edge.to);
         return (
           <li key={key} className="orow" data-occ={key} data-outline-id={edge.to} data-depth={depth}>
             <div className={`orow__body${selected === edge.to || selectedEdge === edge.key ? " is-selected" : ""}`}>
@@ -205,7 +213,7 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
                   type="button"
                   className="orow__inputs"
                   aria-expanded={inline ? expanded : false}
-                  aria-label={`${expanded ? "Hide" : "Show"} the ${n === 1 ? "step" : `${n} steps`} that ${node.label} uses directly`}
+                  aria-label={`${expanded ? "Hide" : "Show"} the ${n === 1 ? "step" : `${n} steps`} that ${title} uses directly`}
                   onClick={() => (inline ? toggle(key) : focusBranch(rowPath))}
                 >
                   <Chevron open={expanded} />
@@ -215,13 +223,13 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
                 type="button"
                 className="orow__open"
                 aria-pressed={selected === edge.to}
-                aria-label={`${node.label}. ${RELATION_WORDS[edge.kind] ?? edge.kind}, ${kindWord(node.kind).toLowerCase()}. ${markWords(mark)}. Open the step`}
+                aria-label={`${title}. ${RELATION_WORDS[edge.kind] ?? edge.kind}, ${kindWord(node.kind).toLowerCase()}. ${markWords(mark)}. Open the step`}
                 onClick={() => {
                   if (inline && (!expanded || selected === edge.to)) toggle(key);
                   onSelect(edge.to);
                 }}
               >
-                <span className={`orow__title${node.kind === "declaration" && !recordLine(edge.to)?.short ? " lean" : ""}`}>{node.kind === "declaration" ? recordLine(edge.to)?.short || node.label : node.label}</span>
+                <span className={`orow__title${node.kind === "declaration" && title === node.label ? " lean" : ""}`}>{title}</span>
                 {node.kind !== "claim" && <span className="orow__kind caps">{kindWord(node.kind)}</span>}
                 <span className="orow__lean">
                   <LeanGlyph mark={mark} label="" />
@@ -242,8 +250,8 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
       <header className="outline__goal">
         <p className="caps">{kindWord(goalNode.kind)}</p>
         <h2 className="outline__title">
-          <button type="button" className="outline__open-goal" aria-pressed={selected === goal} aria-label={`${goalNode.label}. Open the step`} onClick={() => onSelect(goal)}>
-            {goalNode.label}
+          <button type="button" className="outline__open-goal" aria-pressed={selected === goal} aria-label={`${goalLabel}. Open the step`} onClick={() => onSelect(goal)}>
+            {goalLabel}
           </button>
         </h2>
         <p className="outline__scope">{scope}</p>
@@ -262,7 +270,7 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
             {trail.map((id, i) =>
               i === trail.length - 1 ? (
                 <li key={id} aria-current="location">
-                  {graph.nodes.get(id)?.label}
+                  {outlineTitle(graph, id)}
                 </li>
               ) : (
                 <li key={id}>
@@ -274,7 +282,7 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
                       setOpen(new Set());
                     }}
                   >
-                    {i === 0 ? goalTitle : graph.nodes.get(id)?.label}
+                    {i === 0 ? goalTitle : outlineTitle(graph, id)}
                   </button>
                 </li>
               ),
@@ -288,8 +296,8 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
           {trail.length > 1 ? (
             <>
               Steps used directly by{" "}
-              <button type="button" className="linklike outline__inputs-of" onClick={() => onSelect(top)} aria-label={`Open the step ${topNode.label}`}>
-                {topNode.label}
+              <button type="button" className="linklike outline__inputs-of" onClick={() => onSelect(top)} aria-label={`Open the step ${outlineTitle(graph, top)}`}>
+                {outlineTitle(graph, top)}
               </button>
             </>
           ) : (
@@ -303,11 +311,11 @@ export function ArgumentOutline({ graph, goal, goalTitle, scope, within, selecte
 }
 
 function AlsoUsed({ graph, id, home, others, onReveal }: { graph: ArgGraph; id: string; home?: string; others: string[]; onReveal(): void }) {
-  const homeLabel = home ? graph.nodes.get(home)?.label : undefined;
+  const homeLabel = home && graph.nodes.has(home) ? outlineTitle(graph, home) : undefined;
   const rest = others.filter((o) => o !== home).length;
   if (!homeLabel) return null;
   return (
-    <button type="button" className="orow__also linklike" onClick={onReveal} aria-label={`${graph.nodes.get(id)?.label} is also used by ${homeLabel}${rest ? ` and ${rest} more` : ""}. Show it under ${homeLabel}, where its inputs are listed`}>
+    <button type="button" className="orow__also linklike" onClick={onReveal} aria-label={`${outlineTitle(graph, id)} is also used by ${homeLabel}${rest ? ` and ${rest} more` : ""}. Show it under ${homeLabel}, where its inputs are listed`}>
       Also used by {homeLabel}
       {rest > 0 && ` and ${rest} more`}
     </button>

@@ -2394,7 +2394,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
   const hoverRec = hover ? recordOf(hover) : null;
 
   // A line under the pointer lights, and the caption names it. Nothing opens over the map.
-  const nameOf = (id: string) => fullGraph.nodes.get(id)?.label ?? id;
+  const nameOf = (id: string) => tileTitle(id, fullGraph.nodes.get(id)?.label ?? id);
   const enterEdge = (key: string) => {
     setHoverEdge(key);
     if (key.startsWith("bus:")) {
@@ -2853,7 +2853,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
                         type="button"
                         className={tagClass(e)}
                         tabIndex={tab}
-                        aria-label={`Explicit assumption: ${node.label} assumes ${graph.nodes.get(e.to)?.label ?? e.to}. Open the step.`}
+                        aria-label={`Explicit assumption: ${nameOf(id)} assumes ${nameOf(e.to)}. Open the step.`}
                         onClick={(event) => {
                           event.stopPropagation();
                           showCaption("");
@@ -2879,7 +2879,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
                         type="button"
                         className={`card__inputs${open ? " is-open" : ""}`}
                         aria-expanded={open}
-                        aria-label={`${open ? "Hide" : "Show"} the ${uses.length} recorded ${uses.length === 1 ? "input" : "inputs"} of ${node.label}`}
+                        aria-label={`${open ? "Hide" : "Show"} the ${uses.length} recorded ${uses.length === 1 ? "input" : "inputs"} of ${nameOf(id)}`}
                         tabIndex={tab}
                         onClick={(event) => {
                           event.stopPropagation();
@@ -2897,7 +2897,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
                         type="button"
                         className="card__usedby"
                         tabIndex={tab}
-                        aria-label={`Used by ${usedBy} steps on this map. Open ${node.label}`}
+                        aria-label={`Used by ${usedBy} steps on this map. Open ${nameOf(id)}`}
                         onClick={(event) => {
                           event.stopPropagation();
                           onSelect(id);
@@ -3130,7 +3130,7 @@ export function cardTileText(id: string, node: ArgNode): { tile: string; lean: b
   const plainTitle = node.tile ?? tileTitle(id, "");
   const lean = node.kind === "declaration" && !(node.tilePlain ?? plainTitle);
   const recordTitle = graphRecordTitle(id);
-  const fullTitle = recordTitle ?? node.label;
+  const fullTitle = recordTitle ?? (node.kind === "declaration" ? plainTitle || node.label : node.label);
   const tile = node.kind === "declaration" ? plainTitle || node.label.slice(node.label.lastIndexOf(".") + 1) : recordTitle ?? tileTitle(id, node.label);
   return { tile, lean, fullTitle, kicker: node.kind === "declaration" ? undefined : resultKicker(node.label, tile) };
 }
