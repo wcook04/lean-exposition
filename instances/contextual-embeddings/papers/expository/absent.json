@@ -4,7 +4,7 @@
  "state": "scaffold",
  "path": "papers/expository.md",
  "content_sha256": "7a4cface1f8270176d07bf3e6d5d76ef20a47ce6d11709a033d595653b9a97b6",
- "graph_sha256": "6e23f60691d74842d1bc9f196768fe526e9838a3c873c5ce428cd02ab9805c9d",
+ "graph_sha256": "5a6afada2186c1f0421c1a638846d17eef24aa9566023e2513fb3b0177923837",
  "selected_goal_ids": [
   "contextual-embeddings.claim-isomorphism"
  ],
@@ -12,13 +12,24 @@
  "citation_ids": [
   "cite.contextual-embeddings.claim-isomorphism",
   "cite.lean.isoL",
-  "cite.lean.isoR"
+  "cite.lean.isoR",
+  "cite.lean.indexIsoL",
+  "cite.lean.indexIsoR",
+  "cite.lean.closedWorld"
  ],
- "assumption_ids": [],
+ "assumption_ids": [
+  "contextual-embeddings.closed-world"
+ ],
  "unresolved_ids": [
   "contextual-embeddings.claim-isomorphism",
   "lean.isoL",
-  "lean.isoR"
+  "lean.isoR",
+  "contextual-embeddings.first-order-round-trip",
+  "contextual-embeddings.contextual-round-trip",
+  "contextual-embeddings.index-round-trip",
+  "contextual-embeddings.proxy-round-trip",
+  "lean.indexIsoL",
+  "lean.indexIsoR"
  ],
  "passages": [],
  "review_state": "not_reviewed",

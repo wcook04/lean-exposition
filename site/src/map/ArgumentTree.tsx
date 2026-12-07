@@ -610,8 +610,8 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
       const titlesOf = new Map(order.map((r, i) => [r, ranks[i]]));
       // Lay out one widening of the sparse ranks, and count the titles it shows whole at the scale it
       // will actually open at (the camera fits the aligned drawing, which may be wider than planned).
-      const attempt = (stretch: number) => {
-        const o = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, 1, stretch);
+      const attempt = (stretch: number, widthScale = 1) => {
+        const o = planOverview(spanIn, canvas, DENSE_TILE, DENSE_RAIL, widthScale, stretch);
         const sizes = new Map(order.map((r, i) => [r, { w: Math.round(o.widths[i]), h: Math.round(o.heights[i]) }]));
         rankOf = ranksOf;
         rankSize = sizes;
@@ -632,7 +632,7 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
             if (fits(o.size) || fits(OVERFLOW_MIN)) whole++;
           }
         }
-        return { o, sizes, plate: plate!, result, whole, shared };
+        return { o, sizes, plate: plate!, result, whole, shared, widthFit: canvas.width / b.W };
       };
       // A large map tries only its plain layout: each attempt is a whole layout.
       const tries = cards.length > 120 ? [1] : [2.4, 1.6, 1.2, 1];
@@ -641,6 +641,12 @@ export const ArgumentTree = forwardRef<MapViewHandle, TreeProps>(function Argume
         const a = attempt(stretch);
         if (!pick || a.whole > pick.whole || (a.whole === pick.whole && a.shared > pick.shared)) pick = a;
         if (a.whole === cards.length && a.shared === cards.length) break;
+      }
+      // Alignment can make a narrow pane fit at a lower scale than planned. Give the widest
+      // rank less width so fitting the drawing can preserve the height set aside for its words.
+      if (pick && cards.length <= 120 && pick.whole < cards.length && pick.widthFit < pick.o.k) {
+        const narrower = attempt(1, pick.widthFit / pick.o.k);
+        if (narrower.whole > pick.whole || (narrower.whole === pick.whole && narrower.shared > pick.shared)) pick = narrower;
       }
       overview = pick!.o;
       rankSize = pick!.sizes;

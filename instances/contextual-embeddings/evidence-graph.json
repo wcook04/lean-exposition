@@ -63,6 +63,27 @@
    "url": "https://doi.org/10.5281/zenodo.19081887/blob//lean/CE.lean#L210",
    "source_id": "lean:CE.lean",
    "locator": "CE.lean, line 210"
+  },
+  {
+   "id": "cite.lean.indexIsoL",
+   "title": "indexIsoL",
+   "url": "https://doi.org/10.5281/zenodo.19081887",
+   "source_id": "lean:CE.lean",
+   "locator": "CE.lean, line 120"
+  },
+  {
+   "id": "cite.lean.indexIsoR",
+   "title": "indexIsoR",
+   "url": "https://doi.org/10.5281/zenodo.19081887",
+   "source_id": "lean:CE.lean",
+   "locator": "CE.lean, line 162"
+  },
+  {
+   "id": "cite.lean.closedWorld",
+   "title": "closedWorld",
+   "url": "https://doi.org/10.5281/zenodo.19081887",
+   "source_id": "lean:CE.lean",
+   "locator": "CE.lean, line 142"
   }
  ],
  "nodes": [
@@ -114,6 +135,125 @@
    "statement": "Recover a contextual term",
    "locator": "CE.lean, line 210",
    "boundary": "Status unverified in this edition: no build or extraction receipt of this tool binds it."
+  },
+  {
+   "id": "contextual-embeddings.first-order-round-trip",
+   "kind": "claim",
+   "label": "Recover the first-order term",
+   "status": "unverified",
+   "assumption_ids": [],
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ],
+   "citation_ids": [
+    "cite.contextual-embeddings.claim-isomorphism",
+    "cite.lean.isoL"
+   ],
+   "source_id": "paper",
+   "locator": "Section 3.3, isoL",
+   "statement": "For a first-order term e, unembed (contextualise e) = e. The variable case uses indexIsoL."
+  },
+  {
+   "id": "contextual-embeddings.contextual-round-trip",
+   "kind": "claim",
+   "label": "Recover the contextual term",
+   "status": "unverified",
+   "assumption_ids": [],
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ],
+   "citation_ids": [
+    "cite.contextual-embeddings.claim-isomorphism",
+    "cite.lean.isoR"
+   ],
+   "source_id": "paper",
+   "locator": "Section 3.3, isoR",
+   "statement": "For a contextual term e, contextualise (unembed e) = e. The variable case uses indexIsoR and the abstraction case uses function extensionality."
+  },
+  {
+   "id": "lean.indexIsoL",
+   "kind": "declaration",
+   "label": "indexIsoL",
+   "status": "unverified",
+   "assumption_ids": [],
+   "evidence_ids": [],
+   "citation_ids": [
+    "cite.lean.indexIsoL"
+   ],
+   "source_id": "lean:CE.lean",
+   "declaration": "indexIsoL",
+   "locator": "CE.lean, line 120",
+   "statement": "Reifying the variable package made from a de Bruijn index recovers the original index, by induction on that index."
+  },
+  {
+   "id": "contextual-embeddings.index-round-trip",
+   "kind": "claim",
+   "label": "Recover the original de Bruijn index",
+   "status": "unverified",
+   "assumption_ids": [],
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ],
+   "citation_ids": [
+    "cite.contextual-embeddings.claim-isomorphism",
+    "cite.lean.indexIsoL"
+   ],
+   "source_id": "paper",
+   "locator": "Section 3.3, indexIsoL",
+   "statement": "Reifying the variable package made from a de Bruijn index recovers the original index, by induction on that index."
+  },
+  {
+   "id": "lean.indexIsoR",
+   "kind": "declaration",
+   "label": "indexIsoR",
+   "status": "unverified",
+   "assumption_ids": [],
+   "evidence_ids": [],
+   "citation_ids": [
+    "cite.lean.indexIsoR"
+   ],
+   "source_id": "lean:CE.lean",
+   "declaration": "indexIsoR",
+   "locator": "CE.lean, line 162",
+   "statement": "Reifying a contextual variable and converting the resulting index back recovers the package with its original reifier and variable marker. The proof splits on the two forms of reifier allowed by closedWorld."
+  },
+  {
+   "id": "contextual-embeddings.proxy-round-trip",
+   "kind": "claim",
+   "label": "Recover the package using the axiom",
+   "status": "unverified",
+   "assumption_ids": [
+    "contextual-embeddings.closed-world"
+   ],
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ],
+   "citation_ids": [
+    "cite.contextual-embeddings.claim-isomorphism",
+    "cite.lean.indexIsoR"
+   ],
+   "source_id": "paper",
+   "locator": "Section 3.3, indexIsoR",
+   "statement": "Reifying a contextual variable and converting the resulting index back recovers the package with its original reifier and variable marker. The proof splits on the two forms of reifier allowed by closedWorld."
+  },
+  {
+   "id": "contextual-embeddings.closed-world",
+   "kind": "assumption",
+   "label": "Only two forms of reification instance",
+   "status": "axiom",
+   "assumption_ids": [],
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ],
+   "citation_ids": [
+    "cite.contextual-embeddings.claim-isomorphism",
+    "cite.lean.closedWorld"
+   ],
+   "source_id": "lean:CE.lean",
+   "locator": "Section 3.3, closedWorld",
+   "statement": "Every ReifyIndex instance is the reflexive instance or an extension instance, after transporting it along the corresponding equality of contexts.",
+   "declaration": "closedWorld",
+   "boundary": "Assumed in the authors’ Lean proof of the contextual-variable round trip."
   }
  ],
  "edges": [
@@ -131,6 +271,70 @@
    "kind": "formalizes",
    "evidence_ids": [
     "link.contextual-embeddings.claim-isomorphism"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.first-order-round-trip",
+   "to": "lean.isoL",
+   "kind": "formalizes",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.contextual-round-trip",
+   "to": "lean.isoR",
+   "kind": "formalizes",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.index-round-trip",
+   "to": "lean.indexIsoL",
+   "kind": "formalizes",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.proxy-round-trip",
+   "to": "lean.indexIsoR",
+   "kind": "formalizes",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.claim-isomorphism",
+   "to": "contextual-embeddings.first-order-round-trip",
+   "kind": "supports",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.claim-isomorphism",
+   "to": "contextual-embeddings.contextual-round-trip",
+   "kind": "supports",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.first-order-round-trip",
+   "to": "contextual-embeddings.index-round-trip",
+   "kind": "supports",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
+   ]
+  },
+  {
+   "from": "contextual-embeddings.contextual-round-trip",
+   "to": "contextual-embeddings.proxy-round-trip",
+   "kind": "supports",
+   "evidence_ids": [
+    "contextual-embeddings.section-3-3"
    ]
   }
  ],
@@ -166,6 +370,30 @@
     "lean.isoR"
    ],
    "details": "Proof Reader's links.json at 79fe18157a1d names these Lean declarations for unembed and contextualise form an isomorphism. The links were made with AI and have not been reviewed by the authors."
+  },
+  {
+   "id": "contextual-embeddings.section-3-3",
+   "kind": "semantic_review",
+   "status": "not_run",
+   "command": [],
+   "tool": "Reading guide from the authors’ paper and Lean source",
+   "source_ids": [
+    "paper",
+    "lean:CE.lean"
+   ],
+   "subject_ids": [
+    "contextual-embeddings.claim-isomorphism",
+    "contextual-embeddings.first-order-round-trip",
+    "lean.isoL",
+    "contextual-embeddings.contextual-round-trip",
+    "lean.isoR",
+    "contextual-embeddings.index-round-trip",
+    "lean.indexIsoL",
+    "contextual-embeddings.proxy-round-trip",
+    "lean.indexIsoR",
+    "contextual-embeddings.closed-world"
+   ],
+   "details": "Section 3.3 and CE.lean lines 120–222 give the two term inductions, the two variable lemmas and the closedWorld case split. The map records those relationships from the pinned text. It introduces no verification receipt."
   }
  ],
  "scope": "Contextual Embeddings: Implementing Bound Variables Through Instance Resolution, by Samantha Frohlich, Jessica Foster, G. A. Kavvos, Meng Wang, with their Lean at https://doi.org/10.5281/zenodo.19081887 , as read for Proof Reader (wcook04/proof-reader 79fe18157a1d3c7821a4c03b84b8af2e439a5139). The numbered results are the authors'; their links to the Lean were made with AI.",

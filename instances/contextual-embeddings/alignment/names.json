@@ -55,6 +55,11 @@
   11
  ],
  "record_titles": {
-  "contextual-embeddings.claim-isomorphism": "Unembedding and contextualising are inverse under the index reifier axiom"
+  "contextual-embeddings.claim-isomorphism": "The conversions are inverse under the closed-world axiom",
+  "contextual-embeddings.first-order-round-trip": "Recover the first-order term",
+  "contextual-embeddings.contextual-round-trip": "Recover the contextual term",
+  "contextual-embeddings.index-round-trip": "Recover the original de Bruijn index",
+  "contextual-embeddings.proxy-round-trip": "Recover the package using the axiom",
+  "contextual-embeddings.closed-world": "Only two forms of reification instance"
  }
 }
