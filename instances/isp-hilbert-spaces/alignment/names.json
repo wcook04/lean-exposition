@@ -72,6 +72,7 @@
     "IspMinimal.pyth_V": "Endpoint recovery and averaging",
     "IspMinimal.exists_embed": "Realizing the nested Hilbert spaces",
     "IspMinimal.lift_Vmap": "Amplification respects the embedding",
-    "IspMinimal.lift": "Repeating one operator across levels"
+    "IspMinimal.lift": "Repeating one operator across levels",
+    "IspMinimal.norm_yOp_le_two": "Bound the coupled operator"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schema": "tao-reading-sources/1",
+  "schema": "tao-reading-sources/2",
   "paper": {
     "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
     "markdown_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
@@ -310,6 +310,1010 @@
         "observation": "Tao circles the finite-block real pairing and the real pairing at the limit, and annotates the intervening error terms."
       },
       "annex_annotation_id": "18d09a5d154a4f51bf9df9d6e31780f3"
+    }
+  ],
+  "observations": [
+    {
+      "id": "tao-early-finite-versus-limit",
+      "phase": "first manuscript pass",
+      "start_seconds": 145,
+      "end_seconds": 178,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=145s",
+      "paper_locator": "Page 1, §1.2 Outline, read alongside page 3, §4 and equation (4)",
+      "paper_ties": [
+        "intro-hilbert-scope",
+        "intro-tower-to-limit",
+        "tower-operator-limit"
+      ],
+      "observation": "Theorem 1.1 and the Outline share the screen. The cursor sits in the Outline on the line naming the limit of the extended finite operators. The Blocks and slots heading is visible below.",
+      "interpretation": "The first tension is between a theorem about the completed space and the finite stages that build it. Every finite block of dimension at least two has an invariant line. The maps that nest the spaces need only preserve vector norms, so a line invariant at one stage need not stay invariant at the next.",
+      "application": "Read the finite and limiting statements together. In Section 4, find the bound comparing successive operators and ask which identity would have to hold to carry an invariant line unchanged from one stage to the next.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/002_163.06s.jpg",
+        "seconds": 163.06,
+        "sha256": "e0cabc2b353aafaa23fa3d37e827c1cfd4c287c5e89bd61508244c733e61ebfd"
+      },
+      "annex_annotation_id": "6692418bd811402b9fb87c0e9d80c588",
+      "title": "Start with the finite-to-limit question",
+      "reader_citation": "intro-hilbert-scope"
+    },
+    {
+      "id": "tao-early-cyclic-basis-geometry",
+      "phase": "first manuscript pass",
+      "start_seconds": 193,
+      "end_seconds": 226,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=193s",
+      "paper_locator": "Pages 1–2, §2, block definition and cyclic basis",
+      "paper_ties": [
+        "cyclic-block",
+        "block-range-kernel-tails"
+      ],
+      "observation": "The red outline labelled K and d-dim contains marks beginning at e under a curved t arrow. A separate boxed matrix sketch sits above and to the right. The paper’s cyclic-basis sentence is directly to the left.",
+      "interpretation": "The drawing makes the successive images of the cyclic vector easy to track. The same basis gives the standard nilpotent shift matrix algebraically. Its entries alone do not give the operator norm unless the norm on the coordinate space is also specified.",
+      "application": "Try the two-vector chain e, te with t²e = 0. Compare the cases where the two vectors are orthogonal and have norms 1 and 1, or 1 and 2. The shift matrix stays the same while the operator norm doubles.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-8e1d6304",
+        "frame": "frames/003_220.000s.jpg",
+        "seconds": 220.0,
+        "sha256": "11075e4b95a52c6ac6bf0fab8267ac85e1e3a58eef4c3ff4575d0c69318a5c32"
+      },
+      "annex_annotation_id": "87c33d5130794c5a904f00897b653295",
+      "title": "Sketch the cyclic basis",
+      "reader_citation": "cyclic-block"
+    },
+    {
+      "id": "tao-early-multipliers-roots",
+      "phase": "first manuscript pass",
+      "start_seconds": 346,
+      "end_seconds": 384,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=346s",
+      "paper_locator": "Page 2, §3, Lemma 3.1 and reciprocal-root factorization",
+      "paper_ties": [
+        "multiplier-cancellation",
+        "reciprocal-root-factorization",
+        "small-reciprocal-roots"
+      ],
+      "observation": "A red underline marks the product in Lemma 3.1. In the right margin a red expression starts with 1 and a term of order zᵈ, followed by a handwritten reference to a root at an inverse.",
+      "interpretation": "Two constraints are being read off the same polynomial. The remainder condition fixes its low-degree coefficients, while each nonzero multiplier denotes a reciprocal root. Small interior multipliers place their roots far from zero.",
+      "application": "Multiply the two endpoint factors to get 1 − z². For d ≥ 3, identify the first coefficient the other factors must cancel. Then plug z = 1/u into one nonzero interior factor to check the direction of the root bound.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/004_378.06s.jpg",
+        "seconds": 378.06,
+        "sha256": "acd79f595d673328594e278be6bc7e27ff08e51743fe414e52ea7a4e3e18af4e"
+      },
+      "annex_annotation_id": "fd3fd0cc892f4f4dacaba7db871263b7",
+      "title": "Read the multiplier and its reciprocal root",
+      "reader_citation": "multiplier-cancellation"
+    },
+    {
+      "id": "tao-early-slot-map-types",
+      "phase": "first manuscript pass",
+      "start_seconds": 399,
+      "end_seconds": 438,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=399s",
+      "paper_locator": "Page 2, §2, the slot operators, read alongside Lemma 3.2(b)",
+      "paper_ties": [
+        "block-same-map-each-slot",
+        "block-endpoint-projections",
+        "reach"
+      ],
+      "observation": "The screen is back on the §2 slot definitions. A red underline marks A ⊗ 1, and the right margin has a box of repeated diagonal As. The printed line with V⁻ and V⁺ is next to that underline.",
+      "interpretation": "The return to the definitions resolves an ambiguity in reading Reach. The three operations on this line have different effects. Repeated A acts in every slot, E± leaves one slot in place, and V± reads the endpoint into the original space and scales it.",
+      "application": "For three slots, write the outputs of A ⊗ 1, E₊ and V⁺ on the same triple (a,b,c). Use the resulting codomains to check what norm is being measured in the Reach hypothesis.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/005_422.58s.jpg",
+        "seconds": 422.58,
+        "sha256": "7aba121d8f2fa7ea2c651cb2dca69d435caf9df425f4b4804cae8209a4846f1a"
+      },
+      "annex_annotation_id": "bf78a201ed4846229b98e4b186ff5628",
+      "title": "Separate the three slot maps",
+      "reader_citation": "block-endpoint-projections"
+    },
+    {
+      "id": "tao-early-invariant-subspace-test",
+      "phase": "first manuscript pass",
+      "start_seconds": 474,
+      "end_seconds": 546,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=474s",
+      "paper_locator": "Page 2, Lemma 3.2(b), read alongside page 4, §5, opening and Fibers",
+      "paper_ties": [
+        "reach",
+        "polynomial-invariance",
+        "fibers",
+        "endpoint-reach-threshold"
+      ],
+      "observation": "A red underline marks the pairing in part (b) of Lemma 3.2. Beside the printed lemma, one sketch shows an arrow labelled A connecting two marks. Another sketch is labelled ℓ² and has two handwritten vanishing inner products below it.",
+      "interpretation": "Tao sketches the use of Reach while the statement of the finite lemma is still open. A proper closed invariant subspace forces every polynomial pairing with an orthogonal vector to vanish. Reach suggests how to find a positive pairing for specially situated finite vectors, so the later proof has to connect those vectors to the original pair.",
+      "application": "Read the underlined bound next to the opening of Section 5. Label the finite pairing with S and the vanishing pairing with T. Then read the first line of Fibers to identify the maps the proof uses to supply vectors to Reach.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-5e4d8095",
+        "frame": "frames/006_537.000s.jpg",
+        "seconds": 537.0,
+        "sha256": "dfb5fc2c5f88a68c4676c05dfeb6ba0c46fa84537f5fc2fc268c9a30853c4604"
+      },
+      "annex_annotation_id": "d303fe5a47a44ea782c074da51bc60b0",
+      "title": "Sketch why Reach could contradict invariance",
+      "reader_citation": "reach"
+    },
+    {
+      "id": "tao-early-lemma-as-input-output",
+      "phase": "first manuscript pass",
+      "start_seconds": 598,
+      "end_seconds": 631,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=598s",
+      "paper_locator": "Page 3, end of Lemma 3.2(c) and the opening of §4",
+      "paper_ties": [
+        "finite-step",
+        "choose-tolerance",
+        "tower-tolerance-budget"
+      ],
+      "observation": "Most of the screen shows the end of the Reach and Split proofs. The heading for §4 and its one-dimensional initial data are immediately below. These lines have no red marks in this still.",
+      "interpretation": "Tao’s commentary moves past the algebra here to see how the lemma is used. Starting with one iteration makes the dependency visible. The current block fixes the coefficient bound, and the next tolerance must be chosen before the new block supplies its own Reach constant.",
+      "application": "Read the beginning of Section 4 with Lemma 3.2 open beside it. Write the input and output for the first step from K₀ = ℂ. Mark the first place the tolerance is used before returning to the proof of the lemma.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/006_612.94s.jpg",
+        "seconds": 612.94,
+        "sha256": "191001b6fc7e7b4e7529a0414192beb77188b22810213c66121db88f7ba23bb5"
+      },
+      "annex_annotation_id": "01f4a02cfdc745f6aef2d1319ab661f4",
+      "title": "Use the finite lemma, then return to its proof",
+      "reader_citation": "tower-choose-margin-after-block"
+    },
+    {
+      "id": "tao-early-amplify-before-comparing",
+      "phase": "first manuscript pass",
+      "start_seconds": 728,
+      "end_seconds": 816,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=728s",
+      "paper_locator": "Page 3, §4, operator amplification and equation (4)",
+      "paper_ties": [
+        "tower-amplification",
+        "tower-compatible-extension",
+        "tower-operator-limit"
+      ],
+      "observation": "The construction and equation (4) are visible on the left. The right margin shows nested red outlines for the spaces, a row of operators above Kₙ, Kₙ₊₁ and ℓ², and a diagonal array of As beside Â.",
+      "interpretation": "The diagonal As picture the paper’s extension operation. Comparing Tₙ₊₁ with copies of Tₙ uses one common space. Extending both operators consistently to ℓ² carries the same norm difference forward, so a sum of finite step errors controls the limit.",
+      "application": "Trace a single A from Kₙ to Kₙ₊₁ in the drawing. Read the hat notation in equation (4) only after writing its next-level action as A ⊗ 1, then sum the next two perturbation bounds to see how the tail estimate starts.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/007_791.06s.jpg",
+        "seconds": 791.06,
+        "sha256": "b7c085f229c02cec025ff5b4f97a2c08117c801980486734cb2ba246ae0d280f"
+      },
+      "annex_annotation_id": "f7e0d819650744c2aa4f5c294a5afebb",
+      "title": "Amplify before comparing the shifts",
+      "reader_citation": "tower-amplification"
+    },
+    {
+      "id": "video-invariant-plane-sketch",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 882,
+      "end_seconds": 907,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=882s",
+      "paper_locator": "§5 p. 4, opening contradiction",
+      "paper_ties": [
+        "polynomial-invariance"
+      ],
+      "observation": "Beside the first paragraph of §5, Tao draws a slanted region marked M inside a red box marked ℓ². A curved arrow stays on the region, and another arrow leaves it.",
+      "interpretation": "The sketch gives the two vectors different jobs. The orbit of the vector in M remains in M. The printed proof takes the other vector perpendicular to the entire subspace to test that orbit.",
+      "application": "Read the sketch beside the first paragraph and label the inside vector ξ and the orthogonal vector ζ. Keep ζ fixed while varying the polynomial applied to ξ.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-e76ad1a3",
+        "frame": "frames/004_893.000s.jpg",
+        "seconds": 893.0,
+        "sha256": "0dd6b4c08166e5f92241e416cd7776297021e56f531a7d28332ea4224112fbf5"
+      },
+      "annex_annotation_id": "225daa5ab9a040c4bd44e8016126aa5b",
+      "title": "Draw a proper invariant subspace",
+      "reader_citation": "polynomial-invariance"
+    },
+    {
+      "id": "video-projection-lookup",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 959,
+      "end_seconds": 993,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=959s",
+      "paper_locator": "§4 p. 3, paragraph below (3), and §5 p. 4, proof opening",
+      "paper_ties": [
+        "tower-projection-convergence",
+        "fixed-reach-level"
+      ],
+      "observation": "The proof page has given way to “The construction.” The printed definition of the orthogonal projection sits below (3), beside the red sketch of the nested spaces and two downward arrows.",
+      "interpretation": "The return to §4 resolves which map starts the proof. The orthogonal projection takes a vector from the whole Hilbert space to one finite level. The two arrows in the sketch are endpoint maps between consecutive levels.",
+      "application": "Identify the domain and codomain of each map before following the proof. Use the orthogonal projection to define the initial approximations, then read the endpoint maps as a separate operation.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/009_968.78s.jpg",
+        "seconds": 968.78,
+        "sha256": "50e6224392f15e9ac25812f2d712e63c3fb50cd18b15ffd79f67db42c78d0a58"
+      },
+      "annex_annotation_id": "267fb6d0582f42b1a57b420978b72207",
+      "title": "Look up the ambient projection",
+      "reader_citation": "tower-projection-convergence"
+    },
+    {
+      "id": "video-two-projection-levels",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1034,
+      "end_seconds": 1064,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1034s",
+      "paper_locator": "§5 p. 4, proof opening",
+      "paper_ties": [
+        "fixed-reach-level",
+        "projection-errors-shrink",
+        "nested-projection-bound"
+      ],
+      "observation": "Below the boxed zero-pairing formula Tao writes the two original vectors with projection arrows toward a and b, and puts v and w beside handwritten approximation signs.",
+      "interpretation": "The diagram gives finite approximation two jobs. The lower pair a and b fixes the level that supplies the Reach bound. The upper pair v and w changes as the approximating level grows.",
+      "application": "Write the four vectors on two lines by projection level. Keep the lower line fixed while sending the upper level to infinity.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/011_1061.82s.jpg",
+        "seconds": 1061.82,
+        "sha256": "ab2d8dd516a4f2154e23bc820ca6aa908f1680fd4dfcd3ba174ef8f4d32b818f"
+      },
+      "annex_annotation_id": "bdd234aa1cd74bde9ffd426ef168facc",
+      "title": "Keep the two projection levels distinct",
+      "reader_citation": "fixed-reach-level"
+    },
+    {
+      "id": "video-count-the-endpoint-paths",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1086,
+      "end_seconds": 1107,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1086s",
+      "paper_locator": "§4 p. 3, (3), and §5 p. 4, Fibers",
+      "paper_ties": [
+        "tower-endpoint-average",
+        "fibers",
+        "path-mean-square"
+      ],
+      "observation": "Red arrows descend from the top level through intermediate levels toward Kₙ. Tao writes 2 raised to N−n alongside the arrows while the Fibers formula stays visible on the left.",
+      "interpretation": "One first-or-last choice per descent gives the count. Tao considers a random interpretation. The paper uses the uniform mean over all paths in a deterministic construction.",
+      "application": "For two descents, list the four sign strings and assign each weight 1/4. Apply the endpoint identity in (3) twice to check that every path returns the same embedded a.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-941f65eb",
+        "frame": "frames/005_1097.000s.jpg",
+        "seconds": 1097.0,
+        "sha256": "358fb0b59ec9e48e281bef2747466e600b7337e833ac88bfbd52fa65cb0b6c48"
+      },
+      "annex_annotation_id": "50bf03fa9e31454f87ac4b0423149901",
+      "title": "Count the first-or-last paths",
+      "reader_citation": "tower-endpoint-average"
+    },
+    {
+      "id": "video-cluster-and-count",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1352,
+      "end_seconds": 1399,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1352s",
+      "paper_locator": "§5 p. 4, Fibers, mean-square and Chebyshev steps",
+      "paper_ties": [
+        "path-mean-square",
+        "chebyshev-both-vectors"
+      ],
+      "observation": "Under the red projection diagram a cluster sketch sits beside a handwritten “close.” The printed Fibers paragraph with its Chebyshev step is visible at the top of the frame.",
+      "interpretation": "The cluster picture suggests what the estimate measures. The center stays fixed along all paths, while the mean-square displacement controls the fraction outside a chosen radius.",
+      "application": "Turn the picture into a count using the printed constants. A path with distance at least 1/4 contributes at least 1/16 to the average square. With average at most 1/64, discard at most a quarter of the paths for each vector.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/016_1378.26s.jpg",
+        "seconds": 1378.26,
+        "sha256": "a82086a53390e2fc4f9da150efc1fc2b1180743e4579f1fa9ad59dbc398e1788"
+      },
+      "annex_annotation_id": "1d69fa331d764414bd2f50a7f72d3143",
+      "title": "Turn closeness into a path count",
+      "reader_citation": "path-mean-square"
+    },
+    {
+      "id": "video-reach-becomes-a-pairing",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1495,
+      "end_seconds": 1518,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1495s",
+      "paper_locator": "§5 p. 4, Fibers, application of Reach and definition of C",
+      "paper_ties": [
+        "endpoint-reach-threshold",
+        "average-reach-gain"
+      ],
+      "observation": "The cursor rests over the formula that assembles C, at the end of the printed Fibers paragraph. A red circle still marks the path image of v several lines above.",
+      "interpretation": "The focus moves from where each path sends the two vectors to what its finite-block operator does. The printed proof uses the same good path for both vectors, chooses one witness for that path, and assigns zero on bad paths.",
+      "application": "Follow one good pair through the Reach inequality. Then apply the formula for C and check that averaging retains at least half the fixed positive margin.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140011-window-0e0e0c9e",
+        "frame": "frames/007_1507.000s.jpg",
+        "seconds": 1507.0,
+        "sha256": "8157f39229f9fe7e208aac68fc88ba423c9ec08236aeb48cf66d17e51ffb6c71"
+      },
+      "annex_annotation_id": "ce5d449d87044e068c9f83261aae0673",
+      "title": "Choose a witness for each good path",
+      "reader_citation": "choose-the-good-path-witness"
+    },
+    {
+      "id": "video-why-average-over-paths",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1629,
+      "end_seconds": 1641,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1629s",
+      "paper_locator": "§5 p. 4, Fibers and Splitting",
+      "paper_ties": [
+        "average-reach-gain",
+        "split-branch-weight",
+        "split-one-error-per-level"
+      ],
+      "observation": "Fibers and Splitting are visible together. The cursor is near the induction’s base case, the splitting-cost recurrence is underlined, and the right-hand sketch still shows the path count.",
+      "interpretation": "Here Tao asks why the proof averages instead of using one path. Each half-weight cancels the two square-root factors in an endpoint pullback. The average then represents independent actions on orthogonal endpoint blocks. With a single normalized path, its contribution shrinks as the depth increases.",
+      "application": "Group the average by its top sign. Compare the contribution of one good path, weighted by $2^{-(N-n)}$, with the contribution of at least half the paths, which gives the fixed lower bound $\\mu_n/2$.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140014-window-d099ab49",
+        "frame": "frames/003_1634.000s.jpg",
+        "seconds": 1634.0,
+        "sha256": "ae66cb8b6f1abefe9377df09ca2bdd7d649ec0da74ac2d032bb22efc841d8759"
+      },
+      "annex_annotation_id": "26a9f905c3714d499cdfe0e49a3f9065",
+      "title": "Ask why the proof takes the average",
+      "reader_citation": "split-branch-weight"
+    },
+    {
+      "id": "video-find-the-coefficient-estimate",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1740,
+      "end_seconds": 1797,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1740s",
+      "paper_locator": "§2 p. 2, (1), §4 p. 3, (4), and §5 p. 4, Limit",
+      "paper_ties": [
+        "block-quadratic-lipschitz",
+        "tower-operator-limit",
+        "limit"
+      ],
+      "observation": "Page 2 is centered on equation (1). The three norm estimates are legible, with a red circle around the nearby quadratic ideal and a handwritten polynomial on the right.",
+      "interpretation": "Tao returns to (1) after raising a problem with the passage to the limit. The coefficient bound controls evaluation of whichever polynomial the finite stage supplies, and that polynomial can change with the stage.",
+      "application": "Read (1) and (4) together. Apply (1) to $T$ and $\\hat T_N$, insert the operator distance bound $2\\tau_{N+1}$ from (4), and recover the loss $4L_N\\tau_{N+1}$.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/019_1751.86s.jpg",
+        "seconds": 1751.86,
+        "sha256": "2a0289e21e8dbcc0f3ae4d2453486692dc275de0b395d89fb02f7e2eb1393b1a"
+      },
+      "annex_annotation_id": "087cadc5ca524c9fb464c08ca8c5d77b",
+      "title": "Find the coefficient estimate",
+      "reader_citation": "block-quadratic-lipschitz"
+    },
+    {
+      "id": "video-compare-zero-and-positive",
+      "phase": "contradiction and finite approximations",
+      "start_seconds": 1952,
+      "end_seconds": 1977,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1952s",
+      "paper_locator": "§5 p. 4, opening contradiction and final display",
+      "paper_ties": [
+        "polynomial-invariance",
+        "fixed-reach-level",
+        "limit-final-contradiction"
+      ],
+      "observation": "The lower bound in the printed Limit paragraph is back on screen after a glimpse of Lemma 3.2. Tao has circled the real pairing in the inequality and boxed the zero-pairing formula in the right-hand notes.",
+      "interpretation": "The two marks isolate the same pairing with opposite requirements. The zero equality holds for every polynomial, so the proof can use whichever polynomial the chosen upper level supplies.",
+      "application": "Compare the boxed equality with the circled expression. Keep the lower level fixed and take the upper level large enough for the projection error to fall below $\\mu_n/4$. The printed lower bound is then positive.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/022_1954.34s.jpg",
+        "seconds": 1954.34,
+        "sha256": "07250e1879e1bc49708ed42e6e6544596757c9a93c3e7e9abb9177f4ab7b00e9"
+      },
+      "annex_annotation_id": "9978aadc2279485da8284b8645ed7318",
+      "title": "Compare the zero and positive pairings",
+      "reader_citation": "polynomial-invariance"
+    },
+    {
+      "id": "operator-cyclic-flag-analogy",
+      "phase": "return to the algebra",
+      "start_seconds": 2251,
+      "end_seconds": 2331,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2251s",
+      "paper_locator": "§2, block definition and fact (B), then §3, Lemma 3.2",
+      "paper_ties": [
+        "cyclic-block",
+        "block-first-nonzero-coordinate",
+        "finite-step"
+      ],
+      "observation": "Tao contrasts normal operators with a nested flag and then returns to the finite-step proof. At 38:47 the page on screen is §3, with his earlier sketch of a single shift and the two endpoint components still visible at the right.",
+      "interpretation": "The flag intuition applies to the paper’s cyclic nilpotent blocks. Nilpotence by itself does not force invariant subspaces to form a chain. The carried-over drawing gives the reader a one-chain model before the proof builds its much larger block.",
+      "application": "Add a two-dimensional comparison at the cyclic-block note. For one length-two cyclic nilpotent shift, the kernel is the only invariant line. For the zero operator on the same space every line is invariant. Ask which hypothesis accounts for the difference.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/026_2327.50s.jpg",
+        "seconds": 2327.5,
+        "sha256": "ea1c5f58c885d87b5e3acf467bfd966058a547bacc8ee3115ced74905532b092"
+      },
+      "annex_annotation_id": "5306cbc9bfc145c9862dcefb00b0c8a8",
+      "title": "Use the invariant flag of a cyclic block",
+      "reader_citation": "cyclic-block"
+    },
+    {
+      "id": "operator-slot-matrices",
+      "phase": "return to the algebra",
+      "start_seconds": 2341,
+      "end_seconds": 2409,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2341s",
+      "paper_locator": "§3, proof of Lemma 3.2, definition and commutation of $x,y$",
+      "paper_ties": [
+        "block-orthogonal-slots",
+        "coupled-slot-operator",
+        "slot-commutation"
+      ],
+      "observation": "Beneath the printed proof Tao has written two separate red matrices. The first repeats $t$ down its diagonal. The second has entries such as $u_1t$, $u_2t$, and $\\tau$ with an adjacent band. He describes the second diagram as upper-diagonal while reading the components.",
+      "interpretation": "The component equation fixes the direction regardless of the matrix sketch convention. With coordinates written as columns in increasing slot order, the coupling maps an input from slot $j$ into output slot $j+1$, so its $\\tau I_K$ lies just below the diagonal. The other term stays in the original slot.",
+      "application": "Attach a matrix-reading check to the setup. Ask the reader to multiply $y$ by the column supported only in slot zero and verify that slot one receives $\\tau b$ while slot zero receives $-tb$. Use the printed component formula to settle indexing or transpose ambiguities.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140016-window-970c0ccd",
+        "frame": "frames/002_2389.000s.jpg",
+        "seconds": 2389.0,
+        "sha256": "977a9a5bfbef74d974262bc632b59776a2312b65d7470afc3765e9c77e783e04"
+      },
+      "annex_annotation_id": "137c1d56e7da48edadb9bbe19a0fad34",
+      "title": "Read the physical slot matrices",
+      "reader_citation": "block-orthogonal-slots"
+    },
+    {
+      "id": "operator-sharper-nilpotence",
+      "phase": "return to the algebra",
+      "start_seconds": 2417,
+      "end_seconds": 2452,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2417s",
+      "paper_locator": "§3, Lemma 3.1 and proof of Lemma 3.2, $y^D=0$",
+      "paper_ties": [
+        "multiplier-cancellation",
+        "slot-vanishing-filtration",
+        "operator-homogenization",
+        "typewriter-shift"
+      ],
+      "observation": "The two block-matrix sketches remain beside the proof. The pointer is over the line connecting the product expansion to $y^D$. In the nearby speech Tao accepts that $y$ is nilpotent and connects it to the earlier vanishing condition.",
+      "interpretation": "The matrix shape and nilpotent diagonal already imply some nilpotence. The multipliers serve a sharper purpose by making the exponent at most the number $D$ of slots, which is needed for the $d$ by $D$ mixed basis and the return operator.",
+      "application": "Add a counterexample to the inference that triangular shape alone gives $y^D=0$. With $d=3$, $D\\ge7$, endpoint multipliers $-1,1$ and zero middle multipliers, the slot-factor product gives $y^D=x^2y^{D-2}$. Applied to $[e]_0$, its slot $D-2$ equals $\\tau^{D-2}t^2e\\ne0$. The degree-two coefficient is exactly the term the special multipliers cancel.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140016-window-970c0ccd",
+        "frame": "frames/005_2425.000s.jpg",
+        "seconds": 2425.0,
+        "sha256": "cbcca7a17e33d63afa93a663188a2ec65362fb9f15dcb3797eae7721257a053c"
+      },
+      "annex_annotation_id": "9222bf70e95a45e8b1084f073e84ddc3",
+      "title": "Locate the sharper nilpotence identity",
+      "reader_citation": "multiplier-cancellation"
+    },
+    {
+      "id": "operator-perturbation-motivation",
+      "phase": "return to the algebra",
+      "start_seconds": 2503,
+      "end_seconds": 2587,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2503s",
+      "paper_locator": "§3, proof of Lemma 3.2, definition of $R$ and $S$",
+      "paper_ties": [
+        "typewriter-shift",
+        "scale-return-operator",
+        "return-chain-powers"
+      ],
+      "observation": "At 42:09 the definition $S=x+\\varepsilon R$ and the two sketched matrices are visible, before the mixed-basis grid appears. In the nearby speech Tao pauses at the choice of perturbation and wonders about the trial and error behind the finished proof.",
+      "interpretation": "The pause marks a gap in motivation for the reader. The video records Tao’s speculation about discovery. The nearby mathematics gives a way to motivate the correction without inferring how the proof was generated.",
+      "application": "Put a short reader prompt before introducing $R$. With the correction set to zero, the orbit of $[e]_0$ under $x$ stays in slot zero and dies after $d$ steps. Ask where to send the last vector of the first mixed-basis row so the orbit can keep spanning. Then introduce the weighted return.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/027_2528.98s.jpg",
+        "seconds": 2528.98,
+        "sha256": "2bf525cf8e6991d41da5be5c673f26fed0f85787ae7be3b67ae4eab3807105ac"
+      },
+      "annex_annotation_id": "ec43c0c6ed3e4dc7a3db3dd5d42e7501",
+      "title": "Ask where the return perturbation comes from",
+      "reader_citation": "scale-return-operator"
+    },
+    {
+      "id": "operator-mixed-row-versus-slot",
+      "phase": "return to the algebra",
+      "start_seconds": 2588,
+      "end_seconds": 2642,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2588s",
+      "paper_locator": "§3, proof of Lemma 3.2, mixed basis and invariant span",
+      "paper_ties": [
+        "coupled-slot-operator",
+        "typewriter-shift"
+      ],
+      "observation": "The first entry of Tao’s new grid is labeled with the generator in slot zero. Horizontal arrows are marked $x$ and downward arrows are marked $y$. Unlike the preceding matrix sketch, the entries here carry $g$ indices.",
+      "interpretation": "The two drawings use different coordinates on the same space. A row groups powers of $x$ applied to $y^j[e]_0$. Even the first vector of the second row has a contribution in the first orthogonal slot when $te\\ne0$.",
+      "application": "Show the two coordinate systems side by side and translate $g_{01}=y[e]_0=-[te]_0+\\tau[e]_1$. Have the reader isolate $[e]_1$ by cancelling the first term with $x[e]_0$. This makes the paper’s spanning argument visible and prevents identifying a mixed-basis row with an orthogonal slot.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T133110-window-4d107f79",
+        "frame": "frames/002_2624.000s.jpg",
+        "seconds": 2624.0,
+        "sha256": "d63d960544f8f2acc7b4fb86ed9f5f0f6c54dd961376b1e37c175db25f7fc1ea"
+      },
+      "annex_annotation_id": "a7ac7a2317c640a6bf6feb421a3b4df3",
+      "title": "Translate a mixed-basis row into slots",
+      "reader_citation": "coupled-slot-operator"
+    },
+    {
+      "id": "operator-two-identities-two-jobs",
+      "phase": "return to the algebra",
+      "start_seconds": 2684,
+      "end_seconds": 2731,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2684s",
+      "paper_locator": "§3, proof of Lemma 3.2, end of setup, (a), and construction of $W_\\pm$ in (c)",
+      "paper_ties": [
+        "return-chain-powers",
+        "step-contraction-budget",
+        "split-selector-in-ideal",
+        "split-decompose-error"
+      ],
+      "observation": "Tao’s page has both handwritten lines $S\\approx x$ and $S^d=\\varepsilon y$ beside the completed grid. In the nearby speech he moves from saying the $d$th power behaves like $\\varepsilon y$ to stressing equality, then calls the closeness to $x$ an operator-norm statement.",
+      "interpretation": "These are two different guarantees with two downstream uses. The norm estimate allows iteration and gives perturbation bounds. The power identity puts the endpoint-sensitive operator $y$ in the polynomial algebra of $S$.",
+      "application": "Ask which guarantee permits writing $W_\\pm$ as polynomials in $S$, and which permits substituting $p_\\pm(S)$ for $p_\\pm(x)$ with a controlled error. Keep the exact identity beside the approximate one at the point of use.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140018-window-61a96f31",
+        "frame": "frames/005_2717.000s.jpg",
+        "seconds": 2717.0,
+        "sha256": "e57ccdbc7a77f05561ec34fecbac77bbfe7c0e9b2bddbc8bcb9ae38c1671944d"
+      },
+      "annex_annotation_id": "c3d79fb06d3d4ca4846cc0f5d664bff7",
+      "title": "Give the norm comparison and power identity separate roles",
+      "reader_citation": "return-chain-powers"
+    },
+    {
+      "id": "operator-attenuation-across-blocks",
+      "phase": "return to the algebra",
+      "start_seconds": 2743,
+      "end_seconds": 2810,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2743s",
+      "paper_locator": "§3, proof of Reach, and §4, tail inequality (2)",
+      "paper_ties": [
+        "reach-normalized-witness",
+        "reach-uniform-margin",
+        "tower-reach-tail",
+        "fixed-reach-level"
+      ],
+      "observation": "The screen puts the marked Reach statement above the proof of $S$ and keeps the return grid on the right. Tao has just worried about accumulating powers of $\\varepsilon$ and now returns to the positive $\\mu$ in Reach. He says later choices can absorb the losses.",
+      "interpretation": "A fixed finite block gives a positive uniform margin over its admissible pairs. That margin can be very small, and the paper allows it to vary with the block. The construction pays for it by making later errors smaller than a fixed fraction of the already obtained margin.",
+      "application": "At the handoff into §4, place $\\mu_n$ on the completed side of a timeline and $\\gamma_m$ for $m>n$ on the future side. Ask why the proof can keep $n$ fixed and make the projection error go to zero without needing a lower bound on all the $\\mu_m$.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/029_2788.50s.jpg",
+        "seconds": 2788.5,
+        "sha256": "b22361a7c9a782f577177a5e4b216689c3c97714e2196a184de0e67f2d32eb52"
+      },
+      "annex_annotation_id": "abe6d5e4334d4fa8ba8002f6e428adc1",
+      "title": "Protect the positive margin as the block size grows",
+      "reader_citation": "tower-reach-tail"
+    },
+    {
+      "id": "operator-signed-endpoint-diagonal",
+      "phase": "return to the algebra",
+      "start_seconds": 2838,
+      "end_seconds": 2885,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2838s",
+      "paper_locator": "§2 endpoint notation and §3, proof of Split, definition of $\\sigma$",
+      "paper_ties": [
+        "block-endpoint-projections",
+        "quadratic-selectors",
+        "endpoint-embedding"
+      ],
+      "observation": "Tao asks what the $E$ symbols are and identifies them as slot projections. Below the grid a new red matrix is marked $\\sigma$ and distinguishes the two ends from the middle zeros. At 47:42 he says he will take several of the algebraic identities on trust.",
+      "interpretation": "This sketch belongs to the orthogonal slot coordinates, unlike the mixed grid above it. The printed conventions give $-1$ at the first slot and $+1$ at the last. The diagonal marker distinguishes three cases before $x$ multiplies it.",
+      "application": "Let the reader evaluate $\\sigma$ on a vector supported in each of the first, middle and last slots, and then do the same for $\\sigma^2$. Mark explicitly that $E_\\pm$ returns a vector on $K^D$, whereas $V^\\pm$ returns a vector on $K$. This supplies the missing operation before the selector identities.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140022-window-03d211be",
+        "frame": "frames/001_2856.000s.jpg",
+        "seconds": 2856.0,
+        "sha256": "931119a04a191200ea22293a477dcbb2541fbccf8e01c497696e6c8bcd484864"
+      },
+      "annex_annotation_id": "fb203732f5e3416da5c6a6b91debcab6",
+      "title": "Compute the signed endpoint diagonal",
+      "reader_citation": "block-endpoint-projections"
+    },
+    {
+      "id": "operator-two-polynomial-errors",
+      "phase": "return to the algebra",
+      "start_seconds": 2902,
+      "end_seconds": 2983,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2902s",
+      "paper_locator": "§3, proof of Split, comparison of $G_0$ and $C$ using (1)",
+      "paper_ties": [
+        "split-polynomial-selector",
+        "split-selector-bound",
+        "split-decompose-error",
+        "block-telescope-powers",
+        "split-combined-error"
+      ],
+      "observation": "The proof and Tao’s earlier block-action sketch are side by side. Near the bottom of the page the handwritten marks pick out equation (1) and individual factors on the split error line. Nearby Tao describes controlling the change in polynomial evaluation as $S$ approaches $x$.",
+      "interpretation": "The closeness of polynomial evaluations addresses one error in the comparison. The other is the difference between the approximate selector made from $S,y$ and the exact endpoint action containing $x^2E_\\pm$. The actual estimates use finite polynomials and (1), which explains the elementary sense of Tao’s functional-calculus remark.",
+      "application": "Give the reader one endpoint at a time. Insert the intermediate term $p_\\pm(S)x^2E_\\pm$ between $p_\\pm(S)W_\\pm$ and $p_\\pm(x)x^2E_\\pm$. Label the first difference with the selector bound and the second with the coefficient estimate. Sum both endpoints only after assigning the two bounds.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/032_2974.14s.jpg",
+        "seconds": 2974.14,
+        "sha256": "9b17b6aa9b1c88f5118d91fd11eb38ad8c8179e2847086cfca978c4c60cff64e"
+      },
+      "annex_annotation_id": "fc1089c9c332432ea9313b4a3d42a156",
+      "title": "Separate the two errors in Split",
+      "reader_citation": "split-selector-bound"
+    },
+    {
+      "id": "tao-asks-kimi-for-a-proof-overview",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3055,
+      "end_seconds": 3120,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3055s",
+      "paper_locator": "Section 1.1, Outline",
+      "paper_ties": [
+        "theorem-1.1",
+        "finite-step",
+        "limit"
+      ],
+      "observation": "Tao attaches the manuscript PDF in Open Math OS and submits a request to summarize the argument for the negative answer. The interface shows Kimi K3.1 Pro with High effort and the response still in progress.",
+      "interpretation": "Tao asks for this overview after making a pass through the paper. The chat reply that follows is a second reading aid, generated from the attached manuscript.",
+      "application": "Have the reader write a one-sentence account of the proof before opening the model's reply, then use the paper to reconcile differences.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140024-window-e216dcf1",
+        "frame": "frames/006_3119.000s.jpg",
+        "seconds": 3119.0,
+        "sha256": "c0cd065eea0f7284d91774db05c35e88b17e52d8a697f8466ca4eb1803d79391"
+      },
+      "annex_annotation_id": "85aab9ee54b542c7b22fe6d91049daa1",
+      "title": "Ask Kimi for a proof overview",
+      "reader_citation": "theorem-1.1"
+    },
+    {
+      "id": "tao-rereads-reach-and-the-split-budget",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3162,
+      "end_seconds": 3292,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3162s",
+      "paper_locator": "Lemma 3.2(b)–(c) and Section 4, choice of tolerance and equation (2)",
+      "paper_ties": [
+        "reach",
+        "split",
+        "choose-tolerance"
+      ],
+      "observation": "The Kimi reply shows the Reach pairing and the Split error bound, with the tolerance in the Split estimate selected. Tao says compactness supplies a positive Reach constant even if it is tiny. He connects the choice of a small tolerance with allowing a much larger next block.",
+      "interpretation": "The paper fixes the earlier Reach constants first and chooses the next tolerance small enough to protect them. Lemma 3.1 then supplies a block size and multipliers for that tolerance.",
+      "application": "Ask the reader to order the known Reach constants, the next tolerance, and the next block size, then find where the earlier positive pairing is protected in equation (2).",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/036_3250.06s.jpg",
+        "seconds": 3250.06,
+        "sha256": "111e8189caf01b93bd0e5edc815bf73623aaab148147c90c70308b197fbbe2d3"
+      },
+      "annex_annotation_id": "c85d9c8e85aa4a77b91f82a1e9a5e87b",
+      "title": "Reread the split tolerance",
+      "reader_citation": "reach"
+    },
+    {
+      "id": "tao-rereads-endpoint-averaging",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3292,
+      "end_seconds": 3385,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3292s",
+      "paper_locator": "Section 4, equation (3), and Section 5, Fibers",
+      "paper_ties": [
+        "endpoint-embedding",
+        "fibers",
+        "reach"
+      ],
+      "observation": "Kimi's summary turns from the error budget to the contradiction and starts describing the first-or-last fiber paths. Tao calls this random sampling and asks how repeated projections could stay close to their starting vectors. He then recognizes the role of averaging over endpoint choices.",
+      "interpretation": "Tao's central-limit comparison is a spoken analogy. The paper uses the mean-square inequality for the scaled endpoint maps at every level, followed by Chebyshev's inequality and a union bound to keep at least half the paths good for both vectors.",
+      "application": "Let the reader first choose one endpoint path and explain why it may fail, then average over all paths and recover the two one-quarter failure bounds.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/037_3293.58s.jpg",
+        "seconds": 3293.58,
+        "sha256": "48942cd4013044108fcea23bd52398c4893677e9bf134b109bd58511b11136ef"
+      },
+      "annex_annotation_id": "73135b24a298472bad12b2fe80bc02bc",
+      "title": "Separate the sampling intuition from the averaging bound",
+      "reader_citation": "chebyshev-both-vectors"
+    },
+    {
+      "id": "tao-asks-why-the-ideal-is-quadratic",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3393,
+      "end_seconds": 3434,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3393s",
+      "paper_locator": "Section 2, polynomial ideal, and Lemma 3.2(c), endpoint selectors",
+      "paper_ties": [
+        "quadratic-ideal",
+        "quadratic-selectors",
+        "split"
+      ],
+      "observation": "Tao's submitted message asks why the space I₁(t) uses a t² factor and why the polynomials vanish to second order at the origin. Above the message, Kimi's earlier overview says that it has summarized the manuscript's Lean claim without independently checking it.",
+      "interpretation": "Tao isolates a question about the design of the proof. The relevant source span starts at the definition of the ideal and reaches the construction of the Split selectors.",
+      "application": "Pause before the reply and ask where the proof first needs two powers of the base operator.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/038_3431.62s.jpg",
+        "seconds": 3431.62,
+        "sha256": "e5d3d1521e7c31907ceb93e6dd2d08c174c4917405e39b2db76dea1f56e696c2"
+      },
+      "annex_annotation_id": "388286770f964464af4a3a0e8ee6f80e",
+      "title": "Ask why the polynomial starts in degree two",
+      "reader_citation": "quadratic-ideal"
+    },
+    {
+      "id": "kimi-locates-the-square-in-the-selectors",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3514,
+      "end_seconds": 3579,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3514s",
+      "paper_locator": "Lemma 3.2(c), construction of W± and G₀",
+      "paper_ties": [
+        "quadratic-ideal",
+        "quadratic-selectors",
+        "split"
+      ],
+      "observation": "Kimi's reply writes the selector W±, its approximation to x²E±, and the sum for the approximant G₀. Tao says he can see the algebraic reason and describes the construction as approximating endpoint actions with a quadratic factor.",
+      "interpretation": "The paper's selectors approximate the endpoint projections multiplied by x². Writing the requested endpoint actions as p±(t)t² lets their lifts use the factor the selectors already supply. This explains the choice in this construction.",
+      "application": "Have the reader trace one endpoint term from A± = p±(t)t² through p±(x)x²E± and then to p±(S)W±. Use the paper to check the selector bound.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/039_3568.46s.jpg",
+        "seconds": 3568.46,
+        "sha256": "eb592abe8ac05e5dbce8570774f493ccfe5327f2ea7cb8ede8fad3cb37744c21"
+      },
+      "annex_annotation_id": "5e7251c424014a46bb4350f40285bedc",
+      "title": "Check Kimi’s selector explanation against the paper",
+      "reader_citation": "quadratic-selectors"
+    },
+    {
+      "id": "tao-returns-to-the-orbit-formulation",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3604,
+      "end_seconds": 3689,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3604s",
+      "paper_locator": "Section 5, opening contradiction. Related source: Tao, Finitary consequences of the invariant subspace problem (2010), Conjecture 2",
+      "paper_ties": [
+        "theorem-1.1",
+        "polynomial-invariance"
+      ],
+      "observation": "Tao leaves the Kimi chat for his 2010 post. He points to the displayed pairing in Conjecture 2 (ISP1) and says the positive conjecture asks for a unit pair whose orbit pairings are all zero. He then describes the counterexample as an operator for which every unit pair has some nonzero orbit pairing.",
+      "interpretation": "The formulation is ISP1 in Tao's post. The paper starts its final contradiction with the corresponding vanishing of every polynomial pairing.",
+      "application": "Ask the reader to turn an all-zero orbit pairing into a proper closed invariant orbit span, then write the negation with the quantifiers in the right order.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140029-window-086a6fdd",
+        "frame": "frames/003_3659.000s.jpg",
+        "seconds": 3659.0,
+        "sha256": "c5c75f1d33b7a5419ce311ef54803e0f17833f91e8343bef19eba1cc2966491d"
+      },
+      "annex_annotation_id": "fbcbe2242c4b4cb59f16ca8e2a309a46",
+      "title": "Return to the orbit formulation",
+      "reader_citation": "intro-closed-invariant"
+    },
+    {
+      "id": "tao-revisits-the-finitary-barriers",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3693,
+      "end_seconds": 3758,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3693s",
+      "paper_locator": "Section 4, recursive block construction. Related source: Tao, Finitary consequences of the invariant subspace problem (2010), Conjectures 7–9",
+      "paper_ties": [
+        "finite-step",
+        "choose-tolerance",
+        "theorem-1.1"
+      ],
+      "observation": "Tao's blog displays Definition 6 of a barrier, examples and Conjecture 7 (FISP0). He wonders how rapidly growing scales might relate the construction to the finitary formulation. When the page reaches Conjectures 8 and 9, he says the restricted cases might still be true.",
+      "interpretation": "The post describes its full finitary formulation as equivalent to the original conjecture. Tao's remarks about growth are a suggested way to understand the link, and his comments about restricted cases leave their status as a follow-up question.",
+      "application": "Compare the barrier quantifier in FISP0 with the one-element tuples and band-limited contractions in the special cases. Identify which hypotheses change before using the new theorem to infer anything about them.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140029-window-086a6fdd",
+        "frame": "frames/007_3711.000s.jpg",
+        "seconds": 3711.0,
+        "sha256": "ade9c722d8476c0f7b1b14f304c0a57353d65f08a738102b50760164b7a9a6dd"
+      },
+      "annex_annotation_id": "8d799f3e3421426d81c711b761bae947",
+      "title": "Revisit the finitary barriers",
+      "reader_citation": "intro-proof-route"
+    },
+    {
+      "id": "tao-closes-with-the-recursive-block-picture",
+      "phase": "consultation and follow-up",
+      "start_seconds": 3758,
+      "end_seconds": 3826,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3758s",
+      "paper_locator": "Sections 3–4, the step and the construction",
+      "paper_ties": [
+        "finite-step",
+        "endpoint-embedding",
+        "limit"
+      ],
+      "observation": "Tao closes by describing successive approximate embeddings of nilpotent operators, using a space-filling analogy for how shifts can produce different behavior. The last retained frame is camera-only.",
+      "interpretation": "Tao's analogy summarizes the shape of the construction. The paper makes the finite-to-infinite passage precise by extending the stage operators and taking an operator-norm limit.",
+      "application": "Ask the reader to give separate explanations of how one larger nilpotent block is built and how the whole sequence yields the final operator.",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/044_3825.50s.jpg",
+        "seconds": 3825.5,
+        "sha256": "b58be76a534fddda9dd89821003603d9b3f2468ed305f4cbb46657d695ac27f1"
+      },
+      "annex_annotation_id": "edbeddd1f3584173bc001ad455fd9dc5",
+      "title": "Summarize the two scales of the construction",
+      "reader_citation": "intro-tower-to-limit"
+    }
+  ],
+  "visual_review": {
+    "method": "Sampled frames and checked nearby captions in the retained primary recording. The observations are AI-written editorial notes.",
+    "windows": [
+      {
+        "name": "cyclic-sketch",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-8e1d6304",
+        "start": 193.0,
+        "end": 262.0,
+        "step": 9.0,
+        "frame_count": 8,
+        "observation_ids": [
+          "tao-early-cyclic-basis-geometry"
+        ]
+      },
+      {
+        "name": "reach-and-split-intuition",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T135959-window-5e4d8095",
+        "start": 465.0,
+        "end": 583.0,
+        "step": 12.0,
+        "frame_count": 10,
+        "observation_ids": [
+          "tao-early-invariant-subspace-test"
+        ]
+      },
+      {
+        "name": "contradiction-drawing",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-e76ad1a3",
+        "start": 849.0,
+        "end": 948.0,
+        "step": 11.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "video-invariant-plane-sketch"
+        ]
+      },
+      {
+        "name": "sign-paths",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140005-window-941f65eb",
+        "start": 1042.0,
+        "end": 1141.0,
+        "step": 11.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "video-count-the-endpoint-paths"
+        ]
+      },
+      {
+        "name": "proof-use-of-reach",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140011-window-0e0e0c9e",
+        "start": 1423.0,
+        "end": 1525.0,
+        "step": 12.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "video-reach-becomes-a-pairing"
+        ]
+      },
+      {
+        "name": "average-and-errors",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140014-window-d099ab49",
+        "start": 1598.0,
+        "end": 1700.0,
+        "step": 12.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "video-why-average-over-paths"
+        ]
+      },
+      {
+        "name": "coupled-matrices",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140016-window-970c0ccd",
+        "start": 2365.0,
+        "end": 2470.0,
+        "step": 12.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "operator-slot-matrices",
+          "operator-sharper-nilpotence"
+        ]
+      },
+      {
+        "name": "return-chain-and-reach",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140018-window-61a96f31",
+        "start": 2662.0,
+        "end": 2769.0,
+        "step": 11.0,
+        "frame_count": 10,
+        "observation_ids": [
+          "operator-two-identities-two-jobs"
+        ]
+      },
+      {
+        "name": "split-calculation",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140022-window-03d211be",
+        "start": 2844.0,
+        "end": 2951.0,
+        "step": 12.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "operator-signed-endpoint-diagonal"
+        ]
+      },
+      {
+        "name": "ai-summary-transition",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140024-window-e216dcf1",
+        "start": 3047.0,
+        "end": 3155.0,
+        "step": 12.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "tao-asks-kimi-for-a-proof-overview"
+        ]
+      },
+      {
+        "name": "quadratic-followup",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140026-window-b4719509",
+        "start": 3393.0,
+        "end": 3513.0,
+        "step": 12.0,
+        "frame_count": 10,
+        "observation_ids": []
+      },
+      {
+        "name": "finitary-followup",
+        "annex_run": "videos/uMrZxpr8gWE/20261207T140029-window-086a6fdd",
+        "start": 3620.0,
+        "end": 3737.0,
+        "step": 13.0,
+        "frame_count": 9,
+        "observation_ids": [
+          "tao-returns-to-the-orbit-formulation",
+          "tao-revisits-the-finitary-barriers"
+        ]
+      }
+    ],
+    "annotation_topic": {
+      "id": "tao-reading-the-hilbert-invariant-subspace-proof",
+      "revision": "20261207T140648579379-4923abde"
+    }
+  },
+  "worked_examples": [
+    {
+      "phrase": "cyclic-block",
+      "title": "A cyclic vector and an invariant line"
+    },
+    {
+      "phrase": "block-coefficient-budget",
+      "title": "A small operator change with large effect"
+    },
+    {
+      "phrase": "return-chain-powers",
+      "title": "The second row in slot coordinates"
+    },
+    {
+      "phrase": "truncated-binomial-product",
+      "title": "Cancel through degree four"
+    },
+    {
+      "phrase": "tower-endpoint-average",
+      "title": "The endpoint mean-square identity"
+    },
+    {
+      "phrase": "chebyshev-both-vectors",
+      "title": "Four paths and a fixed margin"
+    },
+    {
+      "phrase": "limit-final-contradiction",
+      "title": "Spend the positive margin"
+    },
+    {
+      "phrase": "lean-limit-route",
+      "title": "Strong convergence and operator norm"
+    },
+    {
+      "phrase": "operator-homogenization",
+      "title": "Why triangular shape does not give the required exponent"
     }
   ]
 }
