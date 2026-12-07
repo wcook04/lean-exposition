@@ -1,0 +1,85 @@
+[
+  {
+    "step": 1,
+    "result": "Theorem 1.1",
+    "statement": "A bounded operator on complex $\\ell^2$ has only the zero and whole-space closed invariant subspaces.",
+    "explanation": "Start at the contradiction. A unit vector $\\xi$ inside a proper invariant subspace and a unit vector $\\zeta$ in its orthogonal complement have zero pairing after any polynomial action on $\\xi$. One positive real pairing is enough to finish.",
+    "why_needed": "This gives a concrete task for the construction.",
+    "lean": [
+      "IspMinimal.exists_no_invariant_subspace",
+      "IspMinimal.Tower.no_invariant_subspace"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 2,
+    "result": "Build one cyclic shift",
+    "statement": "Lemmas 3.1 and 3.2 use a repeated shift, a weighted forward link and a small return along the cyclic basis.",
+    "explanation": "Work out the two-column case in the return chain. Two moves of $S$ cross one weighted row boundary. The full construction gets $S^d=\\varepsilon y$ and a single finite nilpotent chain.",
+    "why_needed": "The cyclic chain gives the proof direct control over polynomial orbits.",
+    "lean": [
+      "IspMinimal.exists_multipliers",
+      "IspMinimal.exists_S"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 3,
+    "result": "Reach and Split",
+    "statement": "Reach supplies a positive pairing from the first slot to the last. Split approximates two separately chosen endpoint actions with a single polynomial of the larger shift.",
+    "explanation": "Read the first and last slot tests in the proof of Reach, then compute $(\\sigma^2\\pm\\sigma)/2$ for the three values of the signed selector. This shows why the construction works with polynomials divisible by the square of the shift.",
+    "why_needed": "A single finite stage can both find witnesses and combine them.",
+    "lean": [
+      "IspMinimal.qual_reach",
+      "IspMinimal.split"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 4,
+    "result": "Nest the blocks",
+    "statement": "Send the old vector to equal copies in the first and last slots, scaled by $1/\\sqrt2$.",
+    "explanation": "Either endpoint recovers the old vector after multiplication by $\\sqrt2$. The average of the two squared norms is at most the original squared norm.",
+    "why_needed": "The recovery identity and the mean-square bound allow the same estimates across arbitrarily many levels.",
+    "lean": [
+      "IspMinimal.Vminus_Vmap",
+      "IspMinimal.pyth_V",
+      "IspMinimal.Level.exists_next"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 5,
+    "result": "Average the paths",
+    "statement": "Fix a sufficiently large base level $n$ to set the Reach margin. Let $N$ grow to improve the ambient approximations.",
+    "explanation": "Chebyshev's inequality gives at least half of the first-or-last paths on which both projected vectors are close to their targets. Each good path supplies a Reach witness and the others contribute zero.",
+    "why_needed": "The average retains a positive margin independent of the upper level.",
+    "lean": [
+      "IspMinimal.Tower.fibers"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 6,
+    "result": "Assemble one polynomial",
+    "statement": "Group the paths by their topmost sign. Apply Split at each level and add the resulting errors.",
+    "explanation": "The half-weight cancels the two $\\sqrt2$ factors in each endpoint pullback. At each level the two branch errors act on orthogonal slots, so their maximum counts once.",
+    "why_needed": "This turns the averaged witness into a polynomial of the single finite operator.",
+    "lean": [
+      "IspMinimal.Tower.splitting"
+    ],
+    "verdict": "unassessed"
+  },
+  {
+    "step": 7,
+    "result": "Preserve the signal at the limit",
+    "statement": "Use the coefficient bound for the moving polynomial and the geometric tolerance budget to preserve a positive pairing at $T$.",
+    "explanation": "The paper uses an operator-norm limit of repeated-copy lifts. Lean instead takes a strong limit of zero extensions and proves the polynomial comparison on the finite subspaces. Both routes leave a positive pairing for large $N$.",
+    "why_needed": "That positive pairing contradicts the hypothesized subspace's polynomial invariance.",
+    "lean": [
+      "IspMinimal.Tower.limit_step",
+      "IspMinimal.Tower.exists_limit_op"
+    ],
+    "verdict": "unassessed"
+  }
+]

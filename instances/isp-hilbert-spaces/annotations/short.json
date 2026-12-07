@@ -1,0 +1,281 @@
+{
+  "intro-quantifiers": {
+    "Statement.ISP": "The question puts two universal choices first. Choose the space, then choose a bounded complex-linear operator on it. The positive answer would supply an invariant subspace for each such pair, and that subspace may depend on the operator. The counterexample therefore needs only one admissible space and one operator. In Lean the positive assertion is `Statement.ISP` and its negation is `Solution.not_ISP`."
+  },
+  "intro-hilbert-scope": {
+    "Statement.HilbertSpaceForm": "In finite complex dimension at least two, an eigenvector gives an immediate answer. Its span is one-dimensional, closed, proper, and invariant. A bounded operator on an infinite-dimensional space can have no eigenvectors, and any eigenvector would already rule out the desired counterexample. The formal statement explicitly requires infinite dimension and separability, and uses a complete complex inner-product space."
+  },
+  "intro-closed-invariant": {
+    "Statement.ISP": "Take the linear span of a nonzero vector and its successive images under the operator. It is invariant, and its norm closure is still invariant by continuity. If that closure is proper, it solves the positive problem for this operator. Conversely, a nonzero vector inside any proper closed invariant subspace has the closed linear span of its orbit there. Thus the counterexample makes every nonzero vector cyclic in the dense-span sense."
+  },
+  "theorem-1.1": {
+    "IspMinimal.exists_no_invariant_subspace": "The test is whether a closed linear subspace survives applying $T$ to each of its vectors. The theorem leaves just two possibilities, the zero subspace and all of complex $\\ell^2$. In Lean those are the two outcomes of the invariance implication. The paper constructs $T$ with norm at most one."
+  },
+  "intro-sequence-space": {
+    "Statement.L2": "A vector here is a complex sequence whose squared moduli have finite sum. This gives the inner product used to compare vectors in a subspace with vectors orthogonal to it. Read’s earlier example on $\\ell^1$ uses absolute summability and a different norm. The introduction also cites Lomonosov’s theorem, which guarantees a proper invariant subspace for a nonscalar operator commuting with a nonzero compact operator. These precedents explain the scope of the claim."
+  },
+  "intro-contraction": {
+    "IspMinimal.Tower.exists_limit_op": "The construction supplies a contraction, so applying the limit operator can never increase a vector’s norm. The norm estimate also controls evaluation of polynomials when the proof moves from finite blocks to the ambient space. The displayed main theorem needs only a bounded operator. The stronger contraction bound is explicit in the Lean declaration that constructs the limit."
+  },
+  "intro-finite-blocks": {
+    "IspMinimal.IsBlock": "A cyclic vector and its successive images give a basis for each finite block. The operator moves one step along that basis and sends its final vector to zero. In Lean, the condition says that every vector is obtained by applying some polynomial to the cyclic vector, and that exactly the polynomials divisible by $X^d$ annihilate it, where $d$ is the block dimension."
+  },
+  "intro-two-properties": {
+    "IspMinimal.lemma2": "Reach gives a polynomial whose action makes a positive pairing between vectors with mass in the required slots. Split lets the proof prescribe separate polynomial actions on the two outer copies, with an error small enough to track up the tower. The final proof first uses Reach to produce many positive contributions, then uses Split to approximate their average by one action in a larger block."
+  },
+  "intro-tower-to-limit": {
+    "IspMinimal.Tower.exists_limit": "The finite operators are allowed to disagree on vectors from earlier blocks. The size of that disagreement is controlled by the chosen perturbations. To read the formal route, first separate the embeddings of the vector spaces from the convergence of the operators. Once the block embeddings are compatible and their images have dense union, Lean uses strong convergence of the compressed operators, as explained in Section 6."
+  },
+  "intro-proof-route": {
+    "IspMinimal.Tower.no_invariant_subspace": "Choose a unit vector in the hypothetical invariant subspace and another in its orthogonal complement. Every polynomial in the operator sends the first vector back into the subspace, so the pairing with the second must vanish. Fibers produces positive contributions, Splitting combines them in a finite block, and Limit carries a positive lower bound to the original vectors. In Lean the final declaration applies the limit inequality to these two vectors and their approximations."
+  },
+  "cyclic-block": {
+    "IspMinimal.IsBlock": "Start with $e_0\\mapsto e_1\\mapsto\\varepsilon e_2\\mapsto0$ and $\\varepsilon>0$. The iterates of $e_0$ span all three dimensions even if the final link has very small norm. A block in the paper has this single-chain property, with a basis that can be nonorthogonal. Lean’s `IsBlock` names the nilpotence and cyclicity conditions."
+  },
+  "block-range-kernel-tails": {
+    "IspMinimal.IsBlock.reach": "In a four-vector chain, applying $t^2$ hits exactly the span of $t^2e$ and $t^3e$. Those same two vectors are killed by $t^2$. In general $t^k$ reaches the last $d-k$ vectors, and $t^{d-k}$ kills exactly those vectors. A two-dimensional zero operator is nilpotent but has no cyclic vector and fails the range–kernel identity at $k=1$. Lean uses the identity through its reach consequence."
+  },
+  "block-first-nonzero-coordinate": {
+    "IspMinimal.IsBlock.reach": "In a four-vector chain take $v=te+3t^2e$. Then $(1-3t+9t^2)v=te$, because the remaining term contains $t^4$. So polynomials in $t$ applied to $v$ generate the same tail as polynomials applied to $te$. Lean's reach proof performs the corresponding inversion with a polynomial Bézout identity and uses the tail to find an action divisible by $t^2$."
+  },
+  "quadratic-ideal": {
+    "IspMinimal.I1": "If $A$ is in the unit ball $I_1(t)$, it acts as $p(t)t^2$ for some polynomial $p$, and its operator norm is at most one. The square lets Split build endpoint selectors for exactly these actions. Lean calls the set of quadratic-or-higher actions `Alg2` and adds the norm restriction in `I1`."
+  },
+  "block-quadratic-coordinates": {
+    "IspMinimal.IsBlock.finrank_eq": "If $d=4$, the quadratic ideal consists of $c_0t^2+c_1t^3$. Apply the operator to $e$ to recover $c_0,c_1$ as coordinates along $t^2e,t^3e$. This is the independence of the cyclic chain, which Lean proves in establishing the dimension. The paper uses the resulting unique coordinates to define its weighted norm. In dimensions one and two the quadratic ideal is zero."
+  },
+  "block-coefficient-budget": {
+    "IspMinimal.Lconst_spec": "The unit ball is taken in operator norm. On this fixed finite-dimensional ideal, the weighted coefficient norm is continuous, so the unit ball has a finite maximum for it. The bound can depend on the block. For instance, if $d=3$, the quadratic action is $ct^2$, and $\\|ct^2\\|\\le1$ allows $|c|$ up to $1/\\|t^2\\|$. Lean chooses a sufficient bound without computing the maximum."
+  },
+  "block-telescope-powers": {
+    "IspMinimal.norm_pow_intertwine": "For cubes, write $X^3-Y^3=(X-Y)Y^2+X(X-Y)Y+X^2(X-Y)$. Each summand replaces one copy of $Y$ with $X$, preserving the order of the factors. The surrounding powers have norm at most one, giving three copies of $\\|X-Y\\|$ in the bound. Lean also allows a map between the two spaces and bounds its failure to intertwine the powers."
+  },
+  "block-quadratic-lipschitz": {
+    "IspMinimal.norm_aeval_X2_sub_le_of_coeff": "A term $c_iX^i$ costs at most $|c_i|$ in norm and $i|c_i|\\|X-Y\\|$ in a comparison. In the quadratic action, the same term carries exponent $i+2$ and costs up to $(i+2)|c_i|\\|X-Y\\|$. Since $i+2\\le2(i+1)$, the original coefficient bound still works after doubling. This controls the change in the entire quadratic action when the proof passes to a different operator."
+  },
+  "block-orthogonal-slots": {
+    "IspMinimal.Pw": "If $K$ is a two-dimensional block and $D=3$, then $K^D$ has dimension six. The vector $[b]_1$ means $(0,b,0)$, where $b$ can itself have two coordinates in the model block. Different slots are orthogonal, so $\\|[b]_0+[c]_2\\|^2=\\|b\\|^2+\\|c\\|^2$. This geometry holds even if the cyclic basis inside $K$ is nonorthogonal."
+  },
+  "block-same-map-each-slot": {
+    "IspMinimal.lift_apply": "On three slots, the repeated operator sends $(b,c,f)$ to $(Ab,Ac,Af)$. It leaves a vector supported in one slot supported in that same slot. Summing the squared coordinate bounds gives $\\|A\\|$ as an upper bound. Testing inputs supported on one slot gives the reverse bound. The larger shift in Lemma 3.2 starts from this repetition and adds coupling."
+  },
+  "block-endpoint-projections": {
+    "IspMinimal.Eminus": "On three slots, the first projection sends $(b,c,f)$ to $(b,0,0)$ and the last sends it to $(0,0,f)$. They are operators on the full sum. Each is idempotent and their compositions in either order are zero. This is the calculation behind Split's signed endpoint operator, whose square keeps both endpoints and kills every interior slot.",
+    "IspMinimal.Vminus_apply": "With three slots, $V^-(b,c,f)=\\sqrt2\\,b$ and $V^+(b,c,f)=\\sqrt2\\,f$. Both maps return vectors in the smaller space $K$. The tower embedding scales the copy of $b$ at either endpoint by $1/\\sqrt2$. Either read-back then returns $b$. Reach uses the two maps on different input vectors."
+  },
+  "block-endpoint-action-norm": {
+    "IspMinimal.norm_sepOp_le": "In three scalar slots, the endpoint actions $2$ and $-3$ send $(b,c,f)$ to $(2b,0,-3f)$. Orthogonality makes the squared output norm $4|b|^2+9|f|^2$, bounded by $9$ times the squared input norm. Inputs supported in the last slot attain the bound. For general endpoints, testing vectors in one slot gives the same reverse inequality, and Lean records the upper bound needed by Split."
+  },
+  "multiplier-cancellation": {
+    "IspMinimal.exists_multipliers": "The two endpoint multipliers are $-1$ and $1$. The small interior multipliers cancel the remaining low-degree terms in the product $\\prod_j(1-u_j z)$. Substituting the commuting operators in the step proof kills every term that contains $x^d$, leaving the identity needed to show $y^D=0$."
+  },
+  "fractional-binomial-inverse": {
+    "IspMinimal.binomialSeries_inv_pow": "The prescribed endpoints contribute $(1+z)(1-z)=1-z^2$. The middle slots must supply a multiplicative inverse through degree $d-1$. Taking a $\\nu$th root of that inverse makes the correction in each copy small, and multiplying $\\nu$ copies restores the required strength. This identity is used formally in a power series ring, so the proof needs no choice of analytic branch."
+  },
+  "binomial-coefficient-bound": {
+    "IspMinimal.norm_choose_le": "The first nonconstant coefficient is $h_1=1/\\nu$. For $k\\ge1$ the quotient $h_{k+1}/h_k=(k+1/\\nu)/(k+1)$ is at most one. Hence every later coefficient stays below the same bound. Lean obtains the estimate from the product formula by bounding each factor $j+1/\\nu$ by $j+1$ and cancelling the factorial."
+  },
+  "truncated-binomial-product": {
+    "IspMinimal.gPoly_dvd": "For $d=3$, the truncation is $g=1+z^2/\\nu$. Raising it to the $\\nu$th power restores coefficient one on $z^2$, which cancels against the endpoint factor $1-z^2$. An omitted term has degree at least $d$, and multiplying or taking positive integral powers cannot make it contribute at a lower degree. Lean expresses this congruence as divisibility of the product minus one."
+  },
+  "reciprocal-root-factorization": {
+    "IspMinimal.eq_prod_one_sub_inv_roots": "A root $\\rho$ gives the normalized factor $1-z/\\rho$, which has constant coefficient one and zero at $\\rho$. The product of these factors has the same roots with the same multiplicities as $g$. Since $g(0)=1$, this also fixes the scalar. Any unused positions in the paper’s length-$d-1$ list can carry multiplier zero, which contributes the factor one."
+  },
+  "small-reciprocal-roots": {
+    "IspMinimal.gPoly_inv_root_le": "If a root lay at distance less than $1/\\tau$ from zero, the sum of all nonconstant terms there would have magnitude less than one, too small to cancel the constant term. For the example $g=1+z^2/\\nu$, the roots have magnitude $\\sqrt\\nu$ and the reciprocals have magnitude $1/\\sqrt\\nu$, so increasing the number of copies drives the individual multipliers towards zero."
+  },
+  "multiply-and-pad-slots": {
+    "IspMinimal.rootsGood_pow": "Repeating each reciprocal root $\\nu$ times realizes $g^\\nu$ and preserves the bound on each individual multiplier. The inserted zeros leave the product unchanged and ensure $D\\ge2d+1$. This padding does work later. Reach uses it to place the last slot, contained in $\\operatorname{ran}S^{Q-d^2}$, inside the range of powers that a vector with nonzero first slot can reach using the quadratic ideal."
+  },
+  "finite-step": {
+    "IspMinimal.lemma2": "Read the three outputs together. The larger cyclic block stays close to a repeated copy of the old shift, allows a positive pairing from the first slot to the last, and approximates separate endpoint actions. Lean’s `lemma2` supplies the ingredients the construction packages at the next level."
+  },
+  "reach": {
+    "IspMinimal.qual_reach": "A large first component of $v$ and last component of $w$ let a polynomial in the larger shift make $\\operatorname{Re}\\langle Av,w\\rangle$ positive. The cyclic chain gives a witness for each pair, then compactness gives one positive lower bound for all allowed pairs in this block. The Lean declaration here is the qualitative reach step."
+  },
+  "split": {
+    "IspMinimal.split": "Choose an action for the first block and another for the last, with zero action in the middle. Split approximates their sum using a single polynomial of the larger shift. The error estimate lets the proof perform this operation repeatedly as it climbs the tower."
+  },
+  "coupled-slot-operator": {
+    "IspMinimal.yOp": "On a vector supported in one slot, $y[b]_j=u_j[tb]_j+\\tau[b]_{j+1}$, with the second term absent at the last slot. The first term acts within a copy of $K$. The second moves the same vector into the next copy, where it can join the spanning family. Lean’s `yOp` adds the weighted diagonal operator to this one-slot shift."
+  },
+  "slot-commutation": {
+    "IspMinimal.yOp_commute": "The diagonal entries of $y$ may vary, but $x$ applies the same $t$ in every slot. Carrying $b$ from slot $j$ to slot $j+1$ and applying $t$ there has the same effect as applying $t$ before the move. This is why $x$ commutes with both summands of $y$ and the factor product can be expanded with ordinary polynomial coefficients."
+  },
+  "slot-vanishing-filtration": {
+    "IspMinimal.flagProd_apply_eq_zero": "Apply the factor indexed by $i$ once the slots below $i$ are zero. Slot $i$ is now zero because its diagonal coefficient $u_i-u_i$ vanishes and the incoming term comes from the already empty slot $i-1$. Every earlier slot stays zero. After the $D$ factors, every slot is empty. Lean carries out this argument by induction on the number of factors applied."
+  },
+  "operator-homogenization": {
+    "IspMinimal.homogenise": "Choosing $k$ copies of $-u_ix$ in the product leaves $D-k$ copies of $y$. The coefficient of $x^ky^{D-k}$ is therefore the coefficient of $z^k$ in the scalar product. For $1\\le k<d$ that coefficient is zero by the multiplier lemma. For $k\\ge d$ the operator factor $x^k$ is zero. The surviving term is $y^D$, which must vanish by the preceding slot argument."
+  },
+  "typewriter-shift": {
+    "IspMinimal.exists_S": "Follow Tao’s typewriter sketch through the basis $g_{ij}$. The new shift moves right along the row. Its last move carries a factor $\\varepsilon$ and starts the following row. Taking $d$ steps crosses one row boundary, so $S^d=\\varepsilon y$. That basis grid and the orthogonal slots describe the same operators in different coordinates."
+  },
+  "scale-return-operator": {
+    "IspMinimal.step_eps": "The mixed basis is allowed to be nonorthogonal, so the norm of $R$ need not be one even though its action on the listed basis vectors is simple. Its norm is finite and fixed before choosing $\\varepsilon$. For example, $\\varepsilon=\\tau/(1+\\|R\\|)$ is positive and gives $\\varepsilon\\|R\\|\\le\\tau$. Keeping it nonzero ensures every return still connects the next row of the cyclic chain."
+  },
+  "return-chain-powers": {
+    "IspMinimal.exists_chain": "Take $d=2$. Starting at $g_{0,0}$, one application gives $g_{1,0}$ and the next gives $\\varepsilon g_{0,1}$. Starting instead at $g_{1,0}$ gives $\\varepsilon g_{0,1}$ and then $\\varepsilon g_{1,1}$. In either case two steps preserve the column and advance one row with one factor of $\\varepsilon$. The same count over $d$ steps identifies $S^d$ with $\\varepsilon y$, including the last row where both vanish."
+  },
+  "step-contraction-budget": {
+    "IspMinimal.lemma2": "The old shift acts independently in each of the orthogonal slots, so its repeated action $x$ has norm $\\|t\\|$. The row-changing operator $R$ may be large in the Hilbert norm because its defining basis need not be orthonormal. Choosing $\\varepsilon$ after fixing $R$ makes the added term as small as the tolerance requires. The triangle inequality then uses exactly the allowance left by $\\|t\\|+\\tau\\le 1$."
+  },
+  "reach-first-slot-test": {
+    "IspMinimal.yOp_pow_apply_zero": "Under $y$, each slot can receive a contribution from the slot before it. Slot zero has no predecessor, so after $r$ applications its value is $(-t)^r\\eta_0$. At $r=d$ this is zero for every input, and $S^{d^2}=\\varepsilon^d y^d$ gives the same vanishing. A vector with nonzero first slot therefore sits outside that range, which bounds how far down the cyclic chain its first nonzero coefficient can occur."
+  },
+  "reach-last-slot-target": {
+    "IspMinimal.yOp_pow_sing_last": "A vector supported in the last slot has nowhere to shift forward under $y$, and the last diagonal multiplier is $1$. Each application therefore replaces $b$ by $tb$ within that slot. After $d$ applications the vector vanishes. The cyclic basis for $S$ identifies the kernel of $S^{d^2}$ with the last $d^2$ basis directions, equivalently the range of $S^{Q-d^2}$. This places every last-slot target in the range that Reach will access."
+  },
+  "reach-cyclic-orbit-tail": {
+    "IspMinimal.IsBlock.reach": "The first nonzero cyclic coordinate at index $k$ makes the polynomial orbit the span of the chain from index $k$ onward. Requiring a factor $S^2$ removes the first two directions of that tail. For example, in a length-ten cyclic chain, $v=S^3e+2S^4e$ gives $S^2\\mathbb C[S]v=\\operatorname{ran}S^5$, which contains $\\operatorname{ran}S^6$. A finite geometric series in $-2S$ inverts the factor $1+2S$. In the proof $k<d^2$ and the choice of $D$ similarly leave the entire target range within reach."
+  },
+  "reach-last-slot-pairing": {
+    "IspMinimal.qual_reach": "The polynomial acts on the source vector $v$ to produce just the last component of $w$, reinserted in the large space. Its inner product with $w$ reduces to the squared norm of that one component by orthogonality of the slots. For example, if the last component is $2b$ for a unit vector $b$, the pairing before normalization is $4$, whatever the other components of $w$ are. Lean exports the nonvanishing conclusion needed by the next step."
+  },
+  "reach-normalized-witness": {
+    "IspMinimal.reach_of_qual": "Dividing by the operator norm keeps the witness in the quadratic polynomial ideal and makes it a contraction. For this pair the resulting real inner product is $\\|w_{D-1}\\|^2/\\|A_0\\|>0$. The size can depend on the pair. Lean starts with the weaker nonzero pairing and also rotates its complex phase to make the real part positive, which lets the same argument work with any qualitative witness."
+  },
+  "reach-uniform-margin": {
+    "IspMinimal.reach_of_qual": "Each normalized witness has a pairing that changes continuously with the pair of vectors, with the same difference bound for all witnesses. The closed endpoint thresholds and norm bounds make the permitted pairs compact in this finite-dimensional space. The positive maximum function thus has a positive minimum there. Lean covers this set by open conditions of witnessing a real part greater than $1/(n+1)$ and uses compactness and nesting to obtain one threshold for every pair."
+  },
+  "quadratic-selectors": {
+    "IspMinimal.split": "The signed selector $\\sigma=E_+-E_-$ has values $-1,0,1$ across the slots. Thus $(\\sigma^2\\pm\\sigma)/2$ picks out one endpoint. The paper multiplies by $x^2$ and builds a polynomial in $S$ approximating $x^2E_\\pm$. This is the source of the quadratic factor in this proof. Tao returns to the question with Kimi near the end of the recording."
+  },
+  "split-approx-selector": {
+    "IspMinimal.norm_y_sub_Z_le": "The first and last diagonal entries of $y$ agree with $Z$, so subtraction makes both zero. The diagonal part left in the middle has norm at most $\\tau$ because $|u_j|\\le\\tau$ there and $t$ is a contraction. The forward slot shift has norm at most one. Lean bounds its coefficient by $\\tau$ and adds the two estimates."
+  },
+  "split-selector-bound": {
+    "IspMinimal.norm_W_sub_le": "The exact half-sum of the two model products is $x^2E_\\pm$. Replacing $Z^2$ by $y^2$ and $xZ$ by $Sy$ changes that half-sum by at most half the sum of the two preceding errors. Lean calls the resulting operator `Wop` and uses a scalar sign of absolute value one, so changing the sign selects the other endpoint at the same cost.",
+    "IspMinimal.norm_W_sub_aux": "Insert $yZ$ in the first difference and $SZ$ in the second, preserving the order of the operators. The first bound is $2(2\\tau)+(2\\tau)\\cdot1=6\\tau$. The second is $1\\cdot2\\tau+\\tau\\cdot1=3\\tau$. Lean derives these separately from the norm bounds on $y$, $Z$, $S$, $y-Z$, and $S-x$ before combining them."
+  },
+  "split-selector-in-ideal": {
+    "IspMinimal.Wop_mem": "Substitute $y=\\varepsilon^{-1}S^d$ into both terms of $W_\\pm$. Even in the smallest case $d=1$, the resulting powers $2d$ and $d+1$ are at least two. That places each term in the ideal $S^2\\mathbb C[S]$. Lean uses the relation $S^q=\\varepsilon y$ for an arbitrary positive exponent $q$ and a nonzero scalar $\\varepsilon$."
+  },
+  "split-polynomial-selector": {
+    "IspMinimal.aeval_mul_mem_Alg2": "Multiply the approximate selector for each sign by the polynomial of the requested action for that endpoint. The selector already has a factor of $S^2$, and multiplying it by $p_\\pm(S)$ preserves that factor. Lean expresses this in the closure lemma for left multiplication by a polynomial evaluation. Adding the two terms gives a single element of $I(S)$."
+  },
+  "split-target-operator": {
+    "IspMinimal.sepOp": "On either endpoint, $x$ acts as the old shift $t$. There, the term selected by $E_\\pm$ gives $p_\\pm(t)t^2=A_\\pm$. Every interior slot is killed by both projections. Lean calls this coordinatewise operator `sepOp`, with $A_-$ in the first slot and $A_+$ in the last."
+  },
+  "split-decompose-error": {
+    "IspMinimal.norm_mul_sub_mul_le": "Use the intermediate product $p_\\pm(S)x^2E_\\pm$. The first difference changes the selector and holds the polynomial fixed. The second changes the polynomial's argument and holds the selector fixed. Lean's product-difference lemma expands this identity in the same order and bounds the two terms using separate product norm estimates."
+  },
+  "split-combined-error": {
+    "IspMinimal.split_one_sign": "For each sign, estimate (1) bounds $\\|p_\\pm(S)\\|$ by $L$ and $\\|p_\\pm(S)-p_\\pm(x)\\|$ by $L\\tau$. The first multiplies a selector error of $9\\tau/2$. The second multiplies an exact selector of norm at most one. Lean obtains $(9/2+1)L\\tau$ per sign. Adding both signs gives $11L\\tau$, within the paper's budget of $12L\\tau$."
+  },
+  "split-unit-ball-scale": {
+    "IspMinimal.split": "The endpoint target has norm at most one since its two actions occur in orthogonal slots. Thus $\\|G_0\\|\\le1+\\beta$ by the preceding error bound. Dividing by $1+\\beta$ preserves membership in the ideal and makes the norm at most one. Lean checks ideal membership and the norm bound separately for this witness."
+  },
+  "split-rescaled-error": {
+    "IspMinimal.split": "In the paper, $G_0=(1+\\beta)G$, so scaling costs $\\|G_0-G\\|=\\beta\\|G\\|\\le\\beta$. Add the original error of at most $\\beta$. Lean uses the equivalent expression $(G_0-C-\\beta C)/(1+\\beta)$ for $G-C$. The numerator has norm at most $2\\beta$ by the target's norm bound, and the denominator is at least one."
+  },
+  "choose-tolerance": {
+    "IspMinimal.Level.exists_next": "The current block fixes $L_n$. The next tolerance $\\tau_{n+1}$ can then be small enough to absorb $L_n$ and respect every earlier positive Reach bound. This order lets the errors accumulate in a convergent series while preserving the lower bound at the chosen base level."
+  },
+  "tower-tolerance-budget": {
+    "IspMinimal.Level.exists_next": "Two quantities put a ceiling on $\\tau_{n+1}$. The first is half the previous tolerance. The second divides the allowable splitting error by $24L_n$. All the old Reach constants are already known, so their positive minimum can set that second ceiling before picking the new block. Lean takes the minimum of the two ceilings explicitly, then applies Lemma 3.2."
+  },
+  "tower-contraction-budget": {
+    "IspMinimal.Tower.τ_le_pow": "At every step the norm can grow by at most the new tolerance. Starting at zero, the total through step $n+1$ is at most $1-2^{-(n+1)}$, leaving room below one. The declaration establishes the geometric bound on the individual tolerances. The Lean construction also maintains $\\|T_n\\|+\\tau_n\\le1$ as an explicit invariant."
+  },
+  "tower-reach-tail": {
+    "IspMinimal.Tower.sum_gam_le": "Fix level $n$ before summing. The running minimum ensures that every later splitting cost is measured against the same $\\mu_n$, even if subsequent Reach constants are much smaller. The geometric series gives a total at most $2^{-n-2}\\mu_n$. Lean proves a finite partial-sum bound by $\\mu_n(1/4-2^{-k-2})$ for the next $k$ terms, which is sufficient for every finite stage of the proof."
+  },
+  "endpoint-embedding": {
+    "IspMinimal.Vminus_Vmap": "Put $b/\\sqrt2$ in the first and last slots. The two squared norms add to $\\|b\\|^2$. Either read-back map extracts its own slot and multiplies by $\\sqrt2$, recovering $b$. Lean’s `Vminus_Vmap` spells out one of these two identities. The orthogonal projection $P_m$ used later is a different map."
+  },
+  "tower-endpoint-average": {
+    "IspMinimal.pyth_V": "The embedding puts $b/\\sqrt2$ in each endpoint slot. Reading either endpoint and multiplying by $\\sqrt2$ recovers $b$ exactly. For a vector supported on one endpoint the corresponding map grows its norm by $\\sqrt2$, and the other map gives zero. Averaging the two squared norms cancels that gain. Lean’s `pyth_V` proves the resulting inequality by bounding the energy in those two slots by the energy in all slots."
+  },
+  "tower-hilbert-embedding": {
+    "IspMinimal.exists_embed": "Strict growth of the finite dimensions is enough for the limiting space to be infinite-dimensional. Lean chooses an orthonormal basis at each stage by first carrying forward the preceding basis and then extending it. It sends the basis vectors to successive coordinate vectors in $\\ell^2$. Every finitely supported sequence lies in a sufficiently large image, giving the dense union used later."
+  },
+  "tower-projection-convergence": {
+    "IspMinimal.Tower.proj_tendsto": "Choose a vector $u$ in an early stage within $\\varepsilon$ of $\\xi$. Then $u$ is available at every later stage. Orthogonal projection supplies the closest vector in that stage, so $\\|\\xi-P_m\\xi\\|\\le\\|\\xi-u\\|<\\varepsilon$ there. Lean realizes the projection as $J_mJ_m^*$ for the stage isometry $J_m$ and proves the norm of the difference tends to zero."
+  },
+  "tower-amplification": {
+    "IspMinimal.lift_Vmap": "Apply $A$ to both endpoint copies of $b/\\sqrt2$. The output is the embedding of $Ab$, so the amplified map agrees with $A$ on the embedded space. The sum of the squared slot norms gives the upper norm bound, and testing a vector in one slot gives the matching lower bound. Lean’s `lift_Vmap` proves the compatibility identity."
+  },
+  "tower-compatible-extension": {
+    "IspMinimal.lift": "The same operator acts on every copy at each later level, and the successive actions agree on the earlier space. Their common bound therefore gives an extension to the completion. This preserves the identity and products because both properties hold on the dense union. Lean’s `lift` performs a single finite amplification. The formal limit argument uses zero extensions of the $T_m$ instead."
+  },
+  "tower-operator-limit": {
+    "IspMinimal.Tower.exists_limit_op": "In the paper, successive amplified operators differ by at most $\\tau_{n+1}$, so the tail is bounded by $\\tau_{n+1}(1+1/2+1/4+\\cdots)=2\\tau_{n+1}$. Lean constructs a strong limit of the zero extensions. It obtains the same contraction bound and proves $\\|T(J_n v)-J_n(T_n v)\\|\\le 2\\tau_{n+1}\\|v\\|$ for inputs from the embedded stage $K_n$."
+  },
+  "polynomial-invariance": {
+    "IspMinimal.Tower.no_invariant_subspace": "Start where Tao starts his backward reading. If $\\xi$ lies in an invariant subspace and $\\zeta$ is orthogonal to it, then $q(T)\\xi$ is still inside for every polynomial $q$. The proof looks for a single $q$ whose pairing with $\\zeta$ is positive. Every subsequent estimate serves that contradiction."
+  },
+  "fixed-reach-level": {
+    "IspMinimal.Tower.no_invariant_subspace": "Choose one projection level at which both unit vectors lose at most $1/8$ in norm. Their projections then have norm at least $7/8$. Keep $n$ fixed from now on, so the Reach lower bound $\\mu_n$ stays positive and fixed. Lean chooses one common level for both projections by intersecting the two eventual bounds."
+  },
+  "projection-errors-shrink": {
+    "IspMinimal.Tower.proj_tendsto": "At each larger level, project the same two vectors again. Since the union of the finite spaces is dense, the orthogonal projections approach the original vectors. The sum of the two projection errors is $\\delta_N$. The proof makes this sum small after it has fixed the positive Reach bound at the lower level."
+  },
+  "nested-projection-bound": {
+    "IspMinimal.Tower.adj_J_up": "The larger space already contains the two lower projections. Applying $P_N$ to $\\xi-a$ therefore gives $v-a$, and an orthogonal projection cannot increase its norm. In Lean the adjoint of the embedding gives the coordinates at level $N$. Applied to a vector embedded from below, it returns exactly the same vector moved up through the tower."
+  },
+  "fibers": {
+    "IspMinimal.Tower.fibers": "A sign string chooses the first or last read-back map at every level. The mean-square estimate and Chebyshev leave at least half the paths good for both vectors. Reach gives a positive pairing on each good path. Their uniform average preserves at least half the fixed Reach bound as the number of paths grows."
+  },
+  "path-mean-square": {
+    "IspMinimal.Tower.sum_norm_sq_Vs_le": "Reading either endpoint can enlarge a vector by $\\sqrt2$. Averaging the squared norms of the two readings gives at most the original squared norm by (3). Repeat this argument at every level. Each path fixes the embedded vector $a$, so apply the bound to $v-a$ to get $(1/8)^2=1/64$."
+  },
+  "chebyshev-both-vectors": {
+    "IspMinimal.Tower.fibers": "A path that misses the $1/4$ threshold contributes at least $1/16$ to the squared error. An average of at most $1/64$ permits at most a quarter of the paths to miss for each vector. At least half thus work for both vectors together. Lean reaches the same bound by averaging one pointwise inequality with squared-error penalties for both vectors."
+  },
+  "endpoint-reach-threshold": {
+    "IspMinimal.Tower.norm_Vm_le": "On a good path the first vector has norm at most $1+1/4$. Its final first-slot reading differs from the lower projection by at most $\\sqrt2/4$, because the reading has operator norm $\\sqrt2$ and recovers that projection exactly. Starting at $7/8$ leaves more than $1/2$. Use the last-slot reading for the second vector."
+  },
+  "average-reach-gain": {
+    "IspMinimal.Tower.inner_Cop": "Each good path supplies an operator whose real pairing is at least $\\mu$. The other paths contribute zero. Taking the adjoint moves the endpoint map from the operator onto the second vector in the inner product. The resulting average is at least $\\mu/2$ even as the number of paths grows."
+  },
+  "splitting": {
+    "IspMinimal.Tower.splitting": "Tao asks why average over paths. In the paper’s average, the factor $1/2$ cancels the two factors of $\\sqrt2$ in each endpoint pullback. This makes the two groups ordinary first- and last-slot actions that Split can approximate. Keeping a single normalized path would give a weight of $2^{-(N-n)}$."
+  },
+  "split-empty-path": {
+    "IspMinimal.Tower.rho_zero": "At $N=n$ there is one path of length zero and its endpoint map is the identity. The average is just its single admissible operator, already a polynomial in the shift at this level. No approximation is required. In Lean the corresponding sum of splitting errors is empty and has value zero."
+  },
+  "split-branch-weight": {
+    "IspMinimal.Tower.Cop": "Group the paths by the first step down from the top level. Each group contributes half the total weight. That factor cancels the two factors of $\\sqrt2$ from the endpoint map and its adjoint, leaving an ordinary block action at that endpoint. Lean defines the operator by this two-branch recursion and then proves the average formula."
+  },
+  "split-one-error-per-level": {
+    "IspMinimal.Tower.norm_sep_le": "The two errors at the lower level act on orthogonal endpoint slots. Squaring the norm of their combined output shows that the operator norm is bounded by the larger error. Replacing that endpoint action with one polynomial in the larger shift adds $\\gamma_N$. Thus the error adds once per level even while the number of paths doubles."
+  },
+  "limit": {
+    "IspMinimal.Tower.limit_step": "The polynomial $q$ can change with the block size. The coefficient estimate controls how much $q$ changes when its operator argument moves to $T$, and the chosen tolerances keep that loss smaller than the positive Reach signal. Lean proves the transfer on the chosen finite subspace for its strong-limit construction."
+  },
+  "limit-projection-loss": {
+    "IspMinimal.Tower.limit_step": "The paper replaces the vectors in the pairing one at a time. The lift agrees with $A$ on the finite space and has norm at most one, so the two changes cost at most $\\delta_N$. Lean makes this comparison directly with $q(T)$. Its norm bound $\\|q(T)\\|\\le2$ yields $2\\delta_N$.",
+    "IspMinimal.Tower.isLimit_of_inter": "The polynomial can change with $N$, so a continuity argument for a single fixed polynomial would leave this estimate unexplained. The coefficient bound at level $N$ gives a quantitative comparison and the next tolerance makes it small. Lean obtains the required estimate on embedded vectors by proving how evaluation of a polynomial preserves an approximate intertwining relation."
+  },
+  "limit-final-contradiction": {
+    "IspMinimal.Tower.sum_gam_le": "The accumulated splitting errors and the final operator comparison together lie in the tail after $n$. Equation (2) bounds this tail by $\\mu/4$, leaving $\\mu/4$ of the initial $\\mu/2$ before projection errors. Those errors tend to zero. Lean uses the same tail estimate to deduce $\\mu/4\\le2\\delta_N$ from the assumed zero pairing, which is impossible in the limit."
+  },
+  "lean-tower-interface": {
+    "IspMinimal.tower": "The concrete Lean tower packages the spaces, operators and embeddings together with the estimates that connect successive levels. Its fields include the Reach lower bound, the Split error and the bound on how quickly those errors decay. The proofs of Fibers and Splitting take a tower with these fields as input, so the recursive construction can be read separately from the final contradiction."
+  },
+  "lean-limit-route": {
+    "IspMinimal.Tower.exists_limit_op": "The paper repeats each finite operator on successive copies and takes an operator-norm limit. Lean extends finite operators by zero, takes a strong limit, and controls the error on each finite subspace. The upstream notes explain the two routes. Tao sets the Lean reading aside at the start of his video."
+  },
+  "lean-polynomial-limit": {
+    "IspMinimal.Tower.IsLimit": "`IsLimit` gives the proof two ways to control $q(T)$. On an embedded finite-stage vector it compares $q(T)$ with $q(T_N)$, while a separate inequality bounds the norm of $q(T)$ on the whole space. The proof uses the global bound when replacing both unit vectors by their finite-stage projections. The factor of two in that bound gives the error $2\\delta_N$."
+  },
+  "lean-axiom-inventory": {
+    "IspMinimal.theorem": "The end of this file asks Lean to print the axioms used by the counterexample on complex $\\ell^2$ and by its existential Hilbert-space version. Anthropic’s build log lists propositional extensionality, classical choice and the soundness of quotients for both. The comparison fixture intentionally leaves proof placeholders. The solution imports the actual development and the CI job permits placeholders in the fixture only."
+  },
+  "lean-l2-type": {
+    "Statement.L2": "Mathlib’s `lp` takes a type of coordinates at each index and an exponent. Here every natural-number index has coordinate type $\\mathbb C$, and the exponent is $2$. The upward arrow takes the underlying type of the resulting space, whose elements are square-summable complex sequences. The operator in the next declaration has this same space as both domain and codomain."
+  },
+  "lean-on-l2": {
+    "Solution.onL2": "The arrow `→L[ℂ]` denotes a continuous complex-linear map, which is bounded in these normed spaces. For each submodule $M$, Lean asks first for closedness and then for invariance under $T$. Under those two conditions, $M$ is bottom or top, meaning the zero subspace or all of $\\ell^2$. The actual solution states this through the definition `Statement.OnL2` and invokes the main construction theorem."
+  },
+  "lean-isp-universal": {
+    "Statement.ISP": "The first quantifier ranges over complex Hilbert spaces. The bracketed structures supply the norm and inner product, then completeness and separability. For each such space, the rest of the definition assumes infinite dimension and asks whether every bounded operator has a proper nonzero closed invariant submodule. Those two universal quantifiers are the reason one operator on one eligible space can refute the proposition."
+  },
+  "lean-hilbert-witness": {
+    "Statement.HilbertSpaceForm": "The same ambient hypotheses appear in the repository’s separate existential formulation. `HilbertSpaceForm` asks for some separable infinite-dimensional complex Hilbert space together with an operator whose only closed invariant submodules are zero and the whole space. `Solution.hilbert_space_form` supplies $\\ell^2$ and the operator already constructed there. The displayed code in the paper is the universal proposition that this witness refutes."
+  },
+  "lean-isp-negation": {
+    "Solution.not_ISP": "Assume the proposition `ISP` and apply it to $\\ell^2$ and the operator from the counterexample. The assumption supplies a closed invariant submodule different from both zero and $\\ell^2$. The counterexample forces that same submodule to be one of the two. Lean branches on those two equalities and contradicts the corresponding inequality in each branch."
+  }
+}

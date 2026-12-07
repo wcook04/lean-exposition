@@ -123,6 +123,7 @@ def main() -> None:
     pdf, md, ties_path, out = map(Path, sys.argv[1:5])
     sizes, every = pdf_words(pdf)
     words = stream(every)
+    pdf_word_indices = {id(word): index for index, word in enumerate(every)}
     text = md.read_text(encoding="utf-8")
     tok_bytes, to_pdf = align_pdf_text(text, words)
     mapped = sorted(to_pdf)
@@ -133,17 +134,33 @@ def main() -> None:
         a, b = (int(x) for x in tie["at"][1:].split("-"))
         lo, hi = bisect_left(tok_bytes, a), bisect_left(tok_bytes, b)
         hits = [to_pdf[i] for i in range(lo, hi) if i in to_pdf]
-        tag = TAG.search(data[a:b].decode("utf-8"))
+        quote = data[a:b].decode("utf-8")
+        tag = TAG.search(quote)
         matched = []
         if tag:
-            # A display: its tag "(n)" on the PDF, after the last word before it that the alignment placed.
-            k = bisect_left(mapped, lo) - 1
-            begin = to_pdf[mapped[k]] if k >= 0 else 0
             label = f"({tag.group(1)})"
-            for i in range(begin, min(len(words), begin + 400)):
-                if words[i]["text"] == label:
-                    matched = sorted((w for w in every if w["page"] == words[i]["page"] and abs(w["box"][1] - words[i]["box"][1]) < 4), key=lambda w: w["box"][0])
-                    break
+            if tag.group(1).isdigit():
+                # Plain integers are excluded from the prose stream. Search the full
+                # text between the aligned words immediately around the display.
+                tag_byte = a + len(quote[:tag.start()].encode("utf-8"))
+                k = bisect_left(mapped, bisect_left(tok_bytes, tag_byte))
+                begin = pdf_word_indices[id(words[to_pdf[mapped[k - 1]]])] if k else 0
+                end = pdf_word_indices[id(words[to_pdf[mapped[k]]])] if k < len(mapped) else len(every)
+                # A prose reference can have the same text. The display tag sits at the page edge.
+                marker = min(
+                    (word for word in every[begin:end] if word["text"] == label),
+                    key=lambda word: min(word["box"][0], sizes[word["page"] - 1][0] - word["box"][2]),
+                    default=None,
+                )
+            else:
+                k = bisect_left(mapped, lo) - 1
+                begin = to_pdf[mapped[k]] if k >= 0 else 0
+                marker = next((word for word in words[begin:begin + 400] if word["text"] == label), None)
+            if marker:
+                matched = sorted(
+                    (word for word in every if word["page"] == marker["page"] and abs(word["box"][1] - marker["box"][1]) < 4),
+                    key=lambda word: word["box"][0],
+                )
         elif hits and len(hits) >= max(1, 0.5 * (hi - lo)):
             first, last = min(hits), max(hits)
             if last - first <= 3 * (hi - lo) + 10:

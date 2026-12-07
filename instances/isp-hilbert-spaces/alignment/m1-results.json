@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "provenance": "Draft mapping against the original TeX and the upstream paper-to-Lean crosswalk.",
+  "records": {
+    "isp-hilbert-spaces.theorem-1.1": {
+      "short": "Theorem 1.1",
+      "lean": [
+        {
+          "name": "IspMinimal.exists_no_invariant_subspace",
+          "file": "Minimal/Main.lean",
+          "relation": "states",
+          "fidelity": "same",
+          "fidelity_note": "Both assert a bounded complex-linear operator on square-summable sequences with only zero and the full space as closed invariant subspaces. The paper states the contraction bound in the next paragraph. Lean also proves the bound in the limit construction."
+        }
+      ],
+      "statements": [
+        {
+          "paper": "short",
+          "role": "statement",
+          "from": "**Theorem 1.1** (`IspMinimal.exists_no_invariant_subspace`). *There is a bounded operator $T$ on $\\ell^2$ whose only closed invariant subspaces are $\\{0\\}$ and $\\ell^2$.*",
+          "to": "**Theorem 1.1** (`IspMinimal.exists_no_invariant_subspace`). *There is a bounded operator $T$ on $\\ell^2$ whose only closed invariant subspaces are $\\{0\\}$ and $\\ell^2$.*",
+          "origin": "ai"
+        }
+      ]
+    },
+    "isp-hilbert-spaces.lemma-3.1": {
+      "short": "Lemma 3.1",
+      "lean": [
+        {
+          "name": "IspMinimal.exists_multipliers",
+          "file": "Minimal/Lemma1.lean",
+          "relation": "states",
+          "fidelity": "stronger",
+          "fidelity_note": "Lean uses $q$ for the paper’s dimension and `Fin (d + 1)` for the slots. Divisibility of the product minus one by $X^q$ is the stated congruence. Lean allows every positive tolerance and also permits $q=0$."
+        }
+      ],
+      "statements": [
+        {
+          "paper": "short",
+          "role": "statement",
+          "from": "**Lemma 3.1** (multipliers). *For $d \\ge 1$ and $\\tau \\in (0,1]$ there are $D \\ge 2d+1$ and complex $u_0 = -1$, $u_{D-1} = 1$, $|u_j| \\le \\tau$ otherwise, with $\\prod_j(1 - u_jz) \\equiv 1 \\pmod{z^d}$.*",
+          "to": "**Lemma 3.1** (multipliers). *For $d \\ge 1$ and $\\tau \\in (0,1]$ there are $D \\ge 2d+1$ and complex $u_0 = -1$, $u_{D-1} = 1$, $|u_j| \\le \\tau$ otherwise, with $\\prod_j(1 - u_jz) \\equiv 1 \\pmod{z^d}$.*",
+          "origin": "ai"
+        }
+      ]
+    },
+    "isp-hilbert-spaces.lemma-3.2": {
+      "short": "Lemma 3.2",
+      "lean": [
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "relation": "states",
+          "fidelity": "unassessed"
+        }
+      ],
+      "statements": [
+        {
+          "paper": "short",
+          "role": "statement",
+          "from": "**Lemma 3.2** (step). *Let $(K,t)$ be a block of dimension $d$, $L = L(t)$, $\\tau > 0$, $\\|t\\| + \\tau \\le 1$. There are $D \\ge 3$, a block $(K^D,S)$ and $\\mu > 0$ with:*",
+          "to": "**Lemma 3.2** (step). *Let $(K,t)$ be a block of dimension $d$, $L = L(t)$, $\\tau > 0$, $\\|t\\| + \\tau \\le 1$. There are $D \\ge 3$, a block $(K^D,S)$ and $\\mu > 0$ with:*",
+          "origin": "ai"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "term": "Cyclic block",
+    "convention": "A finite-dimensional space with a nilpotent operator and a vector whose iterates form a basis. The basis can be nonorthogonal.",
+    "cards": [
+      "tie:cyclic-block",
+      "tie:typewriter-shift"
+    ]
+  },
+  {
+    "term": "Slot",
+    "convention": "One orthogonal copy of the smaller block. A slot belongs to the direct sum. The mixed basis in the typewriter argument describes vectors in that sum.",
+    "cards": [
+      "tie:block-orthogonal-slots",
+      "tie:typewriter-shift"
+    ]
+  },
+  {
+    "term": "Quadratic polynomial action",
+    "convention": "An operator of the form $p(t)t^2$. Inside $I_1(t)$ its operator norm must also be at most one.",
+    "cards": [
+      "tie:quadratic-ideal",
+      "tie:quadratic-selectors"
+    ]
+  },
+  {
+    "term": "Endpoint paths",
+    "convention": "A string of first or last read-back choices from a larger stage to a smaller one, counted with uniform weight in Fibers.",
+    "cards": [
+      "tie:endpoint-embedding",
+      "tie:fibers",
+      "tie:splitting"
+    ]
+  },
+  {
+    "term": "Strong limit",
+    "convention": "Convergence in norm after applying every operator to each fixed vector. Lean uses it for zero extensions and derives a quantitative bound on vectors in a specified finite stage.",
+    "cards": [
+      "tie:lean-limit-route",
+      "tie:tower-operator-limit"
+    ]
+  }
+]

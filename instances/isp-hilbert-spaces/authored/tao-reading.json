@@ -1,0 +1,315 @@
+{
+  "schema": "tao-reading-sources/1",
+  "paper": {
+    "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+    "markdown_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
+    "pdf_sha256": "57bb73fb883701080af9beae9872bea6fed070ccf6ca69501d5713c4f51e0b5f"
+  },
+  "video": {
+    "id": "uMrZxpr8gWE",
+    "creator": "Terence Tao",
+    "title": "Reading the negative answer to the invariant subspace problem",
+    "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE",
+    "published": "2026-12-06",
+    "duration_seconds": 3826,
+    "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+    "captions_sha256": "1792ce5317a8a8a890419430d200b6fedc5385e8dbc2a39a0856f7d4e689de57"
+  },
+  "provenance": "Original notes informed by Tao’s reading and checked against the pinned paper. Frames identify what is on screen at the sampled time. Some frames come from a later visit to the same passage. The notes paraphrase the explanation, with the paper as the source for mathematical statements.",
+  "verification": {
+    "upstream_ci": {
+      "status": "passed",
+      "url": "https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606"
+    },
+    "local_lean_build": "not_run",
+    "mathematical_review": "pending"
+  },
+  "passages": [
+    {
+      "phrase": "theorem-1.1",
+      "declaration": "IspMinimal.exists_no_invariant_subspace",
+      "paper_pages": [
+        1
+      ],
+      "paper_locator": "Theorem 1.1",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L31-L33",
+      "start_seconds": 41,
+      "end_seconds": 117,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=41s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/001_41.06s.jpg",
+        "seconds": 41.06,
+        "observation": "The opening view shows Claude and Anthropic on the title page, with Theorem 1.1 lower down."
+      },
+      "annex_annotation_id": "2621d8d8b82b4f8987c7a6662f0b4aab"
+    },
+    {
+      "phrase": "cyclic-block",
+      "declaration": "IspMinimal.IsBlock",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Section 2, cyclic block and (B)",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L41-L43",
+      "start_seconds": 185,
+      "end_seconds": 252,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=185s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/005_422.58s.jpg",
+        "seconds": 422.58,
+        "observation": "The block definition and range calculation are visible beside Tao’s red sketch of a finite block and its cyclic chain. The still is from his later return to this page."
+      },
+      "annex_annotation_id": "c5aa10bcff254f57ba24546d7012ffc3"
+    },
+    {
+      "phrase": "quadratic-ideal",
+      "declaration": "IspMinimal.I1",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Section 2, polynomial ideal",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L45-L45",
+      "start_seconds": 1678,
+      "end_seconds": 1810,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1678s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/030_2838.10s.jpg",
+        "seconds": 2838.1,
+        "observation": "The paper’s definition of the ideal and coefficient estimates appear next to a red handwritten polynomial beginning in degree two, during a later rereading."
+      },
+      "annex_annotation_id": "43db89dfea3642b3a51b5c01df9ca497"
+    },
+    {
+      "phrase": "multiplier-cancellation",
+      "declaration": "IspMinimal.exists_multipliers",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Lemma 3.1",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L52-L54",
+      "start_seconds": 2310,
+      "end_seconds": 2418,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2310s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/027_2528.98s.jpg",
+        "seconds": 2528.98,
+        "observation": "Lemma 3.1’s product and the start of the step proof are visible above Tao’s handwritten matrices for the two operators."
+      },
+      "annex_annotation_id": "44df6118a7054341991957eb609bf7a5"
+    },
+    {
+      "phrase": "finite-step",
+      "declaration": "IspMinimal.lemma2",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Lemma 3.2, statement",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L60-L68",
+      "start_seconds": 2124,
+      "end_seconds": 2159,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2124s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/024_2153.98s.jpg",
+        "seconds": 2153.98,
+        "observation": "Tao brackets the three parts of Lemma 3.2 together and marks the small perturbation, the Reach lower bound and the Split error."
+      },
+      "annex_annotation_id": "779b894bae3a451182962efcf818b7e2"
+    },
+    {
+      "phrase": "reach",
+      "declaration": "IspMinimal.qual_reach",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Lemma 3.2(b), Reach",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L65-L65",
+      "start_seconds": 2738,
+      "end_seconds": 2805,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2738s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/029_2788.50s.jpg",
+        "seconds": 2788.5,
+        "observation": "The visible passage is part (b) of the proof, immediately below the power identity for the new shift."
+      },
+      "annex_annotation_id": "36d70fac5fb7429c915f5cd340cf1a65"
+    },
+    {
+      "phrase": "split",
+      "declaration": "IspMinimal.split",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Lemma 3.2(c), Split",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L66-L66",
+      "start_seconds": 1540,
+      "end_seconds": 1646,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1540s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/017_1572.06s.jpg",
+        "seconds": 1572.06,
+        "observation": "Beside the Reach and Split statements, Tao draws a block-diagonal action with the interior slots set to zero."
+      },
+      "annex_annotation_id": "dd982e43483c4ea1872a543b9211276b"
+    },
+    {
+      "phrase": "typewriter-shift",
+      "declaration": "IspMinimal.exists_S",
+      "paper_pages": [
+        2,
+        3
+      ],
+      "paper_locator": "Lemma 3.2, construction of S",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L75-L75",
+      "start_seconds": 2588,
+      "end_seconds": 2681,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2588s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T133110-window-4d107f79",
+        "frame": "frames/003_2642.000s.jpg",
+        "seconds": 2642.0,
+        "observation": "Tao draws a handwritten grid of the mixed-basis vectors, with arrows across a row and back to the start of the next. The printed proof straddles pages 2 and 3."
+      },
+      "annex_annotation_id": "73f60451aa394754945284ce043d4e9d"
+    },
+    {
+      "phrase": "quadratic-selectors",
+      "declaration": "IspMinimal.split",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Lemma 3.2(c), endpoint selector",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L81-L83",
+      "start_seconds": 3514,
+      "end_seconds": 3577,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3514s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/039_3568.46s.jpg",
+        "seconds": 3568.46,
+        "observation": "The screen has switched from the marked paper to Kimi’s response. The displayed derivation identifies the quadratic factor in the Split construction."
+      },
+      "annex_annotation_id": "bdbb4abcfb7c4bdfb68b9dfe85f39d81"
+    },
+    {
+      "phrase": "choose-tolerance",
+      "declaration": "IspMinimal.Level.exists_next",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Section 4, choice of tolerance and equation (2)",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L88-L91",
+      "start_seconds": 2164,
+      "end_seconds": 2236,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2164s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T133529-window-26dc16df",
+        "frame": "frames/002_2218.000s.jpg",
+        "seconds": 2218.0,
+        "observation": "Tao returns to the construction and marks the order in which the old block determines the coefficient bound and the next tolerance is chosen."
+      },
+      "annex_annotation_id": "ea8ffd6fbac042489eb8e115152ceda8"
+    },
+    {
+      "phrase": "endpoint-embedding",
+      "declaration": "IspMinimal.Vminus_Vmap",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Section 4, endpoint maps and equation (3)",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L92-L93",
+      "start_seconds": 1176,
+      "end_seconds": 1306,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1176s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/014_1230.00s.jpg",
+        "seconds": 1230.0,
+        "observation": "Tao returns to the construction and underlines the two-copy isometric embedding beside his nested-space sketch and two arrows back to the smaller space."
+      },
+      "annex_annotation_id": "0aca9c66c46c48e385bbcee8832f114e"
+    },
+    {
+      "phrase": "polynomial-invariance",
+      "declaration": "IspMinimal.Tower.no_invariant_subspace",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "Section 5, opening contradiction",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L98-L100",
+      "start_seconds": 829,
+      "end_seconds": 934,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=829s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/008_829.50s.jpg",
+        "seconds": 829.5,
+        "observation": "Tao scrolls from the end of the construction to the start of the proof. The screen shows the unit-vector and orthogonality setup."
+      },
+      "annex_annotation_id": "bf1bc06d0b5740e0a5c027ee5953416b"
+    },
+    {
+      "phrase": "fibers",
+      "declaration": "IspMinimal.Tower.fibers",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "Section 5, Fibers",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L102-L102",
+      "start_seconds": 1319,
+      "end_seconds": 1525,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1319s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/020_1934.86s.jpg",
+        "seconds": 1934.86,
+        "observation": "The later marked proof shows a circled quantity in Fibers and Tao’s boxed orthogonality equation to its right."
+      },
+      "annex_annotation_id": "7bc99f37113b4cfba34dc8d235fd7e37"
+    },
+    {
+      "phrase": "splitting",
+      "declaration": "IspMinimal.Tower.splitting",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "Section 5, Splitting",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L104-L104",
+      "start_seconds": 1532,
+      "end_seconds": 1664,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1532s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/016_1378.26s.jpg",
+        "seconds": 1378.26,
+        "observation": "Splitting is visible between Fibers and Limit. The paper displays the two half-weighted endpoint pullbacks that the proof groups by sign."
+      },
+      "annex_annotation_id": "21bc024c858a4c9c89e88e19ddc964fb"
+    },
+    {
+      "phrase": "limit",
+      "declaration": "IspMinimal.Tower.limit_step",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "Section 5, Limit",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L106-L109",
+      "start_seconds": 1668,
+      "end_seconds": 1935,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1668s",
+      "visual": {
+        "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
+        "frame": "frames/020_1934.86s.jpg",
+        "seconds": 1934.86,
+        "observation": "Tao circles the finite-block real pairing and the real pairing at the limit, and annotates the intervening error terms."
+      },
+      "annex_annotation_id": "18d09a5d154a4f51bf9df9d6e31780f3"
+    }
+  ]
+}

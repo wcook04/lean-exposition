@@ -1,0 +1,133 @@
+{
+  "schema": "reader-context/1",
+  "edition": "short",
+  "paper_sha256": "bf762cd43e71082145b70a855cbcd487aa1faa26fabd9d6f08bb12431d802289",
+  "notes": [
+    {
+      "id": "lean-version-pins",
+      "from": "The development uses Lean 4.34.1",
+      "to": "Mathlib at commit `d13f23b7`.",
+      "title": "Pinned Lean environment",
+      "note": "The toolchain file fixes Lean 4.34.1, and the Lake manifest fixes the full Mathlib revision beginning with d13f23b7. These files identify the environment for Anthropic’s reported check. The pinned repository contains the precise declaration types and proof sources that the reading notes cite.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Lean toolchain pin",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/lean-toolchain"
+        },
+        {
+          "title": "Mathlib commit in the Lake manifest",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/lake-manifest.json#L4-L13"
+        }
+      ]
+    },
+    {
+      "id": "lean-upstream-checkers",
+      "from": "Besides Lean's own kernel, two external checkers",
+      "to": "accepted the export of the main theorems.",
+      "title": "What the checkers checked",
+      "note": "The paper reports export checks by con-leche and con-ron. The public CI log records a Lean build and a separate Comparator run against three named declarations, with nanoda accepting the exported solution. Those records establish checks of formal declarations at the pinned revision. Matching a declaration to the mathematical sentence in the manuscript is a separate reading task.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Paper’s verification account",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L111-L115"
+        },
+        {
+          "title": "Anthropic’s CI verification job",
+          "url": "https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606"
+        },
+        {
+          "title": "Comparator configuration",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/comparator.json"
+        },
+        {
+          "title": "Scope of checking in the project README",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/README.md#L13-L27"
+        }
+      ]
+    },
+    {
+      "id": "related-hyperinvariant",
+      "from": "On November 5, 2026, while working on this proof,",
+      "to": "the invariant subspaces of each block forming a chain.",
+      "title": "The hyperinvariant starting point",
+      "note": "The authors identify a construction discussed in Ying Xie’s survey as a source of the block idea. A hyperinvariant subspace must be preserved by every bounded operator that commutes with the given operator. The earlier construction concerns that condition. The counterexample here rules out proper nonzero closed subspaces invariant under the original operator itself.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Anthropic’s account of the inspiration",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L128-L129"
+        },
+        {
+          "title": "Ying Xie, §9.4.3",
+          "url": "https://arxiv.org/html/2610.17090v1#S9.SS4.SSS3"
+        },
+        {
+          "title": "OpenAI’s transitive commutant statement",
+          "url": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/ComparatorChallenges/BackwardIntertwiners.lean#L11-L27"
+        }
+      ]
+    },
+    {
+      "id": "related-commuting-projections",
+      "from": "Their construction separates the blocks with projections",
+      "to": "can still act almost independently on them.",
+      "title": "Why the blocks are coupled",
+      "note": "If a bounded projection $P$ commutes with $T$, then $T(Px)=P(Tx)$, so the closed range of $P$ is invariant under $T$. A projection onto a proper nonzero block would already supply the subspace the paper wants to exclude. The perturbations here couple the copies while still letting polynomial actions on the two endpoint copies be approximated separately.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Paper’s comparison of the constructions",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L128-L129"
+        },
+        {
+          "title": "Ying Xie, §9.4.3",
+          "url": "https://arxiv.org/html/2610.17090v1#S9.SS4.SSS3"
+        }
+      ]
+    },
+    {
+      "id": "related-2023-claims",
+      "from": "In 2023, two preprints by Enflo",
+      "to": "the opposite conclusion to Theorem [1.1](#thm:main).",
+      "title": "Earlier claims of existence",
+      "note": "Per Enflo’s May 2023 preprint and Charles Neville’s July 2023 preprint each announced that bounded operators on the Hilbert spaces they consider have a nontrivial closed invariant subspace. Their statements explain the direction of the contrast in this paragraph. The cited preprints are historical context for the question addressed here.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Per Enflo’s original preprint",
+          "url": "https://arxiv.org/abs/2305.15442v1"
+        },
+        {
+          "title": "Charles Neville’s original preprint",
+          "url": "https://arxiv.org/abs/2307.08176v1"
+        }
+      ]
+    },
+    {
+      "id": "proof-and-reading-credit",
+      "from": "This proof was produced on 14 November 2026",
+      "to": "worked with Claude to improve the presentation.",
+      "title": "Proof and reading credit",
+      "note": "The paper credits an internal Claude research model with producing the proof on 14 November 2026 and describes Anthropic researchers’ confirmation and presentation work. Tao’s December video is a separate account of how he read the paper. The Library’s passage notes are its own commentary, including the examples inspired by Tao’s reading.",
+      "topic": "statement",
+      "role": "explanation",
+      "sources": [
+        {
+          "title": "Paper’s AI usage statement",
+          "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L133-L134"
+        },
+        {
+          "title": "Terence Tao’s actual reading",
+          "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "library-instance/1",
+  "id": "isp-hilbert-spaces",
+  "title": "A counterexample to the invariant subspace problem on ℓ²",
+  "short_title": "The invariant subspace counterexample",
+  "authors": [
+    "Claude (Anthropic)"
+  ],
+  "venue": "Research preprint, December 2026",
+  "credit_lines": [
+    "Paper and Lean by Claude (Anthropic). Anthropic researchers report that they read and confirmed the argument and helped improve the presentation.",
+    "The reading notes draw on Terence Tao’s live walkthrough, Reading the negative answer to the invariant subspace problem. The Library drafted the notes with AI and checked their source passages and video anchors."
+  ],
+  "licence": "Apache-2.0 for the paper and Lean. Copyright 2026 Anthropic, PBC. See the upstream LICENSE and NOTICE.",
+  "companion_credit": "Live reading and explanatory approach by Terence Tao.",
+  "review": "The Library’s passage links and notes are an AI-assisted draft awaiting mathematical review.",
+  "source": {
+    "upstream": {
+      "repository": "https://github.com/anthropics/formal-math",
+      "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "paper": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf"
+    },
+    "lean_scope": "Anthropic’s CI passed Lean, Comparator and nanoda on the pinned revision. This reader indexes the pinned files. Local Lean compilation and paper-to-Lean mathematical review are pending."
+  },
+  "documents": [
+    {
+      "id": "paper",
+      "slot": "short",
+      "slug": "",
+      "title": "A counterexample to the invariant subspace problem on ℓ²",
+      "noun": "paper",
+      "main": true,
+      "pdf": {
+        "file": "paper.pdf",
+        "sha256": "57bb73fb883701080af9beae9872bea6fed070ccf6ca69501d5713c4f51e0b5f",
+        "bytes": 411332,
+        "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf"
+      }
+    },
+    {
+      "id": "external:tao-walkthrough",
+      "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE",
+      "slug": "",
+      "title": "Terence Tao’s live reading",
+      "noun": "video"
+    }
+  ],
+  "families": [
+    {
+      "id": "setup",
+      "name": "Statement and finite blocks"
+    },
+    {
+      "id": "construction",
+      "name": "Construction and proof"
+    }
+  ],
+  "topics": [
+    {
+      "id": "statement",
+      "name": "The counterexample",
+      "family": "setup"
+    },
+    {
+      "id": "blocks",
+      "name": "The finite shift and its slots",
+      "family": "setup"
+    },
+    {
+      "id": "tower",
+      "name": "Nesting the finite blocks",
+      "family": "construction"
+    },
+    {
+      "id": "argument",
+      "name": "The invariant-subspace contradiction",
+      "family": "construction"
+    }
+  ],
+  "topic_order": [
+    "statement",
+    "blocks",
+    "tower",
+    "argument"
+  ],
+  "goal": "isp-hilbert-spaces.theorem-1.1",
+  "main_lean": "IspMinimal.exists_no_invariant_subspace",
+  "about": [
+    {
+      "heading": "Read alongside the paper",
+      "paragraphs": [
+        "Tao starts with the contradiction and goes back to the finite construction when a detail of the proof needs it. The guide follows that reading order and adds worked notes on the algebra and the formal proof."
+      ],
+      "links": [
+        {
+          "label": "Terence Tao’s live reading",
+          "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"
+        },
+        {
+          "label": "Terence Tao’s finitary formulation",
+          "href": "https://terrytao.wordpress.com/2010/06/29/finitary-consequences-of-the-invariant-subspace-problem/"
+        },
+        {
+          "label": "Cătălin Badea’s detailed account of the construction",
+          "href": "https://hexagonmath.org/2612.00458v1"
+        }
+      ]
+    }
+  ]
+}

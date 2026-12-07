@@ -1,0 +1,1555 @@
+{
+  "schema_version": "1.2",
+  "id": "isp-hilbert-spaces",
+  "title": "The invariant subspace problem on ℓ²",
+  "selected_goals": [
+    "isp-hilbert-spaces.theorem-1.1"
+  ],
+  "sources": [
+    {
+      "id": "paper:tex",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "68309d3639d304c17cf2cd2f089fad299250f39ec47640c0ddeaa39bf6c626c1",
+      "path": "upstream/paper.tex"
+    },
+    {
+      "id": "paper:pdf",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "57bb73fb883701080af9beae9872bea6fed070ccf6ca69501d5713c4f51e0b5f",
+      "path": "papers/short/paper.pdf"
+    },
+    {
+      "id": "upstream:license",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/LICENSE",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "path": "upstream/LICENSE"
+    },
+    {
+      "id": "upstream:notice",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/NOTICE",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "331d6c7101387041162f4860054790e32d8968c679fbedaaa4e7f655debd68ad",
+      "path": "upstream/NOTICE"
+    },
+    {
+      "id": "upstream:readme",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/README.md",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "reference_only",
+      "sha256": "1a16b9dbc77494ffd82272ee3e8b3e42f162a0c86c074621e099fbd103b9cbbd"
+    },
+    {
+      "id": "upstream:deviations",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/DEVIATIONS.md",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "reference_only",
+      "sha256": "0f3e569a794b9c6c07934d9a58c06b04d78c3181ae728afc7fb80446bd601ac4"
+    },
+    {
+      "id": "upstream:comparator",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/comparator.json",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "reference_only",
+      "sha256": "369d377bfb592c68c87fdddfa9c09d0da902618c3b048446528774f578ced62b"
+    },
+    {
+      "id": "upstream:toolchain",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/lean-toolchain",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "reference_only",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    {
+      "id": "upstream:lake-manifest",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/lake-manifest.json",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "reference_only",
+      "sha256": "9cffea8c003e66317e360bd26f2ed0dda226720079bac20469fb4be3255031aa"
+    },
+    {
+      "id": "upstream:ci",
+      "kind": "repository",
+      "url": "https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "NOASSERTION",
+      "redistribution": "reference_only"
+    },
+    {
+      "id": "lean:Solution.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "b8e734951c9376337f3f45f4f8915156eaaa0abd9423c7206e52a2574f367674",
+      "path": "upstream/lean/Solution.lean"
+    },
+    {
+      "id": "lean:Statement.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "d605c443484b76988378ffee38e144337673365b63bb1a11206dc29880e6bb11",
+      "path": "upstream/lean/Statement.lean"
+    },
+    {
+      "id": "lean:Minimal/Main.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "0778f5ff33de41d7c912e32d749d4b3d3caf87695559928d0c4864d25d4e655d",
+      "path": "upstream/lean/Minimal/Main.lean"
+    },
+    {
+      "id": "lean:Minimal/Blocks.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "4718d5731c226d5806a270ff4144b1a9ebe526d0b2de45061c8592484444d317",
+      "path": "upstream/lean/Minimal/Blocks.lean"
+    },
+    {
+      "id": "lean:Minimal/Lemma1.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "df7ee47daff1a10e6be8b50ec28f06133a464c01ac7097805134e744574034e6",
+      "path": "upstream/lean/Minimal/Lemma1.lean"
+    },
+    {
+      "id": "lean:Minimal/Lemma2.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "505429681056cff84a10e46f0d1c32a1accdcfead535aa8e25c19aa8c0badf20",
+      "path": "upstream/lean/Minimal/Lemma2.lean"
+    },
+    {
+      "id": "lean:Minimal/Lemma2Reach.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "580c5465b2119d84ed516d9ef01ba95f03702dd357487caf2600f8fbec6da701",
+      "path": "upstream/lean/Minimal/Lemma2Reach.lean"
+    },
+    {
+      "id": "lean:Minimal/Lemma2Split.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "a275b5ce0375ab9aaa823bdf7c69586a3d856381dccc964c356d4dea8ba2001c",
+      "path": "upstream/lean/Minimal/Lemma2Split.lean"
+    },
+    {
+      "id": "lean:Minimal/Lemma2Setup.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "d02925390df4c260f14a912a5a9d8fd309fef71049fcd00cb0895c35e0c8bbba",
+      "path": "upstream/lean/Minimal/Lemma2Setup.lean"
+    },
+    {
+      "id": "lean:Minimal/Construction.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "8f7e024f2d14828fcdc47376ddd6cf3c64888f4f4b8c3e6e7783b13b9556811e",
+      "path": "upstream/lean/Minimal/Construction.lean"
+    },
+    {
+      "id": "lean:Minimal/Limit.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "9bd815b04d3e49fd33393657f34992c2ce0f746cc51189437646ba485ee12004",
+      "path": "upstream/lean/Minimal/Limit.lean"
+    },
+    {
+      "id": "lean:Minimal/Tower.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "4f319a3d7d1c7b02cbd1a97f6f4205a98e07838938ea15b05be18e55defb4600",
+      "path": "upstream/lean/Minimal/Tower.lean"
+    },
+    {
+      "id": "lean:Minimal/Slots.lean",
+      "kind": "file",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean",
+      "revision": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "license": "Apache-2.0",
+      "redistribution": "vendored",
+      "sha256": "d51c5a64c27a928af443dbe4b0b999bf70436046f70275e1f08ebbc22a117a33",
+      "path": "upstream/lean/Minimal/Slots.lean"
+    }
+  ],
+  "citations": [
+    {
+      "id": "cite.isp-hilbert-spaces.upstream-ci",
+      "title": "Anthropic’s upstream Lean and Comparator check",
+      "url": "https://github.com/anthropics/formal-math/actions/runs/46938503872/job/143666838606",
+      "source_id": "upstream:ci",
+      "locator": "GitHub Actions run 46938503872, verify (isp-hilbert-spaces), job 143666838606"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.limit-deviation",
+      "title": "How the Lean limit differs from the paper’s construction",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/DEVIATIONS.md#L75-L85",
+      "source_id": "upstream:deviations",
+      "locator": "DEVIATIONS.md, lines 75–85"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.verification-scope",
+      "title": "Scope of Anthropic’s Lean verification",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/README.md#L13-L27",
+      "source_id": "upstream:readme",
+      "locator": "README.md, lines 13–27"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.paper",
+      "title": "A counterexample to the invariant subspace problem on ℓ²",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf",
+      "source_id": "paper:pdf",
+      "locator": "Claude (Anthropic), December 2026, Theorem 1.1"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.theorem-1.1",
+      "title": "Theorem 1.1",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L31-L36",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 31–36"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.lemma-3.1",
+      "title": "Lemma 3.1 (Multipliers)",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L52-L54",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 52–54"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.lemma-3.2",
+      "title": "Lemma 3.2 (Step)",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L60-L68",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 60–68"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.construction",
+      "title": "Build the sequence of blocks",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L86-L93",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 86–93"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.limit-operator",
+      "title": "Construct the limit operator",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L94-L95",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 94–95"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.fibers",
+      "title": "Fibers",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L100-L102",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 100–102"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.splitting",
+      "title": "Splitting",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L104",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, line 104"
+    },
+    {
+      "id": "cite.isp-hilbert-spaces.limit",
+      "title": "Contradiction at the limit",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L100-L108",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 100–108"
+    },
+    {
+      "id": "cite.lean.Solution.onL2",
+      "title": "Solution.onL2",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L17-L19",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 17–19"
+    },
+    {
+      "id": "cite.lean.Solution.not_ISP",
+      "title": "Solution.not_ISP",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L21-L29",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 21–29"
+    },
+    {
+      "id": "cite.lean.Solution.hilbert_space_form",
+      "title": "Solution.hilbert_space_form",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L31-L33",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 31–33"
+    },
+    {
+      "id": "cite.lean.Statement.OnL2",
+      "title": "Statement.OnL2",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L16-L22",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 16–22"
+    },
+    {
+      "id": "cite.lean.Statement.ISP",
+      "title": "Statement.ISP",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L24-L29",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 24–29"
+    },
+    {
+      "id": "cite.lean.Statement.HilbertSpaceForm",
+      "title": "Statement.HilbertSpaceForm",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L31-L36",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 31–36"
+    },
+    {
+      "id": "cite.lean.IspMinimal.exists_no_invariant_subspace",
+      "title": "IspMinimal.exists_no_invariant_subspace",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L29-L35",
+      "source_id": "lean:Minimal/Main.lean",
+      "locator": "Minimal/Main.lean, lines 29–35"
+    },
+    {
+      "id": "cite.lean.IspMinimal.theorem",
+      "title": "IspMinimal.theorem",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L68-L76",
+      "source_id": "lean:Minimal/Main.lean",
+      "locator": "Minimal/Main.lean, lines 68–76"
+    },
+    {
+      "id": "cite.lean.IspMinimal.IsBlock",
+      "title": "IspMinimal.IsBlock",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L39-L44",
+      "source_id": "lean:Minimal/Blocks.lean",
+      "locator": "Minimal/Blocks.lean, lines 39–44"
+    },
+    {
+      "id": "cite.lean.IspMinimal.I1",
+      "title": "IspMinimal.I1",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Blocks.lean#L46-L51",
+      "source_id": "lean:Minimal/Blocks.lean",
+      "locator": "Minimal/Blocks.lean, lines 46–51"
+    },
+    {
+      "id": "cite.lean.IspMinimal.exists_multipliers",
+      "title": "IspMinimal.exists_multipliers",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma1.lean#L296-L300",
+      "source_id": "lean:Minimal/Lemma1.lean",
+      "locator": "Minimal/Lemma1.lean, lines 296–300"
+    },
+    {
+      "id": "cite.lean.IspMinimal.lemma2",
+      "title": "IspMinimal.lemma2",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L44-L57",
+      "source_id": "lean:Minimal/Lemma2.lean",
+      "locator": "Minimal/Lemma2.lean, lines 44–57"
+    },
+    {
+      "id": "cite.lean.IspMinimal.qual_reach",
+      "title": "IspMinimal.qual_reach",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Reach.lean#L41-L45",
+      "source_id": "lean:Minimal/Lemma2Reach.lean",
+      "locator": "Minimal/Lemma2Reach.lean, lines 41–45"
+    },
+    {
+      "id": "cite.lean.IspMinimal.split",
+      "title": "IspMinimal.split",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Split.lean#L305-L317",
+      "source_id": "lean:Minimal/Lemma2Split.lean",
+      "locator": "Minimal/Lemma2Split.lean, lines 305–317"
+    },
+    {
+      "id": "cite.lean.IspMinimal.exists_S",
+      "title": "IspMinimal.exists_S",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2Setup.lean#L424-L430",
+      "source_id": "lean:Minimal/Lemma2Setup.lean",
+      "locator": "Minimal/Lemma2Setup.lean, lines 424–430"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Level.exists_next",
+      "title": "IspMinimal.Level.exists_next",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L99-L115",
+      "source_id": "lean:Minimal/Construction.lean",
+      "locator": "Minimal/Construction.lean, lines 99–115"
+    },
+    {
+      "id": "cite.lean.IspMinimal.tower",
+      "title": "IspMinimal.tower",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Construction.lean#L187-L214",
+      "source_id": "lean:Minimal/Construction.lean",
+      "locator": "Minimal/Construction.lean, lines 187–214"
+    },
+    {
+      "id": "cite.lean.IspMinimal.exists_embed",
+      "title": "IspMinimal.exists_embed",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L124-L131",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 124–131"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.fibers",
+      "title": "IspMinimal.Tower.fibers",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L407-L416",
+      "source_id": "lean:Minimal/Tower.lean",
+      "locator": "Minimal/Tower.lean, lines 407–416"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.splitting",
+      "title": "IspMinimal.Tower.splitting",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Tower.lean#L372-L376",
+      "source_id": "lean:Minimal/Tower.lean",
+      "locator": "Minimal/Tower.lean, lines 372–376"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.exists_limit_op",
+      "title": "IspMinimal.Tower.exists_limit_op",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L270-L272",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 270–272"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.exists_limit",
+      "title": "IspMinimal.Tower.exists_limit",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L391-L394",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 391–394"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.limit_step",
+      "title": "IspMinimal.Tower.limit_step",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L449-L456",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 449–456"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Tower.no_invariant_subspace",
+      "title": "IspMinimal.Tower.no_invariant_subspace",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L568-L596",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 568–596"
+    },
+    {
+      "id": "cite.lean.IspMinimal.Vminus_Vmap",
+      "title": "IspMinimal.Vminus_Vmap",
+      "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Slots.lean#L278-L280",
+      "source_id": "lean:Minimal/Slots.lean",
+      "locator": "Minimal/Slots.lean, lines 278–280"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "isp-hilbert-spaces.theorem-1.1",
+      "kind": "goal",
+      "label": "Theorem 1.1",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 31–36",
+      "statement": "There exists a bounded complex-linear operator T on ℓ²(ℕ, ℂ) whose only closed T-invariant subspaces are {0} and ℓ²(ℕ, ℂ).",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build",
+        "isp-hilbert-spaces.local-comparator",
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.theorem-1.1",
+        "cite.isp-hilbert-spaces.paper",
+        "cite.isp-hilbert-spaces.upstream-ci",
+        "cite.isp-hilbert-spaces.verification-scope"
+      ],
+      "boundary": "Theorem 1.1 and the exposed Lean statements assert existence of a bounded operator. The construction also gives a contraction. The upstream Lean check applies to the formal declarations. The correspondence to the manuscript is recorded from the text."
+    },
+    {
+      "id": "isp-hilbert-spaces.lemma-3.1",
+      "kind": "claim",
+      "label": "Lemma 3.1 (Multipliers)",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 52–54",
+      "statement": "For each integer d ≥ 1 and 0 < τ ≤ 1 there are D ≥ 2d + 1 complex multipliers with first −1, last 1, all interior moduli at most τ, and product ∏ⱼ(1 − uⱼz) congruent to 1 modulo zᵈ.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.lemma-3.1"
+      ],
+      "boundary": "The Lean declaration uses q for the paper’s d and d + 1 for its D. It allows q = 0 and any positive radius, and states the congruence as divisibility of the product minus 1."
+    },
+    {
+      "id": "isp-hilbert-spaces.lemma-3.2",
+      "kind": "claim",
+      "label": "Lemma 3.2 (Step)",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 60–68",
+      "statement": "Given a d-dimensional block (K,t) and τ > 0 with ‖t‖ + τ ≤ 1, there are D ≥ 3, a block (Kᴰ,S) and μ > 0. The contraction S lies within τ of the repeated block t ⊗ 1. In Reach, a contraction in S²ℂ[S] gives a real matrix coefficient at least μ for any pair of vectors of norm at most 2 satisfying the two boundary lower bounds of 1/2. In Split, any two contractions from t²ℂ[t] placed in the first and last slots are approximated to 24L(t)τ by a contraction in S²ℂ[S].",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.lemma-3.2"
+      ],
+      "boundary": "Lean gives all three clauses in one declaration. It also records the new block size and uses a coefficient bound Lconst t."
+    },
+    {
+      "id": "isp-hilbert-spaces.construction",
+      "kind": "claim",
+      "label": "Build the sequence of blocks",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 86–93",
+      "statement": "Starting from K₀ = ℂ and T₀ = 0, apply the step recursively with perturbations small enough that the tail sum of the splitting errors beyond stage n is at most μₙ/4. Embed each stage into the next by placing a vector equally in the first and last slots.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.construction"
+      ],
+      "boundary": "In Lean, the concrete construction supplies the fields of an abstract Tower. The tower record carries the quantitative reach and splitting estimates used later."
+    },
+    {
+      "id": "isp-hilbert-spaces.limit-operator",
+      "kind": "claim",
+      "label": "Construct the limit operator",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 94–95",
+      "statement": "The paper identifies the completion of the increasing union with ℓ². The compatible extensions T̂ₙ converge in operator norm to a contraction T, with ‖T − T̂ₙ‖ ≤ 2τₙ₊₁.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.limit-operator",
+        "cite.isp-hilbert-spaces.limit-deviation"
+      ],
+      "boundary": "Lean builds compatible embeddings into ℓ² from nested orthonormal bases and takes the strong limit of zero extensions. It proves a contraction bound and estimates on embedded finite stages sufficient for the argument."
+    },
+    {
+      "id": "isp-hilbert-spaces.fibers",
+      "kind": "claim",
+      "label": "Fibers",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 100–102",
+      "statement": "For the projected pair used in the contradiction, use the boundary maps and Reach at stage n to choose contractions Aₛ in Tₙ²ℂ[Tₙ]. Their averaged operator C on the later stage has real matrix coefficient at least μₙ/2.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.fibers"
+      ],
+      "boundary": "Lean gives the same averaged bound under the finite-stage closeness hypotheses, using a pointwise inequality and summing it."
+    },
+    {
+      "id": "isp-hilbert-spaces.splitting",
+      "kind": "claim",
+      "label": "Splitting",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, line 104",
+      "statement": "For any family from the unit ball of Tₙ²ℂ[Tₙ], assemble its averaged operator C using the boundary maps. Repeated application of Split gives a contraction A in T_N²ℂ[T_N] on stage N, within the accumulated splitting error of C.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.splitting"
+      ],
+      "boundary": "Lean represents the boundary operator recursively as Cop and controls the same accumulated error with rho."
+    },
+    {
+      "id": "isp-hilbert-spaces.limit",
+      "kind": "claim",
+      "label": "Contradiction at the limit",
+      "status": "unverified",
+      "source_id": "paper:tex",
+      "locator": "paper.tex, lines 100–108",
+      "statement": "A proper nonzero closed invariant subspace would give orthogonal unit vectors ξ and ζ with ⟨q(T)ξ, ζ⟩ = 0 for every polynomial q. Fibers and Splitting give a finite-stage operator whose matrix coefficient stays positive after the polynomial is evaluated at T, contradicting the vanishing.",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.limit",
+        "cite.isp-hilbert-spaces.limit-deviation"
+      ],
+      "boundary": "The paper uses a norm estimate on the compatible extensions. Lean uses finite-stage polynomial estimates and a global norm bound. Its error in the last estimate is 2δ_N where the paper has δ_N."
+    },
+    {
+      "id": "lean.propext",
+      "kind": "assumption",
+      "label": "propext",
+      "status": "axiom",
+      "declaration": "propext",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.upstream-ci"
+      ],
+      "boundary": "The upstream build prints this axiom for IspMinimal.exists_no_invariant_subspace and IspMinimal.theorem."
+    },
+    {
+      "id": "lean.Classical.choice",
+      "kind": "assumption",
+      "label": "Classical.choice",
+      "status": "axiom",
+      "declaration": "Classical.choice",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.upstream-ci"
+      ],
+      "boundary": "The upstream build prints this axiom for IspMinimal.exists_no_invariant_subspace and IspMinimal.theorem."
+    },
+    {
+      "id": "lean.Quot.sound",
+      "kind": "assumption",
+      "label": "Quot.sound",
+      "status": "axiom",
+      "declaration": "Quot.sound",
+      "assumption_ids": [],
+      "evidence_ids": [],
+      "citation_ids": [
+        "cite.isp-hilbert-spaces.upstream-ci"
+      ],
+      "boundary": "The upstream build prints this axiom for IspMinimal.exists_no_invariant_subspace and IspMinimal.theorem."
+    },
+    {
+      "id": "lean.Solution.onL2",
+      "kind": "declaration",
+      "label": "Solution.onL2",
+      "status": "unverified",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 17–19",
+      "declaration": "Solution.onL2",
+      "statement": "Proves Statement.OnL2 by invoking IspMinimal.exists_no_invariant_subspace.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction",
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build",
+        "isp-hilbert-spaces.local-comparator"
+      ],
+      "citation_ids": [
+        "cite.lean.Solution.onL2"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.Solution.not_ISP",
+      "kind": "declaration",
+      "label": "Solution.not_ISP",
+      "status": "unverified",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 21–29",
+      "declaration": "Solution.not_ISP",
+      "statement": "Refutes Statement.ISP by applying it to the counterexample on ℓ² and ruling out both permitted invariant subspaces.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction",
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build",
+        "isp-hilbert-spaces.local-comparator"
+      ],
+      "citation_ids": [
+        "cite.lean.Solution.not_ISP"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.Solution.hilbert_space_form",
+      "kind": "declaration",
+      "label": "Solution.hilbert_space_form",
+      "status": "unverified",
+      "source_id": "lean:Solution.lean",
+      "locator": "Solution.lean, lines 31–33",
+      "declaration": "Solution.hilbert_space_form",
+      "statement": "Proves Statement.HilbertSpaceForm using the existential formulation in Minimal.Main.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction",
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build",
+        "isp-hilbert-spaces.local-comparator"
+      ],
+      "citation_ids": [
+        "cite.lean.Solution.hilbert_space_form"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.Statement.OnL2",
+      "kind": "declaration",
+      "label": "Statement.OnL2",
+      "status": "unverified",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 16–22",
+      "declaration": "Statement.OnL2",
+      "statement": "A bounded linear operator on the Hilbert space of complex square-summable sequences exists such that every closed invariant submodule is bottom or top.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.Statement.OnL2"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.Statement.ISP",
+      "kind": "declaration",
+      "label": "Statement.ISP",
+      "status": "unverified",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 24–29",
+      "declaration": "Statement.ISP",
+      "statement": "Every bounded linear operator on every separable infinite-dimensional complex Hilbert space has a proper nonzero closed invariant submodule.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.Statement.ISP"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.Statement.HilbertSpaceForm",
+      "kind": "declaration",
+      "label": "Statement.HilbertSpaceForm",
+      "status": "unverified",
+      "source_id": "lean:Statement.lean",
+      "locator": "Statement.lean, lines 31–36",
+      "declaration": "Statement.HilbertSpaceForm",
+      "statement": "Some separable infinite-dimensional complex Hilbert space admits a bounded linear operator whose only closed invariant submodules are bottom and top.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.Statement.HilbertSpaceForm"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.exists_no_invariant_subspace",
+      "kind": "declaration",
+      "label": "IspMinimal.exists_no_invariant_subspace",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Main.lean",
+      "locator": "Minimal/Main.lean, lines 29–35",
+      "declaration": "IspMinimal.exists_no_invariant_subspace",
+      "statement": "There exists a bounded linear operator on ℓ²(ℕ, ℂ) for which every closed invariant complex submodule is bottom or top.",
+      "assumption_ids": [
+        "lean.propext",
+        "lean.Classical.choice",
+        "lean.Quot.sound"
+      ],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction",
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.exists_no_invariant_subspace"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.theorem",
+      "kind": "declaration",
+      "label": "IspMinimal.theorem",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Main.lean",
+      "locator": "Minimal/Main.lean, lines 68–76",
+      "declaration": "IspMinimal.theorem",
+      "statement": "Some separable infinite-dimensional complex Hilbert space admits a bounded linear operator with only the two trivial closed invariant submodules. Its witness space is ℓ².",
+      "assumption_ids": [
+        "lean.propext",
+        "lean.Classical.choice",
+        "lean.Quot.sound"
+      ],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction",
+        "isp-hilbert-spaces.upstream-ci",
+        "isp-hilbert-spaces.local-build"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.theorem"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.IsBlock",
+      "kind": "declaration",
+      "label": "IspMinimal.IsBlock",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Blocks.lean",
+      "locator": "Minimal/Blocks.lean, lines 39–44",
+      "declaration": "IspMinimal.IsBlock",
+      "statement": "The operator has a cyclic vector whose polynomial annihilator ideal is generated by Xᵈ.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.IsBlock"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.I1",
+      "kind": "declaration",
+      "label": "IspMinimal.I1",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Blocks.lean",
+      "locator": "Minimal/Blocks.lean, lines 46–51",
+      "declaration": "IspMinimal.I1",
+      "statement": "The unit ball of the operators obtained by evaluating polynomials divisible by X² at t.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.I1"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.exists_multipliers",
+      "kind": "declaration",
+      "label": "IspMinimal.exists_multipliers",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Lemma1.lean",
+      "locator": "Minimal/Lemma1.lean, lines 296–300",
+      "declaration": "IspMinimal.exists_multipliers",
+      "statement": "For q ∈ ℕ and r > 0, there are d with d ≥ 2q and d ≥ 1, and d + 1 multipliers with endpoints −1 and 1, interior moduli at most r, and product minus 1 divisible by Xᵠ.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.exists_multipliers"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.lemma2",
+      "kind": "declaration",
+      "label": "IspMinimal.lemma2",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Lemma2.lean",
+      "locator": "Minimal/Lemma2.lean, lines 44–57",
+      "declaration": "IspMinimal.lemma2",
+      "statement": "For a finite-dimensional complex block of size q ≥ 1 and τ > 0 with ‖t‖ + τ ≤ 1, returns the larger block, its positive Reach constant, the perturbation and contraction bounds, quantitative Reach, and Split with error 24 Lconst(t) τ.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.lemma2"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.qual_reach",
+      "kind": "declaration",
+      "label": "IspMinimal.qual_reach",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Lemma2Reach.lean",
+      "locator": "Minimal/Lemma2Reach.lean, lines 41–45",
+      "declaration": "IspMinimal.qual_reach",
+      "statement": "For the constructed block and its power identity, vectors with the first and last slot hypotheses admit some A in S²ℂ[S] with a nonzero matrix coefficient. This is the qualitative ingredient of Reach before the compactness step.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.qual_reach"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.split",
+      "kind": "declaration",
+      "label": "IspMinimal.split",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Lemma2Split.lean",
+      "locator": "Minimal/Lemma2Split.lean, lines 305–317",
+      "declaration": "IspMinimal.split",
+      "statement": "With the weight and perturbation bounds, the power identity for S and a coefficient bound L, approximates any two contractions in the first and last slots by a contraction in S²ℂ[S] within 24Lτ.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.split"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.exists_S",
+      "kind": "declaration",
+      "label": "IspMinimal.exists_S",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Lemma2Setup.lean",
+      "locator": "Minimal/Lemma2Setup.lean, lines 424–430",
+      "declaration": "IspMinimal.exists_S",
+      "statement": "Given the multiplier congruence and a nonzero shift weight, produces a perturbation direction R such that each nonzero ε gives a block S = lift(T) + εR with the power identity Sᵠ = εy.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.exists_S"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Level.exists_next",
+      "kind": "declaration",
+      "label": "IspMinimal.Level.exists_next",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Construction.lean",
+      "locator": "Minimal/Construction.lean, lines 99–115",
+      "declaration": "IspMinimal.Level.exists_next",
+      "statement": "For a level and stage index, produces a next level and a Link using the finite-dimensional step and a choice of τ satisfying the error budget.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Level.exists_next"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.tower",
+      "kind": "declaration",
+      "label": "IspMinimal.tower",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Construction.lean",
+      "locator": "Minimal/Construction.lean, lines 187–214",
+      "declaration": "IspMinimal.tower",
+      "statement": "Assembles the concrete stage sequence and its links into the Tower interface.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.tower"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.exists_embed",
+      "kind": "declaration",
+      "label": "IspMinimal.exists_embed",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 124–131",
+      "declaration": "IspMinimal.exists_embed",
+      "statement": "A nested system of finite-dimensional complex Hilbert spaces with strict dimension growth admits compatible isometric embeddings into ℓ² with dense union.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.exists_embed"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.fibers",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.fibers",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Tower.lean",
+      "locator": "Minimal/Tower.lean, lines 407–416",
+      "declaration": "IspMinimal.Tower.fibers",
+      "statement": "For unit-scale projected vectors within the specified 1/8 bounds, gives a family of contractions whose averaged real matrix coefficient is at least μ/2.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.fibers"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.splitting",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.splitting",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Tower.lean",
+      "locator": "Minimal/Tower.lean, lines 372–376",
+      "declaration": "IspMinimal.Tower.splitting",
+      "statement": "Approximates the recursively assembled boundary operator by a polynomial contraction at the later stage within the sum of splitting errors.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.splitting"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.exists_limit_op",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.exists_limit_op",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 270–272",
+      "declaration": "IspMinimal.Tower.exists_limit_op",
+      "statement": "For a tower embedded compatibly and densely in a complete Hilbert space, gives a contraction T with the approximation bound on vectors in each embedded stage.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.exists_limit_op"
+      ],
+      "boundary": "Its proof takes a strong limit of zero extensions. The statement records pointwise bounds on finite stages."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.exists_limit",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.exists_limit",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 391–394",
+      "declaration": "IspMinimal.Tower.exists_limit",
+      "statement": "Uses the limit operator’s finite-stage estimate to obtain a contraction satisfying the polynomial estimates in Tower.IsLimit.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.exists_limit"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.limit_step",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.limit_step",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 449–456",
+      "declaration": "IspMinimal.Tower.limit_step",
+      "statement": "If all polynomial matrix coefficients vanish for the two unit vectors, then μ/4 is bounded by twice the sum of their later-stage projection errors.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.limit_step"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Tower.no_invariant_subspace",
+      "kind": "declaration",
+      "label": "IspMinimal.Tower.no_invariant_subspace",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Limit.lean",
+      "locator": "Minimal/Limit.lean, lines 568–596",
+      "declaration": "IspMinimal.Tower.no_invariant_subspace",
+      "statement": "For a limit operator satisfying Tower.IsLimit, any closed invariant complex submodule is bottom or top. A nontrivial submodule would force polynomial matrix coefficient vanishing, which contradicts the limit estimate.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Tower.no_invariant_subspace"
+      ],
+      "boundary": "Read from pinned source. This edition has no local build or extraction receipt."
+    },
+    {
+      "id": "lean.IspMinimal.Vminus_Vmap",
+      "kind": "declaration",
+      "label": "IspMinimal.Vminus_Vmap",
+      "status": "unverified",
+      "source_id": "lean:Minimal/Slots.lean",
+      "locator": "Minimal/Slots.lean, lines 278–280",
+      "declaration": "IspMinimal.Vminus_Vmap",
+      "statement": "With distinct first and last slots, the first boundary map sends an embedded vector back to its original value.",
+      "assumption_ids": [],
+      "evidence_ids": [
+        "isp-hilbert-spaces.local-extraction"
+      ],
+      "citation_ids": [
+        "cite.lean.IspMinimal.Vminus_Vmap"
+      ],
+      "boundary": "This is the first boundary identity in equation (3) of the paper."
+    }
+  ],
+  "edges": [
+    {
+      "from": "isp-hilbert-spaces.theorem-1.1",
+      "to": "lean.IspMinimal.exists_no_invariant_subspace",
+      "kind": "formalizes",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.theorem-1.1",
+      "to": "lean.Solution.onL2",
+      "kind": "formalizes",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.lemma-3.1",
+      "to": "lean.IspMinimal.exists_multipliers",
+      "kind": "formalizes",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.lemma-3.2",
+      "to": "lean.IspMinimal.lemma2",
+      "kind": "formalizes",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.theorem-1.1",
+      "to": "isp-hilbert-spaces.limit",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit",
+      "to": "isp-hilbert-spaces.fibers",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit",
+      "to": "isp-hilbert-spaces.splitting",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit",
+      "to": "isp-hilbert-spaces.limit-operator",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.fibers",
+      "to": "isp-hilbert-spaces.lemma-3.2",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.fibers",
+      "to": "isp-hilbert-spaces.construction",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.splitting",
+      "to": "isp-hilbert-spaces.lemma-3.2",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.splitting",
+      "to": "isp-hilbert-spaces.construction",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit-operator",
+      "to": "isp-hilbert-spaces.construction",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.construction",
+      "to": "isp-hilbert-spaces.lemma-3.2",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.lemma-3.2",
+      "to": "isp-hilbert-spaces.lemma-3.1",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.construction",
+      "to": "lean.IspMinimal.tower",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.construction",
+      "to": "lean.IspMinimal.Level.exists_next",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit-operator",
+      "to": "lean.IspMinimal.exists_embed",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit-operator",
+      "to": "lean.IspMinimal.Tower.exists_limit_op",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.fibers",
+      "to": "lean.IspMinimal.Tower.fibers",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.splitting",
+      "to": "lean.IspMinimal.Tower.splitting",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit",
+      "to": "lean.IspMinimal.Tower.limit_step",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.limit",
+      "to": "lean.IspMinimal.Tower.no_invariant_subspace",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.onL2",
+      "to": "lean.Statement.OnL2",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.onL2",
+      "to": "lean.IspMinimal.exists_no_invariant_subspace",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.not_ISP",
+      "to": "lean.Statement.ISP",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.not_ISP",
+      "to": "lean.IspMinimal.exists_no_invariant_subspace",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.hilbert_space_form",
+      "to": "lean.Statement.HilbertSpaceForm",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.Solution.hilbert_space_form",
+      "to": "lean.IspMinimal.theorem",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.theorem",
+      "to": "lean.IspMinimal.exists_no_invariant_subspace",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.exists_no_invariant_subspace",
+      "to": "lean.IspMinimal.tower",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.exists_no_invariant_subspace",
+      "to": "lean.IspMinimal.exists_embed",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.exists_no_invariant_subspace",
+      "to": "lean.IspMinimal.Tower.exists_limit",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.exists_no_invariant_subspace",
+      "to": "lean.IspMinimal.Tower.no_invariant_subspace",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.IsBlock",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.I1",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.exists_multipliers",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.exists_S",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.qual_reach",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.lemma2",
+      "to": "lean.IspMinimal.split",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.tower",
+      "to": "lean.IspMinimal.Level.exists_next",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.Level.exists_next",
+      "to": "lean.IspMinimal.lemma2",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.Tower.exists_limit",
+      "to": "lean.IspMinimal.Tower.exists_limit_op",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.Tower.no_invariant_subspace",
+      "to": "lean.IspMinimal.Tower.limit_step",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.Tower.limit_step",
+      "to": "lean.IspMinimal.Tower.fibers",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "lean.IspMinimal.Tower.limit_step",
+      "to": "lean.IspMinimal.Tower.splitting",
+      "kind": "supports",
+      "evidence_ids": []
+    },
+    {
+      "from": "isp-hilbert-spaces.construction",
+      "to": "lean.IspMinimal.Vminus_Vmap",
+      "kind": "supports",
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "isp-hilbert-spaces.upstream-ci",
+      "kind": "platform_observation",
+      "status": "passed",
+      "command": [
+        "gh",
+        "run",
+        "view",
+        "46938503872",
+        "--repo",
+        "anthropics/formal-math",
+        "--job",
+        "143666838606",
+        "--log"
+      ],
+      "tool": "GitHub Actions and GitHub CLI",
+      "source_ids": [
+        "upstream:ci",
+        "upstream:comparator",
+        "upstream:toolchain",
+        "upstream:lake-manifest",
+        "lean:Solution.lean",
+        "lean:Minimal/Main.lean"
+      ],
+      "subject_ids": [
+        "isp-hilbert-spaces.theorem-1.1",
+        "lean.Solution.onL2",
+        "lean.Solution.not_ISP",
+        "lean.Solution.hilbert_space_form",
+        "lean.IspMinimal.exists_no_invariant_subspace",
+        "lean.IspMinimal.theorem"
+      ],
+      "details": "Observed the successful upstream push job and its log for commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b. The Lake build passed. Comparator accepted comparator.json for its three Solution declarations, using the permitted axioms propext, Classical.choice and Quot.sound. The log records acceptance by the nanoda kernel and the axiom lists of two Minimal.Main declarations. This is an upstream CI observation. A local build, local extraction, and comparison of the manuscript’s meaning to the formal statement have separate evidence requirements."
+    },
+    {
+      "id": "isp-hilbert-spaces.local-build",
+      "kind": "lean_build",
+      "status": "not_run",
+      "command": [],
+      "tool": "Lean 4 and Lake",
+      "source_ids": [
+        "lean:Solution.lean",
+        "lean:Minimal/Main.lean",
+        "upstream:toolchain",
+        "upstream:lake-manifest"
+      ],
+      "subject_ids": [
+        "isp-hilbert-spaces.theorem-1.1",
+        "lean.Solution.onL2",
+        "lean.Solution.not_ISP",
+        "lean.Solution.hilbert_space_form",
+        "lean.IspMinimal.exists_no_invariant_subspace",
+        "lean.IspMinimal.theorem"
+      ],
+      "details": "This reader edition has no local Lean build receipt."
+    },
+    {
+      "id": "isp-hilbert-spaces.local-comparator",
+      "kind": "comparator",
+      "status": "not_run",
+      "command": [],
+      "tool": "Comparator and nanoda",
+      "source_ids": [
+        "upstream:comparator",
+        "lean:Solution.lean"
+      ],
+      "subject_ids": [
+        "isp-hilbert-spaces.theorem-1.1",
+        "lean.Solution.onL2",
+        "lean.Solution.not_ISP",
+        "lean.Solution.hilbert_space_form"
+      ],
+      "details": "This reader edition has no local Comparator receipt."
+    },
+    {
+      "id": "isp-hilbert-spaces.local-extraction",
+      "kind": "extraction",
+      "status": "not_run",
+      "command": [],
+      "tool": "lean-exposition",
+      "source_ids": [
+        "lean:Solution.lean",
+        "lean:Statement.lean",
+        "lean:Minimal/Main.lean",
+        "lean:Minimal/Blocks.lean",
+        "lean:Minimal/Lemma1.lean",
+        "lean:Minimal/Lemma2.lean",
+        "lean:Minimal/Lemma2Reach.lean",
+        "lean:Minimal/Lemma2Split.lean",
+        "lean:Minimal/Lemma2Setup.lean",
+        "lean:Minimal/Construction.lean",
+        "lean:Minimal/Limit.lean",
+        "lean:Minimal/Tower.lean",
+        "lean:Minimal/Slots.lean"
+      ],
+      "subject_ids": [
+        "isp-hilbert-spaces.theorem-1.1",
+        "lean.Solution.onL2",
+        "lean.Solution.not_ISP",
+        "lean.Solution.hilbert_space_form",
+        "lean.Statement.OnL2",
+        "lean.Statement.ISP",
+        "lean.Statement.HilbertSpaceForm",
+        "lean.IspMinimal.exists_no_invariant_subspace",
+        "lean.IspMinimal.theorem",
+        "lean.IspMinimal.IsBlock",
+        "lean.IspMinimal.I1",
+        "lean.IspMinimal.exists_multipliers",
+        "lean.IspMinimal.lemma2",
+        "lean.IspMinimal.qual_reach",
+        "lean.IspMinimal.split",
+        "lean.IspMinimal.exists_S",
+        "lean.IspMinimal.Level.exists_next",
+        "lean.IspMinimal.tower",
+        "lean.IspMinimal.exists_embed",
+        "lean.IspMinimal.Tower.fibers",
+        "lean.IspMinimal.Tower.splitting",
+        "lean.IspMinimal.Tower.exists_limit_op",
+        "lean.IspMinimal.Tower.exists_limit",
+        "lean.IspMinimal.Tower.limit_step",
+        "lean.IspMinimal.Tower.no_invariant_subspace",
+        "lean.IspMinimal.Vminus_Vmap"
+      ],
+      "details": "The graph records selected declarations and argument relations by reading pinned source. It has no local extraction of elaborated expressions or complete axiom audit."
+    }
+  ],
+  "scope": "Theorem 1.1 of Claude (Anthropic), A counterexample to the invariant subspace problem on ℓ², with the selected paper argument and Lean source from anthropics/formal-math at 6bb031d7ecd6f25331359cd20e5d4333f389da9b.",
+  "extraction_status": "not_run",
+  "notes": [
+    "Each supports edge records an argument ingredient read in source. Some source-read relations pass through omitted declarations.",
+    "Each formalizes edge records a correspondence between a paper statement and a formal declaration at the pinned revision.",
+    "Anthropic reports human review of the paper. The reader edition has no local paper review or Lean execution receipt.",
+    "Upstream Lean is pinned to leanprover/lean4:v4.34.1 with Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612."
+  ]
+}

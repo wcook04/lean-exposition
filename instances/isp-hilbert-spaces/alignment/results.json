@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "results": {
+    "theorem-1.1": {
+      "claim": "theorem-1.1",
+      "record": "isp-hilbert-spaces.theorem-1.1",
+      "title": "Theorem 1.1",
+      "section": "1.1",
+      "tie": "theorem-1.1",
+      "lean": [
+        "IspMinimal.exists_no_invariant_subspace"
+      ]
+    },
+    "lemma-3.1": {
+      "claim": "lemma-3.1",
+      "record": "isp-hilbert-spaces.lemma-3.1",
+      "title": "Lemma 3.1",
+      "section": "3",
+      "tie": "multiplier-cancellation",
+      "lean": [
+        "IspMinimal.exists_multipliers"
+      ]
+    },
+    "lemma-3.2": {
+      "claim": "lemma-3.2",
+      "record": "isp-hilbert-spaces.lemma-3.2",
+      "title": "Lemma 3.2",
+      "section": "3",
+      "tie": "finite-step",
+      "lean": [
+        "IspMinimal.lemma2"
+      ]
+    }
+  }
+}
