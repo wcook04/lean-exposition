@@ -13,14 +13,14 @@
   ],
   "licence": "Apache-2.0 for the paper and Lean. Copyright 2026 Anthropic, PBC. See the upstream LICENSE and NOTICE.",
   "companion_credit": "Live reading and explanatory approach by Terence Tao.",
-  "review": "The Library’s passage links and notes are an AI-assisted draft awaiting mathematical review.",
+  "review": "The Library checked the returned annotations against the pinned sources and tested their worked examples. The passage-to-Lean mappings retain their recorded review states.",
   "source": {
     "upstream": {
       "repository": "https://github.com/anthropics/formal-math",
       "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
       "paper": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.pdf"
     },
-    "lean_scope": "Anthropic’s CI passed Lean, Comparator and nanoda on the pinned revision. This reader indexes the pinned files. Local Lean compilation and paper-to-Lean mathematical review are pending."
+    "lean_scope": "Anthropic’s CI passed Lean, Comparator and nanoda on the pinned revision. The Library reviewed the linked Lean source for the revised annotations. Local Lean compilation remains pending."
   },
   "documents": [
     {
@@ -103,6 +103,10 @@
         {
           "label": "Cătălin Badea’s detailed account of the construction",
           "href": "https://hexagonmath.org/2612.00458v1"
+        },
+        {
+          "label": "Soumyashant Nayak’s reconstruction of the coupled blocks",
+          "href": "https://hexagonmath.org/2612.00541v2"
         }
       ]
     }

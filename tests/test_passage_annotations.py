@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -77,6 +78,69 @@ class PassageAnnotations(unittest.TestCase):
         self.assertEqual(apply_annotations(self.instance, self.edition, write=True, complete=True), {"short": 3})
         row = json.loads(ties.read_bytes())["ties"][1]["rows"][1]
         self.assertEqual(row, {"name": "Proof.part", "fidelity": "weaker", "annotation": "Part"})
+
+    def test_reviewed_details_are_bound_to_the_short_note_and_manuscript_span(self):
+        ties = self.export()
+        index = self.edition / "index.json"
+        index_data = json.loads(index.read_bytes())
+        paper = "α. A theorem.\n".encode()
+        document = self.edition / "paper.md"
+        document.write_bytes(paper)
+        index_data["documents"] = {"short": "paper.md"}
+        write_json(index, index_data)
+        static = json.loads(ties.read_bytes())
+        static["ties"][1]["at"] = f"b4-{len(paper) - 1}"
+        write_json(ties, static)
+        annotation = "A short note."
+        authored = self.annotations / "short.json"
+        write_json(authored, {"paragraph-1": {"Proof.result": annotation}})
+        record = {
+            "annotation_sha256": sha256(annotation.encode()).hexdigest(),
+            "paper_span_sha256": sha256(paper[4:-1]).hexdigest(),
+            "expanded_markdown": "An expanded calculation with $x^2$.",
+            "reading": {"question": "What is squared?"},
+            "sources": [{"id": 1, "kind": "paper", "locator": "The theorem"}],
+        }
+        expanded = record["expanded_markdown"]
+        record["sentences"] = [{"id": "sentence-1", "field": "expanded", "start": 0, "end": len(expanded),
+                                "sha256": sha256(expanded.encode()).hexdigest(), "source_ids": [1]}]
+        source = self.instance / "authored/annotation-details-short.json"
+        sidecar = {"schema": "library-annotation-details/1", "paper_sha256": sha256(paper).hexdigest(),
+                   "annotations": {"paragraph-1": {"Proof.result": record}}}
+        write_json(source, sidecar)
+
+        apply_annotations(self.instance, self.edition, write=True)
+        landed = ties.read_bytes()
+        rows = json.loads(landed)["ties"][1]["rows"]
+        self.assertEqual(rows[0]["annotation"], annotation)
+        self.assertEqual(rows[0]["annotation_detail"], {key: record[key] for key in
+                         ("expanded_markdown", "reading", "sources")})
+        self.assertNotIn("annotation_detail", rows[1])
+        inode = ties.stat().st_ino
+        apply_annotations(self.instance, self.edition, write=True)
+        self.assertEqual(ties.stat().st_ino, inode)
+
+        record["expanded_markdown"] = expanded.replace("calculation", "explanation")
+        write_json(source, sidecar)
+        with self.assertRaisesRegex(ValueError, "stale sentence anchor"):
+            apply_annotations(self.instance, self.edition, write=True)
+        self.assertEqual(ties.read_bytes(), landed)
+        record["expanded_markdown"] = expanded
+
+        record["paper_span_sha256"] = "0" * 64
+        write_json(source, sidecar)
+        with self.assertRaisesRegex(ValueError, "passage changed"):
+            apply_annotations(self.instance, self.edition, write=True)
+        self.assertEqual(ties.read_bytes(), landed)
+
+        write_json(authored, {"paragraph-1": {"Proof.result": "A different short note."}})
+        with self.assertRaisesRegex(ValueError, "short annotation changed"):
+            apply_annotations(self.instance, self.edition, write=True)
+        self.assertEqual(ties.read_bytes(), landed)
+
+        source.unlink()
+        apply_annotations(self.instance, self.edition, write=True)
+        self.assertNotIn("annotation_detail", json.loads(ties.read_bytes())["ties"][1]["rows"][0])
 
     def test_companion_and_adapted_slots_target_their_own_short_routes(self):
         main = self.export()

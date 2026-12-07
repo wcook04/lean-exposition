@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 from shutil import copymode
 from tempfile import NamedTemporaryFile
 
@@ -73,7 +75,47 @@ def tie_file(edition, slot, companion):
     return target
 
 
-def annotated_ties(path, pairs, *, complete):
+def reviewed_details(instance, edition, slot, companion, pairs):
+    """Load optional expanded notes bound to the captured manuscript and the short cards."""
+    source = instance / "authored" / f"annotation-details-{slot}.json"
+    if not source.is_file():
+        return None, {}
+    detail = json.loads(source.read_bytes(), object_pairs_hook=unique_keys)
+    if detail["schema"] != "library-annotation-details/1":
+        raise ValueError(f"{source}: unsupported annotation details schema")
+    stage = "short" if companion else slot
+    index = edition / (f"docs/{slot}/index.json" if companion else "index.json")
+    document = edition / json.loads(index.read_bytes())["documents"][stage]
+    if not document.is_file() or not document.resolve().is_relative_to(edition):
+        raise ValueError(f"{index}: expected a captured paper inside the edition")
+    paper = document.read_bytes()
+    if sha256(paper).hexdigest() != detail["paper_sha256"]:
+        raise ValueError(f"{source}: captured paper changed since the annotation review")
+    details = {}
+    for phrase, notes in detail["annotations"].items():
+        for declaration, row in notes.items():
+            key = phrase, declaration
+            if key not in pairs or sha256(pairs[key].encode()).hexdigest() != row["annotation_sha256"]:
+                raise ValueError(f"{source}: short annotation changed since the review at {key!r}")
+            expansion = row["expanded_markdown"]
+            if not isinstance(expansion, str) or not expansion.strip():
+                raise ValueError(f"{source}: expected an expanded annotation at {key!r}")
+            if not isinstance(row["reading"], dict) or not isinstance(row["sources"], list):
+                raise ValueError(f"{source}: expected reading guidance and sources at {key!r}")
+            texts = {"short": pairs[key], "expanded": expansion}
+            source_ids = {item.get("id") for item in row["sources"]}
+            for sentence in row.get("sentences", []):
+                text = texts[sentence["field"]]
+                start, end = sentence["start"], sentence["end"]
+                if not (0 <= start < end <= len(text)) or sha256(text[start:end].encode()).hexdigest() != sentence["sha256"]:
+                    raise ValueError(f"{source}: stale sentence anchor {sentence['id']!r} at {key!r}")
+                if not sentence["source_ids"] or set(sentence["source_ids"]) - source_ids:
+                    raise ValueError(f"{source}: missing evidence for sentence {sentence['id']!r} at {key!r}")
+            details[key] = row
+    return paper, details
+
+
+def annotated_ties(path, pairs, *, complete, paper=None, details=None):
     raw = path.read_bytes()
     payload = json.loads(raw)
     rows = {}
@@ -84,7 +126,7 @@ def annotated_ties(path, pairs, *, complete):
             pair = (tie["phrase"], row["name"])
             if pair in rows and (pair in pairs or complete):
                 raise ValueError(f"{path}: ambiguous phrase and Lean declaration {pair!r}")
-            rows[pair] = row
+            rows[pair] = tie, row
     unmatched = pairs.keys() - rows.keys()
     if unmatched:
         raise ValueError(f"{path}: {len(unmatched)} authored pair(s) do not match exported ties, including {min(unmatched)!r}")
@@ -92,13 +134,29 @@ def annotated_ties(path, pairs, *, complete):
     if complete and missing:
         raise ValueError(f"{path}: {len(missing)} exported pair(s) lack annotations, including {min(missing)!r}")
     changed = False
-    for pair, row in rows.items():
+    details = details or {}
+    for pair, (tie, row) in rows.items():
         if pair in pairs:
             if row.get("annotation") != pairs[pair]:
                 row["annotation"] = pairs[pair]
                 changed = True
         elif "annotation" in row:
             del row["annotation"]
+            changed = True
+        if pair in details:
+            detail = details[pair]
+            span = re.fullmatch(r"b(\d+)-(\d+)", tie.get("at", ""))
+            if span is None:
+                raise ValueError(f"{path}: missing byte span for annotation detail at {pair!r}")
+            start, end = map(int, span.groups())
+            if not (0 <= start < end <= len(paper)) or sha256(paper[start:end]).hexdigest() != detail["paper_span_sha256"]:
+                raise ValueError(f"{path}: passage changed since the annotation review at {pair!r}")
+            public_detail = {key: detail[key] for key in ("expanded_markdown", "reading", "sources")}
+            if row.get("annotation_detail") != public_detail:
+                row["annotation_detail"] = public_detail
+                changed = True
+        elif "annotation_detail" in row:
+            del row["annotation_detail"]
             changed = True
     if not changed:
         return None
@@ -137,7 +195,8 @@ def apply_annotations(instance: Path, edition: Path, *, write=False, complete=Fa
     for slot in sorted(slots.keys() if complete else sources.keys() - hidden):
         path = tie_file(edition, slot, slots[slot])
         pairs = authored.get(slot, {})
-        data = annotated_ties(path, pairs, complete=complete)
+        paper, details = reviewed_details(instance, edition, slot, slots[slot], pairs)
+        data = annotated_ties(path, pairs, complete=complete, paper=paper, details=details)
         if data is not None:
             updates[path] = data
         counts[slot] = len(pairs)

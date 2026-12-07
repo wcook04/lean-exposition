@@ -298,6 +298,20 @@ the companion export, so its cache stays reusable. When an instance has an
 and Lean pairs. Wrap Lean code in backticks and mathematical notation in
 `$...$` so the reader can render each correctly.
 
+For reviewed expansions, add `authored/annotation-details-<slot>.json` under
+the same instance. The `library-annotation-details/1` document binds the
+captured Markdown with `paper_sha256` and keys its `annotations` by the same
+phrase and declaration. Each row binds the byte span with
+`paper_span_sha256` and the rendered short note with `annotation_sha256`.
+The optional sentence evidence gives half-open Unicode character offsets in
+the short or expanded note, the SHA-256 of that exact slice, and IDs from the
+row’s source list. A change to any bound text requires review of its anchors.
+
+The static tie row’s optional `annotation_detail` contains
+`expanded_markdown`, `reading`, and `sources`. The current reader continues to
+display the short `annotation` string. The authored details retain the
+sentence evidence and research provenance for editors.
+
 To validate or update a local copy of a built reader, pass its `edition`
 directory to the same script.
 
