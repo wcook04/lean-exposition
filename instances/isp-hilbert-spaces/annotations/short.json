@@ -97,6 +97,7 @@
     "IspMinimal.lemma2": "Read the three outputs together. The larger cyclic block stays close to a repeated copy of the old shift, allows a positive pairing from the first slot to the last, and approximates separate endpoint actions. Lean’s `lemma2` supplies the ingredients the construction packages at the next level."
   },
   "reach": {
+    "IspMinimal.lemma2": "The Reach clause starts with two vectors of norm at most $2$. Lean’s `Vminus` and `Vplus` read their scaled first and last slots. Each admissible pair gets its own $A\\in I_1(S)$, while the positive lower bound $\\mu$ is chosen once for the whole block. `IspMinimal.qual_reach` first proves a nonzero pairing; `IspMinimal.reach_of_qual` makes the margin uniform.",
     "IspMinimal.qual_reach": "What will this positive pairing do in the final proof? As Terence Tao observes at 7:54–9:06, an invariant subspace would make every polynomial pairing between a vector in it and a vector orthogonal to that subspace vanish. Reach supplies the finite-block ingredient: an admissible pair $(v,w)$ has some polynomial operator $A\\in S^2\\mathbb C[S]$ with $\\|A\\|\\le1$ and $\\operatorname{Re}\\langle Av,w\\rangle\\ge\\mu>0$. The first slot of $v$ and the last slot of $w$ are the tested coordinates; the vectors may have other nonzero slots. The number $\\mu$ is fixed for this completed block, while the operator $A$ may depend on the pair. The later Fibers, Splitting and Limit steps must carry that positive pairing to the original infinite-dimensional pair."
   },
   "split": {
@@ -264,7 +265,7 @@
     "IspMinimal.Tower.isLimit_of_inter": "The polynomial can change with $N$, so a continuity argument for a single fixed polynomial would leave this estimate unexplained. The coefficient bound at level $N$ gives a quantitative comparison and the next tolerance makes it small. Lean obtains the required estimate on embedded vectors by proving how evaluation of a polynomial preserves an approximate intertwining relation."
   },
   "limit-final-contradiction": {
-    "IspMinimal.Tower.sum_gam_le": "Keep $n$ fixed and choose one $N\\ge n$ with $\\delta_N<\\mu_n/4$. At this level, Fibers and Splitting supply $A_N=q_N(T_N)$, and the three comparisons give $\\operatorname{Re}\\langle q_N(T)\\xi,\\zeta\\rangle\\ge\\mu_n/4-\\delta_N>0$. Substitute this very $q_N$ into the assumption $\\langle q(T)\\xi,\\zeta\\rangle=0$ for every polynomial $q$. This is the zero-versus-positive comparison marked in Tao's 32:34 notes, for the same polynomial and the same original unit pair. The contradiction uses the witness from that single upper level."
+    "IspMinimal.Tower.no_invariant_subspace": "Keep $n$ fixed and choose one $N\\ge n$ with $\\delta_N<\\mu_n/4$. At this level, Fibers and Splitting supply $A_N=q_N(T_N)$, and the three comparisons give $\\operatorname{Re}\\langle q_N(T)\\xi,\\zeta\\rangle\\ge\\mu_n/4-\\delta_N>0$. Substitute this very $q_N$ into the assumption $\\langle q(T)\\xi,\\zeta\\rangle=0$ for every polynomial $q$. This is the zero-versus-positive comparison marked in Tao's 32:34 notes, for the same polynomial and the same original unit pair. The contradiction uses the witness from that single upper level."
   },
   "lean-tower-interface": {
     "IspMinimal.tower": "The concrete Lean tower packages the spaces, operators and embeddings together with the estimates that connect successive levels. Its fields include the Reach lower bound, the Split error and the bound on how quickly those errors decay. The proofs of Fibers and Splitting take a tower with these fields as input, so the recursive construction can be read separately from the final contradiction."
@@ -288,7 +289,7 @@
     "Statement.ISP": "The first quantifier ranges over complex Hilbert spaces. The bracketed structures supply the norm and inner product, then completeness and separability. For each such space, the rest of the definition assumes infinite dimension and asks whether every bounded operator has a proper nonzero closed invariant submodule. Those two universal quantifiers are the reason one operator on one eligible space can refute the proposition."
   },
   "lean-hilbert-witness": {
-    "Statement.HilbertSpaceForm": "The displayed line of `ISP` quantifies over every $T$ once $H$ is infinite-dimensional. `HilbertSpaceForm` asks for one space and one counterexample. `Solution.hilbert_space_form` supplies $\\ell^2$ and the construction already used by `onL2`."
+    "Statement.ISP": "This line of `Statement.ISP` requires the space to be infinite-dimensional before quantifying over every bounded operator $T$. `Statement.HilbertSpaceForm` is the separate existential statement. `Solution.hilbert_space_form` supplies $\\ell^2$ and the operator from `Solution.onL2`."
   },
   "lean-isp-negation": {
     "Solution.not_ISP": "Assume `ISP` and apply it to $\\ell^2$ and the operator just constructed. It supplies a closed invariant $M$ different from both zero and the whole space, while the counterexample forces one of those two equalities. Either equality contradicts the supplied $M$."

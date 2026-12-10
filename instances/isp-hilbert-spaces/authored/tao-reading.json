@@ -69,18 +69,22 @@
       "paper_pages": [
         2
       ],
-      "paper_locator": "Section 2, polynomial ideal",
+      "paper_locator": "§2, the polynomial ideal",
       "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L45-L45",
-      "start_seconds": 1678,
-      "end_seconds": 1810,
-      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1678s",
+      "start_seconds": 1674,
+      "end_seconds": 1697,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1674s",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/030_2838.10s.jpg",
         "seconds": 2838.1,
         "observation": "The paper’s definition of the ideal and coefficient estimates appear next to a red handwritten polynomial beginning in degree two, during a later rereading."
       },
-      "annex_annotation_id": "43db89dfea3642b3a51b5c01df9ca497"
+      "annex_annotation_id": "43db89dfea3642b3a51b5c01df9ca497",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao points out that the allowed polynomial operators vanish to second order and carry two copies of the shift."
+      }
     },
     {
       "phrase": "multiplier-cancellation",
@@ -88,18 +92,22 @@
       "paper_pages": [
         2
       ],
-      "paper_locator": "Lemma 3.1",
-      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L52-L54",
-      "start_seconds": 2310,
-      "end_seconds": 2418,
-      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2310s",
+      "paper_locator": "Lemma 3.1, multipliers",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L52-L57",
+      "start_seconds": 2322,
+      "end_seconds": 2338,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2322s",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/027_2528.98s.jpg",
         "seconds": 2528.98,
         "observation": "Lemma 3.1’s product and the start of the step proof are visible above Tao’s handwritten matrices for the two operators."
       },
-      "annex_annotation_id": "44df6118a7054341991957eb609bf7a5"
+      "annex_annotation_id": "44df6118a7054341991957eb609bf7a5",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao recalls that the special polynomial supplies the roots used for the multipliers before moving on to the coupled operators."
+      }
     },
     {
       "phrase": "finite-step",
@@ -203,18 +211,22 @@
       "paper_pages": [
         3
       ],
-      "paper_locator": "Section 4, choice of tolerance and equation (2)",
+      "paper_locator": "§4, choice of tolerance and equation (2)",
       "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L88-L91",
-      "start_seconds": 2164,
+      "start_seconds": 2173,
       "end_seconds": 2236,
-      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2164s",
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2173s",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T133529-window-26dc16df",
         "frame": "frames/002_2218.000s.jpg",
         "seconds": 2218.0,
         "observation": "Tao returns to the construction and marks the order in which the old block determines the coefficient bound and the next tolerance is chosen."
       },
-      "annex_annotation_id": "ea8ffd6fbac042489eb8e115152ceda8"
+      "annex_annotation_id": "ea8ffd6fbac042489eb8e115152ceda8",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao corrects his initial reading of L as a free parameter, then explains why the next tolerance must absorb the coefficient bound."
+      }
     },
     {
       "phrase": "endpoint-embedding",
@@ -222,18 +234,22 @@
       "paper_pages": [
         3
       ],
-      "paper_locator": "Section 4, endpoint maps and equation (3)",
+      "paper_locator": "§4, embedding and equation (3)",
       "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L92-L93",
-      "start_seconds": 1176,
-      "end_seconds": 1306,
-      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1176s",
+      "start_seconds": 1225,
+      "end_seconds": 1266,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1225s",
       "visual": {
         "annex_run": "videos/uMrZxpr8gWE/20261207T132721-3752ae1b",
         "frame": "frames/014_1230.00s.jpg",
         "seconds": 1230.0,
         "observation": "Tao returns to the construction and underlines the two-copy isometric embedding beside his nested-space sketch and two arrows back to the smaller space."
       },
-      "annex_annotation_id": "0aca9c66c46c48e385bbcee8832f114e"
+      "annex_annotation_id": "0aca9c66c46c48e385bbcee8832f114e",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao reads the embedding as two copies of the old vector divided by the square root of two. Either scaled endpoint readout recovers the old vector."
+      }
     },
     {
       "phrase": "polynomial-invariance",
@@ -310,6 +326,214 @@
         "observation": "Tao circles the finite-block real pairing and the real pairing at the limit, and annotates the intervening error terms."
       },
       "annex_annotation_id": "18d09a5d154a4f51bf9df9d6e31780f3"
+    },
+    {
+      "phrase": "intro-tower-to-limit",
+      "declaration": "IspMinimal.Tower.exists_limit",
+      "paper_pages": [
+        1
+      ],
+      "paper_locator": "§1.2 Outline",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L38-L39",
+      "start_seconds": 127,
+      "end_seconds": 155,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=127s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao first identifies the limiting construction and asks how the finite-dimensional invariant subspaces disappear at the limit."
+      }
+    },
+    {
+      "phrase": "split",
+      "declaration": "IspMinimal.split",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "Lemma 3.2(c), Split",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L66-L66",
+      "start_seconds": 566,
+      "end_seconds": 600,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=566s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao says that a polynomial operator from the larger shift approximates the block sum of two actions from the old shift."
+      }
+    },
+    {
+      "phrase": "tower-operator-limit",
+      "declaration": "IspMinimal.Tower.exists_limit_op",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "§4, equation (4)",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L94-L95",
+      "start_seconds": 789,
+      "end_seconds": 829,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=789s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao identifies the common ambient space and says the shrinking tolerances make the extended operators Cauchy."
+      }
+    },
+    {
+      "phrase": "choose-the-good-path-witness",
+      "declaration": "IspMinimal.Tower.fibers",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "§5, Fibers",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L102-L102",
+      "start_seconds": 1478,
+      "end_seconds": 1518,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1478s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao invokes Reach on the vectors from the same path and identifies its positive pairing margin at the fixed lower level."
+      }
+    },
+    {
+      "phrase": "splitting",
+      "declaration": "IspMinimal.Tower.splitting",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "§5, Splitting",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L104-L104",
+      "start_seconds": 1597,
+      "end_seconds": 1622,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1597s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao identifies the repeated use of Split and the accumulated error rho in the approximation."
+      }
+    },
+    {
+      "phrase": "block-quadratic-lipschitz",
+      "declaration": "IspMinimal.norm_aeval_X2_sub_le_of_coeff",
+      "paper_pages": [
+        2
+      ],
+      "paper_locator": "§2, equation (1), quadratic estimate",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L45-L49",
+      "start_seconds": 1791,
+      "end_seconds": 1855,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1791s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao connects the distance between the input operators to the coefficient-weighted bound on the difference of their polynomial evaluations."
+      }
+    },
+    {
+      "phrase": "limit-final-contradiction",
+      "declaration": "IspMinimal.Tower.no_invariant_subspace",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "§5, Limit",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L106-L108",
+      "start_seconds": 1911,
+      "end_seconds": 1935,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1911s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao follows the triangle-inequality comparisons and notes that the parameters keep the losses below the positive lower bound."
+      }
+    },
+    {
+      "phrase": "coupled-slot-operator",
+      "declaration": "IspMinimal.yOp",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Lemma 3.2, construction of x and y",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L71-L71",
+      "start_seconds": 2349,
+      "end_seconds": 2417,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2349s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao reads X as diagonal copies of the old operator and Y as mixing neighboring slots, then observes that X and Y commute."
+      }
+    },
+    {
+      "phrase": "return-chain-powers",
+      "declaration": "IspMinimal.exists_chain",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Lemma 3.2, action on the cyclic basis",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L75-L75",
+      "start_seconds": 2635,
+      "end_seconds": 2664,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2635s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao follows a step across the row, an epsilon-weighted return into the next row, and the eventual zero."
+      }
+    },
+    {
+      "phrase": "typewriter-shift",
+      "declaration": "IspMinimal.exists_S",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Lemma 3.2, definition and bound for S",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L75-L77",
+      "start_seconds": 2684,
+      "end_seconds": 2729,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2684s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao identifies the exact d-step action as epsilon times y and explains why S is still close to the old shift lifted to all slots."
+      }
+    },
+    {
+      "phrase": "quadratic-selectors",
+      "declaration": "IspMinimal.split",
+      "paper_pages": [
+        3
+      ],
+      "paper_locator": "Lemma 3.2(c), construction of the selectors",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L81-L83",
+      "start_seconds": 2834,
+      "end_seconds": 2919,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2834s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "In his first pass, Tao identifies the signed combination of the slot projections and follows its use in the polynomial selectors."
+      }
+    },
+    {
+      "phrase": "path-mean-square",
+      "declaration": "IspMinimal.Tower.sum_norm_sq_Vs_le",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "§5, Fibers, iterating equation (3)",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L102-L102",
+      "start_seconds": 3345,
+      "end_seconds": 3384,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3345s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Tao asks why repeatedly taking first or last components does not drive most paths far from the starting vector. The proof uses a finite average of squared norms."
+      }
+    },
+    {
+      "phrase": "polynomial-invariance",
+      "declaration": "IspMinimal.Tower.no_invariant_subspace",
+      "paper_pages": [
+        4
+      ],
+      "paper_locator": "§5, vanishing polynomial pairings",
+      "tex_url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L100-L100",
+      "start_seconds": 3653,
+      "end_seconds": 3678,
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3653s",
+      "speech": {
+        "basis": "checked against retained automatic captions",
+        "summary": "Returning to his ISP1 formulation, Tao explains that the counterexample gives a nonzero power pairing for every unit pair."
+      }
     }
   ],
   "observations": [

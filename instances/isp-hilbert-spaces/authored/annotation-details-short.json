@@ -462,7 +462,7 @@
       "IspMinimal.exists_no_invariant_subspace": {
         "annotation_sha256": "93b73c5d94c0d5b65aaa09d884462245ff288c742858f087df26c2112b5d4c9a",
         "paper_span_sha256": "8468a10abde412403ce7e306ce775a5cb31a0d44bc397ad62066c5a2b17fa7a2",
-        "expanded_markdown": "### Reverse the quantifiers explicitly\n\nFor fixed $H=\\ell^2(\\mathbb N,\\mathbb C)$, write $S_H=\\{x\\in H:\\|x\\|=1\\}$.\n\n$$\\text{Positive ISP on }H:\\quad \\forall T\\in B(H)\\;\\exists\\xi,\\zeta\\in S_H\\;\\forall k\\in\\mathbb Z_{\\ge0},\\quad\\langle T^k\\xi,\\zeta\\rangle=0.$$\n\n$$\\text{Counterexample on }H:\\quad \\exists T\\in B(H)\\;\\forall\\xi,\\zeta\\in S_H\\;\\exists k\\in\\mathbb Z_{\\ge0},\\quad\\langle T^k\\xi,\\zeta\\rangle\\ne0.$$\n\nIf a polynomial pairing is nonzero, at least one monomial pairing in its finite sum is nonzero; conversely a successful power is the polynomial $z^k$.\n\n### Why no universal polynomial, or finite menu, can work\n\nFix a proposed polynomial $q$ and a unit source $\\xi$ before choosing the test vector.\n\nIf $q(T)\\xi=0$, every unit test gives zero; otherwise choose a unit $\\zeta\\perp q(T)\\xi$, possible in dimension at least two.\n\nIn infinite dimension the same argument defeats any fixed finite list $q_1,\\ldots,q_r$: choose a unit $\\zeta$ perpendicular to the finite-dimensional span of $q_1(T)\\xi,\\ldots,q_r(T)\\xi$.\n\nIn particular, for each fixed nonzero $\\xi$ there is no finite degree bound that supplies a successful polynomial for every nonzero test vector.\n\n### Prior operator comparison: keep the same pair\n\nA closed subspace is invariant under $T$ when $TM\\subseteq M$, and hyperinvariant when $BM\\subseteq M$ for every bounded $B$ with $BT=TB$.\n\nThe first condition is equivalent to invariance under all polynomials in $T$; the second requires the full commutant $\\{T\\}^{\\prime}$.\n\nFor a unital complex subalgebra $\\mathcal A\\subseteq B(H)$ and nonzero $\\xi,\\zeta$, vanishing of $\\langle B\\xi,\\zeta\\rangle$ for every $B\\in\\mathcal A$ makes $\\overline{\\mathcal A\\xi}$ a nonzero proper closed subspace invariant under every member of $\\mathcal A$.\n\nThus use $\\mathcal A=\\mathbb C[T]$ for ordinary invariance and $\\mathcal A=\\{T\\}^{\\prime}$ for hyperinvariance.\n\nIn [OpenAI, Theorem 1.1 and Corollary 1.2, p.2](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf), the forward operator is $S$ and its commuting backward operator is $V$.\n\nThe model acts on $H_0=L^2(X,\\mu;\\ell^2(\\mathbb Z))$, where $X=\\mathbb Z_2$ is the group of 2-adic integers with Haar probability measure and $\\theta x=x+1$.\n\n$$S_xe_j=\\beta_j(x)e_{j+1},\\qquad(Sf)(x)=S_xf(x),\\qquad(Vf)(\\theta x)=V_xf(x),\\qquad V_xe_j=b_j(x)e_{j-1}.$$\n\nHere $0\\le b_j\\le1$ and all $b_j$ are positive on a common conull set, while $VS=SV$.\n\nFor an integer $h$, [section 6.1, p.14](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/build/sections/conclusion.tex#L27-L32) gives the closed, nonzero, proper $S$-invariant subspace $M_h=L^2(X;K_{\\ge h})$, where $K_{\\ge h}=\\overline{\\operatorname{span}}\\{e_j:j\\ge h\\}$.\n\nTest it with the unit constant fields $\\xi(x)=e_h$ and $\\zeta(x)=e_{h-1}$.\n\n$$\\langle q(S)\\xi,\\zeta\\rangle=0\\quad(q\\in\\mathbb C[z]),\\qquad(V\\xi)(\\theta x)=b_h(x)e_{h-1}\\notin K_{\\ge h}\\quad\\text{a.e.}$$\n\nFor the very same pair, the backward operator gives a positive pairing.\n\n$$\\langle V\\xi,\\zeta\\rangle=\\int_X b_h(\\theta^{-1}y)\\,d\\mu(y)=\\int_X b_h(x)\\,d\\mu(x)>0.$$\n\nThe ordinary invariant tail therefore survives $S$ and every polynomial in $S$, while $V\\in\\{S\\}^{\\prime}$ moves a vector out of it.\n\nThe full result says that $S$ has no nonzero proper closed hyperinvariant subspace, despite these ordinary invariant tails.\n\nFor the present theorem, every hyperinvariant subspace would already be $T$-invariant because $T\\in\\{T\\}^{\\prime}$, so eliminating ordinary invariant subspaces also eliminates hyperinvariant ones.\n\nThis comparison concerns the subspace conclusion; the pinned theorem does not assert the quasinilpotence stated in OpenAI's corollary.",
+        "expanded_markdown": "### Reverse the quantifiers explicitly\n\nFor fixed $H=\\ell^2(\\mathbb N,\\mathbb C)$, write $S_H=\\{x\\in H:\\|x\\|=1\\}$.\n\n$$\\text{Positive ISP on }H:\\quad \\forall T\\in B(H)\\;\\exists\\xi,\\zeta\\in S_H\\;\\forall k\\in\\mathbb Z_{\\ge0},\\quad\\langle T^k\\xi,\\zeta\\rangle=0.$$\n\n$$\\text{Counterexample on }H:\\quad \\exists T\\in B(H)\\;\\forall\\xi,\\zeta\\in S_H\\;\\exists k\\in\\mathbb Z_{\\ge0},\\quad\\langle T^k\\xi,\\zeta\\rangle\\ne0.$$\n\nIf a polynomial pairing is nonzero, at least one monomial pairing in its finite sum is nonzero; conversely a successful power is the polynomial $z^k$.\n\n### Why no universal polynomial, or finite menu, can work\n\nFix a proposed polynomial $q$ and a unit source $\\xi$ before choosing the test vector.\n\nIf $q(T)\\xi=0$, every unit test gives zero; otherwise choose a unit $\\zeta\\perp q(T)\\xi$, possible in dimension at least two.\n\nIn infinite dimension the same argument defeats any fixed finite list $q_1,\\ldots,q_r$: choose a unit $\\zeta$ perpendicular to the finite-dimensional span of $q_1(T)\\xi,\\ldots,q_r(T)\\xi$.\n\nIn particular, for each fixed nonzero $\\xi$ there is no finite degree bound that supplies a successful polynomial for every nonzero test vector.\n\n### Prior operator comparison: keep the same pair\n\nA closed subspace is invariant under $T$ when $TM\\subseteq M$, and hyperinvariant when $BM\\subseteq M$ for every bounded $B$ with $BT=TB$.\n\nThe first condition is equivalent to invariance under all polynomials in $T$; the second requires the full commutant $\\{T\\}^{\\prime}$.\n\nFor a unital complex subalgebra $\\mathcal A\\subseteq B(H)$ and nonzero $\\xi,\\zeta$, vanishing of $\\langle B\\xi,\\zeta\\rangle$ for every $B\\in\\mathcal A$ makes $\\overline{\\mathcal A\\xi}$ a nonzero proper closed subspace invariant under every member of $\\mathcal A$.\n\nThus use $\\mathcal A=\\mathbb C[T]$ for ordinary invariance and $\\mathcal A=\\{T\\}^{\\prime}$ for hyperinvariance.\n\nIn [OpenAI, Theorem 1.1 and Corollary 1.2, p.2](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf), the forward operator is $S$ and its commuting backward operator is $V$.\n\nThe model acts on $H_0=L^2(X,\\mu;\\ell^2(\\mathbb Z))$, where $X=\\mathbb Z_2$ is the group of 2-adic integers with Haar probability measure and $\\theta x=x+1$.\n\n$$S_xe_j=\\beta_j(x)e_{j+1},\\qquad(Sf)(x)=S_xf(x),\\qquad(Vf)(\\theta x)=V_xf(x),\\qquad V_xe_j=b_j(x)e_{j-1}.$$\n\nHere $0\\le b_j\\le1$ and all $b_j$ are positive on a common conull set, while $VS=SV$.\n\nFor an integer $h$, [section 6.1, p.14](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/build/sections/conclusion.tex#L27-L32) gives the closed, nonzero, proper $S$-invariant subspace $M_h=L^2(X;K_{\\ge h})$, where $K_{\\ge h}=\\overline{\\operatorname{span}}\\{e_j:j\\ge h\\}$.\n\nTest it with the unit constant fields $\\xi(x)=e_h$ and $\\zeta(x)=e_{h-1}$.\n\n$$\\langle q(S)\\xi,\\zeta\\rangle=0\\quad(q\\in\\mathbb C[z]),\\qquad(V\\xi)(\\theta x)=b_h(x)e_{h-1}\\notin K_{\\ge h}\\quad\\text{a.e.}$$\n\nFor the very same pair, the backward operator gives a positive pairing.\n\n$$\\langle V\\xi,\\zeta\\rangle=\\int_X b_h(\\theta^{-1}y)\\,d\\mu(y)=\\int_X b_h(x)\\,d\\mu(x)>0.$$\n\nThe ordinary invariant tail therefore survives $S$ and every polynomial in $S$, while $V\\in\\{S\\}^{\\prime}$ moves a vector out of it.\n\nThe full result says that $S$ has no nonzero proper closed hyperinvariant subspace, despite these ordinary invariant tails.\n\nFor the present theorem, every hyperinvariant subspace would already be $T$-invariant because $T\\in\\{T\\}^{\\prime}$, so eliminating ordinary invariant subspaces also eliminates hyperinvariant ones.\n\nThis comparison concerns the subspace conclusion; the pinned theorem does not assert the quasinilpotence stated in OpenAI's corollary.\n\nFor any nonzero $\\xi$, the closed linear span of $\\xi,T\\xi,T^2\\xi,\\ldots$ contains $\\xi$ and is $T$-invariant by continuity. The theorem forces that span to be all of $\\ell^2$. The individual iterates stay in the ball of radius $\\|\\xi\\|$ because $T$ is a contraction. Thus it is the linear span of the orbit that is dense.",
         "reading": {
           "previous_clue": "The two-way orbit test has replaced a closed-subspace claim by an all-zero pair.",
           "proof_obligation": "Write exists T, for every unit pair, exists k>=0 (equivalently a polynomial), and distinguish polynomials from the full commutant.",
@@ -626,6 +626,13 @@
             "kind": "cited-reading",
             "locator": "OpenAI, Theorem 1.1 and Corollary 1.2, p.2",
             "url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf"
+          },
+          {
+            "id": 24,
+            "kind": "lean",
+            "locator": "IspMinimal.Tower.exists_limit_op, lines 270–272",
+            "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L270-L272",
+            "credit": "Claude (Anthropic)"
           }
         ],
         "packet": "01-orbit-pairings",
@@ -1093,6 +1100,19 @@
             ],
             "basis": [
               "See the passage review for the checked inference and the archive receipt for the return."
+            ]
+          },
+          {
+            "id": "closed-linear-span-versus-orbit",
+            "field": "expanded",
+            "start": 3859,
+            "end": 4181,
+            "sha256": "370cb221d105efc230800066543872eabdbef5fb291bfbbd3b0d793f1bfca061",
+            "state": "checked-source",
+            "source_ids": [
+              1,
+              2,
+              24
             ]
           }
         ]
@@ -12884,7 +12904,7 @@
       "IspMinimal.qual_reach": {
         "annotation_sha256": "25c7f3432ac4d556bb0cc2e790521451f5e53852d883216a4b3b7a5a6ed2b39f",
         "paper_span_sha256": "bc6b0bca10b8152cf15c0d927686a1b74bf8a3b3b6c6f0d10472169350e8663d",
-        "expanded_markdown": "For the fixed block $S$ on $K^D$, the admissible set is\n\n$$\\mathcal K=\\{(v,w):\\|v\\|,\\|w\\|\\le2,\\ \\|V^-v\\|,\\|V^+w\\|\\ge\\tfrac12\\},\\qquad V^-v=\\sqrt2\\,v_0,\\quad V^+w=\\sqrt2\\,w_{D-1}.$$\n\nThe endpoint lower bounds say $\\|v_0\\|,\\|w_{D-1}\\|\\ge1/(2\\sqrt2)$, rather than requiring support only at the endpoints. The algebraic proof first sends $v$ exactly to the last-slot component of $w$, then divides the operator by its norm. In the three-slot example, $E(a,b,c)=(0,0,a)$ and the choice $A=-\\mathrm iE$ sends $v=(1+\\mathrm i,1/2,-1/2)$ to the last-slot component of $w=(\\mathrm i/2,1/2,1-\\mathrm i)$, giving $\\langle Av,w\\rangle=2$.\n\nHere “quadratic ideal” means that the representing polynomial is divisible by $z^2$; its degree need not be two. The declaration `IspMinimal.qual_reach` proves only the qualitative nonzero-pairing conclusion, although its proof constructs the exact target internally. Normalization, phase correction when needed, and a threshold independent of the admissible pair belong to `IspMinimal.reach_of_qual`. The complete statement has the order of choices\n\n$$\\exists\\mu>0\\ \\forall(v,w)\\in\\mathcal K\\ \\exists A\\in I_1(S):\\quad \\operatorname{Re}\\langle Av,w\\rangle\\ge\\mu.$$\n\nIn the final proof, the same path $s$ supplies both arguments of each Reach pairing, and the chosen operator $A_s$ may vary with $s$.",
+        "expanded_markdown": "For the fixed block $S$ on $K^D$, the admissible set is\n\n$$\\mathcal K=\\{(v,w):\\|v\\|,\\|w\\|\\le2,\\ \\|V^-v\\|,\\|V^+w\\|\\ge\\tfrac12\\},\\qquad V^-v=\\sqrt2\\,v_0,\\quad V^+w=\\sqrt2\\,w_{D-1}.$$\n\nThe endpoint lower bounds say $\\|v_0\\|,\\|w_{D-1}\\|\\ge1/(2\\sqrt2)$, rather than requiring support only at the endpoints. The algebraic proof first sends $v$ exactly to the last-slot component of $w$, then divides the operator by its norm. In the three-slot example, $E(a,b,c)=(0,0,a)$ and the choice $A=-\\mathrm iE$ sends $v=(1+\\mathrm i,1/2,-1/2)$ to the last-slot component of $w=(\\mathrm i/2,1/2,1-\\mathrm i)$, giving $\\langle Av,w\\rangle=2$.\n\nHere “quadratic ideal” means that the representing polynomial is divisible by $z^2$; its degree need not be two. The declaration `IspMinimal.qual_reach` proves only the qualitative nonzero-pairing conclusion, although its proof constructs the exact target internally. Normalization, phase correction when needed, and a threshold independent of the admissible pair belong to `IspMinimal.reach_of_qual`. The complete statement has the order of choices\n\n$$\\exists\\mu>0\\ \\forall(v,w)\\in\\mathcal K\\ \\exists A\\in I_1(S):\\quad \\operatorname{Re}\\langle Av,w\\rangle\\ge\\mu.$$\n\nIn the final proof, the same path $s$ supplies both arguments of each Reach pairing, and the chosen operator $A_s$ may vary with $s$.\n\nTake the allowed first step with three slots. The old operator is zero on one complex coordinate. The new slots give a forward shift $J$ with $J^3=0$, and $S$ is a positive scalar multiple of $J$. Its quadratic ideal contains $J^2$ with norm one. For eligible $v,w$, choose a phase of $J^2$ making the real pairing equal to $|v_0||w_2|\\ge 1/8$. The endpoint conditions in this example can attain equality. This calculation illustrates the uniform margin; `IspMinimal.lemma2` proves its existence for arbitrary input blocks.",
         "reading": {
           "previous_clue": "The step lemma has fixed a larger cyclic nilpotent block S.",
           "proof_obligation": "Explain the quantified Reach conclusion and its use against vanishing polynomial pairings.",
@@ -12993,6 +13013,13 @@
             "kind": "checked-derivation",
             "locator": "WORKED_CHECK.md#following-one-fixed-margin",
             "credit": "Independent derivation and exposition for this return"
+          },
+          {
+            "id": 16,
+            "kind": "lean",
+            "locator": "IspMinimal.lemma2, Reach clause and proof",
+            "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Lemma2.lean#L45-L81",
+            "credit": "Claude (Anthropic)"
           }
         ],
         "packet": "06-reach",
@@ -13266,6 +13293,18 @@
             "basis": [
               "The proof fixes n, averages same-path positive pairings, and keeps μ_n fixed while N increases.",
               "Tracks the fixed finite-block margin through later tolerance choices, same-path averaging, Split, and the final projection error."
+            ]
+          },
+          {
+            "id": "reach-first-stage-pairing",
+            "field": "expanded",
+            "start": 1330,
+            "end": 1853,
+            "sha256": "c590c08f5aa9cc99926ae2a0d0d9123fdaccab214d9e98601ebd8cefeb6d5e86",
+            "state": "checked-source",
+            "source_ids": [
+              1,
+              16
             ]
           }
         ]
@@ -23409,10 +23448,10 @@
       }
     },
     "limit-final-contradiction": {
-      "IspMinimal.Tower.sum_gam_le": {
+      "IspMinimal.Tower.no_invariant_subspace": {
         "annotation_sha256": "91535fa989bae1a006e54c9f6f8bfbe190c5cd7dbb05960f781d8b686cf7ea15",
         "paper_span_sha256": "6180686392f8fd3692328da36955e9742cf24c65b211e3ce695e1aa42ca89bd0",
-        "expanded_markdown": "Write $q_N$ for the manuscript's polynomial $q$ chosen at level $N$, and retain $\\mu=\\mu_n$ from the fixed lower level.\n\nStarting with $\\operatorname{Re}\\langle C_Nv,w\\rangle\\ge\\mu/2$, follow these four pairings:\n\n$$\\langle C_Nv,w\\rangle\\ \\xrightarrow{\\ \\rho_N\\ }\\ \\langle A_Nv,w\\rangle\\ \\xrightarrow{\\ \\delta_N\\ }\\ \\langle\\widehat A_N\\xi,\\zeta\\rangle\\ \\xrightarrow{\\ \\gamma_{N+1}\\ }\\ \\langle q_N(T)\\xi,\\zeta\\rangle.$$\n\nEach arrow bounds the absolute difference of the pairings, so it can reduce the real part by at most the amount shown.\n\nFor the polynomial comparison, write $p_N(z)=\\sum_i c_i z^i$ and $q_N=z^2p_N$, with $A_N=p_N(T_N)T_N^2$.\n\nEquation (1) supplies the coefficient bound and its quadratic consequence:\n\n$$\\sum_i(i+1)|c_i|\\le L_N,\\qquad \\sum_i(i+2)|c_i|\\le2L_N.$$\n\nFor contractions $X,Y$, the telescoping estimate for powers therefore gives\n\n$$\\|q_N(X)-q_N(Y)\\|\\le2L_N\\|X-Y\\|.$$\n\nThe amplification preserves products and the identity, so $q_N(\\widehat T_N)=\\widehat A_N$.\n\nUsing equation (4) for the contractions $T,\\widehat T_N$ now gives\n\n$$\\|q_N(T)-\\widehat A_N\\|\\le(2L_N)(2\\tau_{N+1})=4L_N\\tau_{N+1}=\\frac{\\gamma_{N+1}}6\\le\\gamma_{N+1}.$$\n\nThe construction chooses $\\tau_{N+1}$ after $L_N$ and all earlier Reach constants are known, so this comparison holds for the allowed representative of any $A_N\\in I_1(T_N)$.\n\nThis is the quantitative answer to the coefficient-control question raised by [Tao at 30:03–31:35](https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1803s).\n\nThe Split charges and the evaluation charge use disjoint indices in one tail from equation (2):\n\n$$\\underbrace{\\gamma_{n+1}+\\cdots+\\gamma_N}_{\\rho_N\\text{ from Splitting}}+\\underbrace{\\gamma_{N+1}}_{\\text{evaluation}}=\\sum_{n<m\\le N+1}\\gamma_m\\le\\frac{\\mu_n}{4}.$$\n\nWhen $N=n$, the Split sum is empty but the evaluation charge remains.\n\nConsequently the same ambient pairing has the lower bound\n\n$$\\operatorname{Re}\\langle q_N(T)\\xi,\\zeta\\rangle\\ge\\frac{\\mu_n}{2}-\\rho_N-\\gamma_{N+1}-\\delta_N\\ge\\frac{\\mu_n}{4}-\\delta_N>0.$$\n\nUniversal vanishing applies to this particular $q_N$, making its real pairing zero and completing the contradiction.\n\nFor a hand check, take illustrative values $n=2$, $N=4$, $\\mu_2=1/32$ and $\\delta_4\\le1/256$.\n\nThen $\\rho_4\\le6/4096$, $\\gamma_5\\le1/4096$, and the starting Fibers margin is $64/4096$.\n\n$$\\text{paper: }\\frac{64-6-1-16}{4096}=\\frac{41}{4096}>0,\\qquad \\text{Lean ordering: }\\frac{64-6-1-32}{4096}=\\frac{25}{4096}>0.$$\n\nIn Lean, `limit_step` concludes $\\mu_n/4\\le2\\delta_N$ under universal vanishing for every upper level. `no_invariant_subspace` sends the right side to zero with $n$ fixed. The same coarse inequality also gives a contradiction at any one level with $\\delta_N<\\mu_n/8$.\n\nIn this illustrative example the sharper stagewise caps give a positive margin even at $\\delta_4=\\mu_2/8$ in the Lean order of estimates.",
+        "expanded_markdown": "Write $q_N$ for the manuscript's polynomial $q$ chosen at level $N$, and retain $\\mu=\\mu_n$ from the fixed lower level.\n\nStarting with $\\operatorname{Re}\\langle C_Nv,w\\rangle\\ge\\mu/2$, follow these four pairings:\n\n$$\\langle C_Nv,w\\rangle\\ \\xrightarrow{\\ \\rho_N\\ }\\ \\langle A_Nv,w\\rangle\\ \\xrightarrow{\\ \\delta_N\\ }\\ \\langle\\widehat A_N\\xi,\\zeta\\rangle\\ \\xrightarrow{\\ \\gamma_{N+1}\\ }\\ \\langle q_N(T)\\xi,\\zeta\\rangle.$$\n\nEach arrow bounds the absolute difference of the pairings, so it can reduce the real part by at most the amount shown.\n\nFor the polynomial comparison, write $p_N(z)=\\sum_i c_i z^i$ and $q_N=z^2p_N$, with $A_N=p_N(T_N)T_N^2$.\n\nEquation (1) supplies the coefficient bound and its quadratic consequence:\n\n$$\\sum_i(i+1)|c_i|\\le L_N,\\qquad \\sum_i(i+2)|c_i|\\le2L_N.$$\n\nFor contractions $X,Y$, the telescoping estimate for powers therefore gives\n\n$$\\|q_N(X)-q_N(Y)\\|\\le2L_N\\|X-Y\\|.$$\n\nThe amplification preserves products and the identity, so $q_N(\\widehat T_N)=\\widehat A_N$.\n\nUsing equation (4) for the contractions $T,\\widehat T_N$ now gives\n\n$$\\|q_N(T)-\\widehat A_N\\|\\le(2L_N)(2\\tau_{N+1})=4L_N\\tau_{N+1}=\\frac{\\gamma_{N+1}}6\\le\\gamma_{N+1}.$$\n\nThe construction chooses $\\tau_{N+1}$ after $L_N$ and all earlier Reach constants are known, so this comparison holds for the allowed representative of any $A_N\\in I_1(T_N)$.\n\nThis is the quantitative answer to the coefficient-control question raised by [Tao at 30:03–31:35](https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1803s).\n\nThe Split charges and the evaluation charge use disjoint indices in one tail from equation (2):\n\n$$\\underbrace{\\gamma_{n+1}+\\cdots+\\gamma_N}_{\\rho_N\\text{ from Splitting}}+\\underbrace{\\gamma_{N+1}}_{\\text{evaluation}}=\\sum_{n<m\\le N+1}\\gamma_m\\le\\frac{\\mu_n}{4}.$$\n\nWhen $N=n$, the Split sum is empty but the evaluation charge remains.\n\nConsequently the same ambient pairing has the lower bound\n\n$$\\operatorname{Re}\\langle q_N(T)\\xi,\\zeta\\rangle\\ge\\frac{\\mu_n}{2}-\\rho_N-\\gamma_{N+1}-\\delta_N\\ge\\frac{\\mu_n}{4}-\\delta_N>0.$$\n\nUniversal vanishing applies to this particular $q_N$, making its real pairing zero and completing the contradiction.\n\nFor a hand check, take illustrative values $n=2$, $N=4$, $\\mu_2=1/32$ and $\\delta_4\\le1/256$.\n\nThen $\\rho_4\\le6/4096$, $\\gamma_5\\le1/4096$, and the starting Fibers margin is $64/4096$.\n\n$$\\text{paper: }\\frac{64-6-1-16}{4096}=\\frac{41}{4096}>0,\\qquad \\text{Lean ordering: }\\frac{64-6-1-32}{4096}=\\frac{25}{4096}>0.$$\n\nIn Lean, `limit_step` concludes $\\mu_n/4\\le2\\delta_N$ under universal vanishing for every upper level. `no_invariant_subspace` sends the right side to zero with $n$ fixed. The same coarse inequality also gives a contradiction at any one level with $\\delta_N<\\mu_n/8$.\n\nIn this illustrative example the sharper stagewise caps give a positive margin even at $\\delta_4=\\mu_2/8$ in the Lean order of estimates.\n\nIn Lean, `IspMinimal.Tower.no_invariant_subspace` fixes the lower level $b+1$. Under the vanishing assumption, `IspMinimal.Tower.limit_step` gives $\\mu_{b+1}/4\\le 2\\delta_{b+1+k}$ for every height $k$. Lean sends the right-hand side to zero, contradicting positivity of $\\mu_{b+1}$.",
         "reading": {
           "previous_clue": "There is a fixed mu_n/2 starting margin; rho_N and gamma_(N+1) lie in one tail; the projection error tends to zero.",
           "proof_obligation": "Select one N, extract its q_N, and put exactly that polynomial and original unit pair into both sides of the contradiction.",
@@ -23538,6 +23577,13 @@
             "kind": "lean-source",
             "locator": "IspMinimal.Tower.limit_step; Minimal/Limit.lean lines 496-529",
             "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L496-L529",
+            "credit": "Claude (Anthropic)"
+          },
+          {
+            "id": 18,
+            "kind": "lean",
+            "locator": "IspMinimal.Tower.no_invariant_subspace, lines 587–596",
+            "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Limit.lean#L587-L596",
             "credit": "Claude (Anthropic)"
           }
         ],
@@ -24051,6 +24097,18 @@
             ],
             "basis": [
               "See the passage review for the checked inference and the archive receipt for the return."
+            ]
+          },
+          {
+            "id": "lean-closes-using-projection-convergence",
+            "field": "expanded",
+            "start": 2861,
+            "end": 3143,
+            "sha256": "a9b577a3ea4df01c6452afd54d71907586c66f2c293469c622ef4c697af9666f",
+            "state": "checked-source",
+            "source_ids": [
+              1,
+              18
             ]
           }
         ]
@@ -25706,10 +25764,10 @@
       }
     },
     "lean-hilbert-witness": {
-      "Statement.HilbertSpaceForm": {
-        "annotation_sha256": "722bf2f8a27fd9f8dcc812100efdbbc3a334813ea89698dde032f904e5691980",
+      "Statement.ISP": {
+        "annotation_sha256": "a9ef437ef493ff0a66748470ca12a7b5ccb92151d12dfe1f4865701f5aa0ac9b",
         "paper_span_sha256": "b92b0b6a8660300b2ec855dd7f2d68b9534715aec28e6baf021dbafcf3ac4684",
-        "expanded_markdown": "The existential binders first choose $H$ and its `NormedAddCommGroup`, `InnerProductSpace ℂ` and `CompleteSpace` structures.\n\nThe remaining conjunction supplies separability, infinite dimension and an operator with the same closedness, forward-invariance and bottom-or-top clause as `OnL2`.\n\n`IspMinimal.theorem` fills these binders with $\\ell^2$, uses `inferInstance` for the three structures, and attaches the two explicit ambient theorems and the operator-existence theorem.\n\nMathlib’s pinned `lp.normedAddCommGroup`, `lp.instInnerProductSpace` and `lp.completeSpace` supply the norm, inner product and completeness of this $p=2$ sequence space.\n\nThe separability proof uses the dense complex span of the countably many coordinate vectors and separability of that span.\n\nThe infinite-dimensionality proof makes those coordinate vectors an infinite orthonormal, hence linearly independent, family.\n\nThis is an existential repackaging of the same existence theorem, with the ambient Hilbert assumptions made explicit.",
+        "expanded_markdown": "The displayed code belongs to `Statement.ISP`. The existential formulation lives in `Statement.HilbertSpaceForm` and is proved by `Solution.hilbert_space_form`.\n\nThe existential binders first choose $H$ and its `NormedAddCommGroup`, `InnerProductSpace ℂ` and `CompleteSpace` structures.\n\nThe remaining conjunction supplies separability, infinite dimension and an operator with the same closedness, forward-invariance and bottom-or-top clause as `OnL2`.\n\n`IspMinimal.theorem` fills these binders with $\\ell^2$, uses `inferInstance` for the three structures, and attaches the two explicit ambient theorems and the operator-existence theorem.\n\nMathlib’s pinned `lp.normedAddCommGroup`, `lp.instInnerProductSpace` and `lp.completeSpace` supply the norm, inner product and completeness of this $p=2$ sequence space.\n\nThe separability proof uses the dense complex span of the countably many coordinate vectors and separability of that span.\n\nThe infinite-dimensionality proof makes those coordinate vectors an infinite orthonormal, hence linearly independent, family.\n\nThis is an existential repackaging of the same existence theorem, with the ambient Hilbert assumptions made explicit.",
         "reading": {
           "previous_clue": "The universal ISP definition lists the ambient assumptions needed for the contradiction.",
           "proof_obligation": "Supply a complete separable infinite-dimensional complex Hilbert witness and explain the source anchor.",
@@ -25773,6 +25831,20 @@
             "locator": "lean/Minimal/Main.lean · IspMinimal.ℓ2_not_finiteDimensional · lines 59–66",
             "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Minimal/Main.lean#L59-L66",
             "credit": "Claude (Anthropic); upstream Lean development"
+          },
+          {
+            "id": 9,
+            "kind": "lean",
+            "locator": "Statement.ISP, lines 27–28",
+            "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Statement.lean#L27-L28",
+            "credit": "Claude (Anthropic)"
+          },
+          {
+            "id": 10,
+            "kind": "lean",
+            "locator": "Solution.hilbert_space_form, lines 31–33",
+            "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/Solution.lean#L31-L33",
+            "credit": "Claude (Anthropic)"
           }
         ],
         "packet": "12-lean-and-context",
@@ -25781,8 +25853,8 @@
           {
             "id": "L12-S028",
             "field": "expanded",
-            "start": 0,
-            "end": 124,
+            "start": 162,
+            "end": 286,
             "sha256": "d0e25b3ffb338e84f194abd0b4c7319a9a4e0bae3f0fbb97e43fc7c0951d7c5d",
             "state": "checked-source",
             "source_ids": [
@@ -25795,8 +25867,8 @@
           {
             "id": "L12-S029",
             "field": "expanded",
-            "start": 126,
-            "end": 290,
+            "start": 288,
+            "end": 452,
             "sha256": "ac5fec2f36e3e8763b77ef24b6b507385595194bfac0bff5965f06592ede715f",
             "state": "checked-source",
             "source_ids": [
@@ -25811,8 +25883,8 @@
           {
             "id": "L12-S030",
             "field": "expanded",
-            "start": 292,
-            "end": 477,
+            "start": 454,
+            "end": 639,
             "sha256": "7feb35266a1bbdaedb2e50d2aabe98b150631289d547d7b6ec6bd4601b8c3099",
             "state": "checked-source",
             "source_ids": [
@@ -25825,8 +25897,8 @@
           {
             "id": "L12-S031",
             "field": "expanded",
-            "start": 479,
-            "end": 648,
+            "start": 641,
+            "end": 810,
             "sha256": "e46e79b15b687a016aa2b6678d0714cd7667aa0600f4cf2571d116250b34d3c6",
             "state": "checked-source",
             "source_ids": [
@@ -25839,8 +25911,8 @@
           {
             "id": "L12-S032",
             "field": "expanded",
-            "start": 650,
-            "end": 772,
+            "start": 812,
+            "end": 934,
             "sha256": "27ea6c988fe983cf867e170bda08afb2b8707c9e4e7af0f8a8a2519628e2d26a",
             "state": "checked-source",
             "source_ids": [
@@ -25853,8 +25925,8 @@
           {
             "id": "L12-S033",
             "field": "expanded",
-            "start": 774,
-            "end": 899,
+            "start": 936,
+            "end": 1061,
             "sha256": "a0c638352df7811d0357f2bfd0e325b235fa2c62fd57edeb774af48c418a348f",
             "state": "checked-source",
             "source_ids": [
@@ -25867,8 +25939,8 @@
           {
             "id": "L12-S034",
             "field": "expanded",
-            "start": 901,
-            "end": 1018,
+            "start": 1063,
+            "end": 1180,
             "sha256": "318ef73899fa1aab6374515d6dce86fc488307cd67f520705e8d90d527a9034b",
             "state": "checked-source",
             "source_ids": [
@@ -25881,48 +25953,28 @@
             ]
           },
           {
-            "id": "TA-short-0",
+            "id": "isp-and-existential-form",
             "field": "short",
             "start": 0,
-            "end": 87,
-            "sha256": "2d395a8a8c772fa2e9a95f825ddda0d32ca0b38ec7b21055992750eb7f14a465",
-            "state": "type-a-editorial-review",
+            "end": 281,
+            "sha256": "a9ef437ef493ff0a66748470ca12a7b5ccb92151d12dfe1f4865701f5aa0ac9b",
+            "state": "checked-source",
             "source_ids": [
-              1,
-              2
-            ],
-            "basis": [
-              "See the passage review for the checked inference and the archive receipt for the return."
+              9,
+              2,
+              10
             ]
           },
           {
-            "id": "TA-short-88",
-            "field": "short",
-            "start": 88,
-            "end": 149,
-            "sha256": "ae4e725b4773fa413daed60cb95fc7e5d268feb2a15404800453a1cf87cbae63",
-            "state": "type-a-editorial-review",
+            "id": "identify-printed-definition-before-comparing",
+            "field": "expanded",
+            "start": 0,
+            "end": 160,
+            "sha256": "2017509ade597c9c45640f76eecb84574b351ee943ead8934ce302350c2c0c31",
+            "state": "checked-source",
             "source_ids": [
-              1,
-              2
-            ],
-            "basis": [
-              "See the passage review for the checked inference and the archive receipt for the return."
-            ]
-          },
-          {
-            "id": "TA-short-150",
-            "field": "short",
-            "start": 150,
-            "end": 242,
-            "sha256": "05126c4ef1ec00c23774c311db0a24bac97069e92ce457632054d0cb1f4d55b2",
-            "state": "type-a-editorial-review",
-            "source_ids": [
-              1,
-              2
-            ],
-            "basis": [
-              "See the passage review for the checked inference and the archive receipt for the return."
+              9,
+              10
             ]
           }
         ]

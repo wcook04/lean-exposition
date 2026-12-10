@@ -342,6 +342,12 @@
             "title": "Terence Tao’s walkthrough · Summarize the two scales of the construction",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3758s",
             "where": "62:38–63:46"
+          },
+          {
+            "ref": "tao-intro-tower-to-limit-127",
+            "title": "Terence Tao’s walkthrough · Assemble finite operators into a limit",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=127s",
+            "where": "2:07–2:35"
           }
         ]
       }
@@ -487,10 +493,10 @@
         "text": "",
         "citations": [
           {
-            "ref": "tao-live-reading",
-            "title": "Terence Tao’s live reading",
-            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1678s",
-            "where": "27:58–30:10"
+            "ref": "tao-quadratic-ideal-1674",
+            "title": "Terence Tao’s walkthrough · Identify the two shift factors",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1674s",
+            "where": "27:54–28:17"
           },
           {
             "ref": "claude-isp-paper",
@@ -580,6 +586,12 @@
             "title": "Terence Tao’s walkthrough · Find the coefficient estimate",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1740s",
             "where": "29:00–29:57"
+          },
+          {
+            "ref": "tao-block-quadratic-lipschitz-1791",
+            "title": "Terence Tao’s walkthrough · Control how polynomial evaluation changes",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1791s",
+            "where": "29:51–30:55"
           }
         ]
       }
@@ -704,10 +716,10 @@
         "text": "",
         "citations": [
           {
-            "ref": "tao-live-reading",
-            "title": "Terence Tao’s live reading",
-            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2310s",
-            "where": "38:30–40:18"
+            "ref": "tao-multiplier-cancellation-2322",
+            "title": "Terence Tao’s walkthrough · Recall where the auxiliary polynomial comes from",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2322s",
+            "where": "38:42–38:58"
           },
           {
             "ref": "claude-isp-paper",
@@ -838,7 +850,12 @@
           "name": "IspMinimal.lemma2",
           "file": "Minimal/Lemma2.lean",
           "relation": "states",
-          "fidelity": "unassessed"
+          "fidelity": "same",
+          "lines": [
+            45,
+            49
+          ],
+          "fidelity_note": "Lean calls the old dimension q and indexes the new slots by Fin (d + 1). The condition 2 ≤ d gives the paper’s D ≥ 3. The new block, positive margin, and three conclusions are in the same existential statement."
         }
       ],
       "explanation": {
@@ -867,6 +884,17 @@
       "topic": "blocks",
       "status": "new",
       "lean": [
+        {
+          "name": "IspMinimal.lemma2",
+          "file": "Minimal/Lemma2.lean",
+          "lines": [
+            52,
+            54
+          ],
+          "relation": "states",
+          "fidelity": "same",
+          "fidelity_note": "The two norm ceilings and endpoint floors match, and the conclusion uses a witness in I1. The inner-product argument order follows Lean’s convention."
+        },
         {
           "name": "IspMinimal.qual_reach",
           "file": "Minimal/Lemma2Reach.lean",
@@ -916,7 +944,11 @@
           "name": "IspMinimal.split",
           "file": "Minimal/Lemma2Split.lean",
           "relation": "part",
-          "fidelity": "unassessed"
+          "fidelity": "unassessed",
+          "lines": [
+            310,
+            316
+          ]
         }
       ],
       "explanation": {
@@ -933,6 +965,12 @@
             "title": "Claude (Anthropic), paper",
             "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L66-L66",
             "where": "Lemma 3.2(c), Split"
+          },
+          {
+            "ref": "tao-split-566",
+            "title": "Terence Tao’s walkthrough · Approximate two endpoint actions with one operator",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=566s",
+            "where": "9:26–10:00"
           }
         ]
       }
@@ -960,6 +998,12 @@
             "title": "Terence Tao’s walkthrough · Translate a mixed-basis row into slots",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2588s",
             "where": "43:08–44:02"
+          },
+          {
+            "ref": "tao-coupled-slot-operator-2349",
+            "title": "Terence Tao’s walkthrough · Distinguish the repeated shift from the coupled shift",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2349s",
+            "where": "39:09–40:17"
           }
         ]
       }
@@ -1057,6 +1101,12 @@
             "title": "Claude (Anthropic), paper",
             "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L75-L75",
             "where": "Lemma 3.2, construction of S"
+          },
+          {
+            "ref": "tao-typewriter-shift-2684",
+            "title": "Terence Tao’s walkthrough · Read the d-step identity and the one-step perturbation",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2684s",
+            "where": "44:44–45:29"
           }
         ]
       }
@@ -1111,6 +1161,12 @@
             "title": "Terence Tao’s walkthrough · Give the norm comparison and power identity separate roles",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2684s",
             "where": "44:44–45:31"
+          },
+          {
+            "ref": "tao-return-chain-powers-2635",
+            "title": "Terence Tao’s walkthrough · Follow the weighted return along the chain",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2635s",
+            "where": "43:55–44:24"
           }
         ]
       }
@@ -1127,7 +1183,11 @@
           "name": "IspMinimal.lemma2",
           "file": "Minimal/Lemma2.lean",
           "relation": "part",
-          "fidelity": "unassessed"
+          "fidelity": "unassessed",
+          "lines": [
+            66,
+            72
+          ]
         }
       ]
     },
@@ -1256,6 +1316,12 @@
             "title": "Terence Tao’s walkthrough · Check Kimi’s selector explanation against the paper",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3514s",
             "where": "58:34–59:39"
+          },
+          {
+            "ref": "tao-quadratic-selectors-2834",
+            "title": "Terence Tao’s walkthrough · Build the two endpoint selectors",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2834s",
+            "where": "47:14–48:39"
           }
         ]
       }
@@ -1440,10 +1506,10 @@
         "text": "",
         "citations": [
           {
-            "ref": "tao-live-reading",
-            "title": "Terence Tao’s live reading",
-            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2164s",
-            "where": "36:04–37:16"
+            "ref": "tao-choose-tolerance-2173",
+            "title": "Terence Tao’s walkthrough · Choose the tolerance after the block fixes the coefficient bound",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=2173s",
+            "where": "36:13–37:16"
           },
           {
             "ref": "claude-isp-paper",
@@ -1559,10 +1625,10 @@
         "text": "",
         "citations": [
           {
-            "ref": "tao-live-reading",
-            "title": "Terence Tao’s live reading",
-            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1176s",
-            "where": "19:36–21:46"
+            "ref": "tao-endpoint-embedding-1225",
+            "title": "Terence Tao’s walkthrough · Recover the old vector from either endpoint",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1225s",
+            "where": "20:25–21:06"
           },
           {
             "ref": "claude-isp-paper",
@@ -1703,7 +1769,18 @@
           "fidelity": "weaker",
           "fidelity_note": "The contraction bound is shared. On the constructed tower, Lean gives the approximation estimate on each embedded finite stage. The paper states a global operator-norm estimate for its compatible extensions. Lean constructs T by a strong limit of zero extensions. `Minimal/Limit.lean:268–272` and `DEVIATIONS.md` F1."
         }
-      ]
+      ],
+      "explanation": {
+        "text": "",
+        "citations": [
+          {
+            "ref": "tao-tower-operator-limit-789",
+            "title": "Terence Tao’s walkthrough · Use the tolerance tail to get a Cauchy sequence",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=789s",
+            "where": "13:09–13:49"
+          }
+        ]
+      }
     },
     {
       "id": "polynomial-invariance",
@@ -1717,7 +1794,11 @@
           "name": "IspMinimal.Tower.no_invariant_subspace",
           "file": "Minimal/Limit.lean",
           "relation": "part",
-          "fidelity": "unassessed"
+          "fidelity": "unassessed",
+          "lines": [
+            571,
+            581
+          ]
         }
       ],
       "explanation": {
@@ -1752,6 +1833,12 @@
             "title": "Terence Tao’s walkthrough · Compare the zero and positive pairings",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1952s",
             "where": "32:32–32:57"
+          },
+          {
+            "ref": "tao-polynomial-invariance-3653",
+            "title": "Terence Tao’s walkthrough · Negate the all-zero orbit-pairing condition",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3653s",
+            "where": "60:53–61:18"
           }
         ]
       }
@@ -1871,6 +1958,12 @@
             "title": "Terence Tao’s walkthrough · Turn closeness into a path count",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1352s",
             "where": "22:32–23:19"
+          },
+          {
+            "ref": "tao-path-mean-square-3345",
+            "title": "Terence Tao’s walkthrough · Ask why repeated endpoint choices stay close on average",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=3345s",
+            "where": "55:45–56:24"
           }
         ]
       }
@@ -1941,6 +2034,12 @@
             "title": "Terence Tao’s walkthrough · Choose a witness for each good path",
             "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1495s",
             "where": "24:55–25:18"
+          },
+          {
+            "ref": "tao-choose-the-good-path-witness-1478",
+            "title": "Terence Tao’s walkthrough · Use Reach on a good path",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1478s",
+            "where": "24:38–25:18"
           }
         ]
       }
@@ -1991,6 +2090,12 @@
             "title": "Claude (Anthropic), paper",
             "url": "https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex#L104-L104",
             "where": "Section 5, Splitting"
+          },
+          {
+            "ref": "tao-splitting-1597",
+            "title": "Terence Tao’s walkthrough · Reuse Split at each level of the induction",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1597s",
+            "where": "26:37–27:02"
           }
         ]
       }
@@ -2118,12 +2223,28 @@
       "status": "new",
       "lean": [
         {
-          "name": "IspMinimal.Tower.sum_gam_le",
-          "file": "Minimal/Tower.lean",
+          "name": "IspMinimal.Tower.no_invariant_subspace",
+          "file": "Minimal/Limit.lean",
           "relation": "proof",
-          "fidelity": "unassessed"
+          "fidelity": "unassessed",
+          "lines": [
+            587,
+            596
+          ],
+          "link_note": "Lean holds the lower index fixed and lets the higher projection errors tend to zero."
         }
-      ]
+      ],
+      "explanation": {
+        "text": "",
+        "citations": [
+          {
+            "ref": "tao-limit-final-contradiction-1911",
+            "title": "Terence Tao’s walkthrough · Keep the positive pairing after all three losses",
+            "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE&t=1911s",
+            "where": "31:51–32:15"
+          }
+        ]
+      }
     },
     {
       "id": "lean-tower-interface",
@@ -2247,10 +2368,15 @@
       "status": "new",
       "lean": [
         {
-          "name": "Statement.HilbertSpaceForm",
+          "name": "Statement.ISP",
           "file": "Statement.lean",
-          "relation": "part",
-          "fidelity": "unassessed"
+          "relation": "defines",
+          "fidelity": "unassessed",
+          "lines": [
+            27,
+            28
+          ],
+          "link_note": "This is the universal quantifier in the displayed positive conjecture."
         }
       ]
     },
