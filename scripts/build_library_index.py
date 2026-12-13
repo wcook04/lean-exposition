@@ -2,6 +2,11 @@
 """Write the library's one home page, its catalog and its search data.
 
 Usage: build_library_index.py OUT [PAPER...]
+       build_library_index.py OUT --listing-only
+
+For links or editorial changes, --listing-only preserves the published set of
+local editions, their counts and exact search shards. Use a full build after
+changing an edition.
 OUT is the published library (a checkout of wcook04/library, or a folder served as /library/).
 It receives index.html, 404.html, catalog.json and _index/ (the page's stylesheet, script, fonts
 and one search file per published paper). With PAPER names, only those library papers are
@@ -257,6 +262,7 @@ SECTIONS = [
     ("companion", "My explanations of other people’s results",
      "I wrote these explanations with AI. Where I include the original paper or the formaliser’s guide, I list it first."),
     ("essays", "Essays", "Read the original essays with explanations and sources beside the text."),
+    ("studies", "Benchmark studies", "Compare the published task or statement with the examples that earned a score."),
     ("own", "My research",
      "I worked on eight of Paul Erdős’s problems with AI agents. For each problem there’s a short paper and a longer "
      "record, with Lean proofs of selected statements. You can also read #257 alongside its Lean here. The counterexample "
@@ -266,7 +272,7 @@ SECTIONS = [
 
 # Short names for the section links under the introduction.
 JUMP = {"lead": "Lead papers", "research": "Other researchers", "companion": "Explanations",
-        "essays": "Essays", "own": "My research"}
+        "essays": "Essays", "studies": "Benchmark studies", "own": "My research"}
 
 # Who the credit goes to. The colour only repeats the label printed on the entry.
 PROVENANCE = [
@@ -529,7 +535,7 @@ def write_assets(out: Path, entries: list[dict]) -> str:
     return hashlib.sha256((css + js).encode()).hexdigest()[:10]
 
 
-EDITORIAL = ("tier", "kind", "provenance", "provenance_label", "credits", "versions", "where", "mark")
+EDITORIAL = ("format", "material", "subjects", "start", "tier", "kind", "provenance", "provenance_label", "credits", "versions", "where", "mark")
 
 
 def family_film(want: dict) -> dict | None:
@@ -556,9 +562,58 @@ def with_film(entry: dict, film_id: str | None) -> dict:
     return {**entry, "versions": versions}
 
 
+def validate_listing(rows: list[dict]) -> None:
+    """A remote reader must remain usable even without a local edition."""
+    ids = set()
+    for row in rows:
+        pid = row["id"]
+        if pid in ids or not re.fullmatch(r"[a-z0-9-]+", pid):
+            raise ValueError(f"Duplicate or invalid library id: {pid}")
+        ids.add(pid)
+        if row.get("format") not in {"reader", "paper"}:
+            raise ValueError(f"Missing library format for {pid}")
+        subjects = row.get("subjects")
+        if (not isinstance(subjects, list) or not subjects or len(set(subjects)) != len(subjects)
+                or not all(re.fullmatch(r"[a-z0-9-]+", topic) for topic in subjects)
+                or not row.get("material") or not row.get("start", "").strip()):
+            raise ValueError(f"Missing or invalid reading guidance for {pid}")
+        if not row.get("library") or row.get("href"):
+            if not all(row.get(key) for key in ("title", "authors", "href")):
+                raise ValueError(f"Incomplete external listing for {pid}")
+            if not row["href"].startswith("https://"):
+                raise ValueError(f"Expected an external HTTPS address for {pid}")
+        map_ids = set()
+        for version in row.get("versions", []):
+            if version.get("role") == "map":
+                mid = version.get("id", "")
+                if not re.fullmatch(r"[a-z0-9-]+", mid) or mid in map_ids or not version.get("action"):
+                    raise ValueError(f"Missing or duplicate map guidance for {pid}")
+                map_ids.add(mid)
+            if not version["href"].startswith((BASE, "https://")):
+                raise ValueError(f"Invalid version link for {pid}")
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     only = set(sys.argv[2:])
+    retained = {}
+    if "--listing-only" in only:
+        if len(only) != 1:
+            raise ValueError("--listing-only uses the current catalog, not a paper selection")
+        current = json.loads((out / "catalog.json").read_text())
+        local = [p for p in current["papers"] if p["here"]]
+        retained = {p["id"]: p for p in local}
+        if current.get("schema") != "library-catalog/3" or not retained or len(retained) != len(local):
+            raise ValueError("Expected the current published library catalog")
+        only = set(retained)
+        for pid, record in retained.items():
+            if not re.fullmatch(r"[a-z0-9-]+", pid) or not (out / pid / "index.html").is_file():
+                raise ValueError(f"Missing published reader for {pid}")
+            if record["search"]:
+                shard = out / "_index" / "search" / f"{pid}.json"
+                if (record["search"] != f"{BASE}_index/search/{pid}.json"
+                        or json.loads(shard.read_text())["paper"] != pid):
+                    raise ValueError(f"Search shard identity differs for {pid}")
     instances, mounts = {}, []
     for path in sorted((ROOT / "instances").glob("*/instance.json")):
         inst = json.loads(path.read_text())
@@ -574,6 +629,7 @@ def main() -> None:
         mounts.append(inst["id"])
     listing_doc = json.loads((ASSETS / "papers.json").read_text())
     listing = listing_doc["papers"]
+    validate_listing(listing)
     spec = family_film(listing_doc.get("film") or {})
     # A standalone artifact keeps its source and build outside this repository.
     # It participates in the shelf when its verified export is already present.
@@ -593,9 +649,11 @@ def main() -> None:
         instances[pid] = instance
         if pid not in mounts:
             mounts.append(pid)
+    if retained and retained.keys() != instances.keys():
+        raise ValueError(f"Cannot drop published readers: {sorted(retained.keys() - instances.keys())}")
     listed = {p["id"] for p in listing if p.get("library")}
     # A library paper published but not yet in papers.json is listed after the others, without a sentence.
-    listing += [{"id": pid, "library": True} for pid in instances if pid not in listed]
+    listing += [{"id": pid, "library": True, "format": "reader"} for pid in instances if pid not in listed]
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "_index" / "search").mkdir(parents=True, exist_ok=True)
@@ -619,7 +677,12 @@ def main() -> None:
                 pages.append({"title": "The authors’ PDF", "href": pdf})
             # Further pages the index entry names itself (papers.json `pages`), after the instance's own.
             pages += item.get("pages", [])
-            counts, search = library_facts(out, inst) if (out / paper / "edition").exists() else ({}, None)
+            if retained:
+                counts, search = retained[paper]["counts"], None
+                if retained[paper]["search"]:
+                    shards[paper] = retained[paper]["search"]
+            else:
+                counts, search = library_facts(out, inst) if (out / paper / "edition").exists() else ({}, None)
             entry = {
                 "id": paper, "title": inst["title"], "authors": inst["authors"], "href": f"{BASE}{paper}/",
                 "sentence": item.get("sentence", ""), "credit": inst.get("companion_credit", ""),
@@ -627,6 +690,8 @@ def main() -> None:
             }
             # The index's own editorial fields: section, labels, credits by role and the versions offered.
             entry.update({k: item[k] for k in EDITORIAL if k in item})
+            if item.get("artifact") and item.get("href"):
+                entry["versions"] = [{"label": "Library edition", "href": entry["href"]}, *entry["versions"]]
             entry = with_film(entry, item.get("film"))
             if search:
                 (out / "_index" / "search" / f"{paper}.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")))

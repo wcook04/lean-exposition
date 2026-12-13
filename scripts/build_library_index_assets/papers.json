@@ -1,6 +1,6 @@
 {
  "schema": "library-index-papers/2",
- "meaning": "The library index's list of papers, in the order the page shows them. Order: the significance of the result, with work by other researchers before Will Cook's companion writing, and his own research last. tier places an entry in a section (lead, research, companion, essays, own); kind names what the reader opens; provenance and provenance_label name who produced or supported the result (the colour is secondary to the label); credits give each role separately; versions are the direct choices shown on the entry, the first being the main one. An entry with \"library\": true is built here from instances/<id>/ (or, with \"artifact\": true, exported into the library by its own repository) and is listed only once published; its title, authors and counts come from its instance and edition. Any other entry keeps its current site's fields, read from the files named in counted_from. film names a short video in site/src/app/family.json; the entry offers it as its last version, with its running time.",
+ "meaning": "The library index's list of papers, in the order the page shows them. Order: the significance of the result, with work by other researchers before Will Cook's companion writing, and his own research last. tier places an entry in a section (lead, research, companion, essays, studies, own); kind names what the reader opens; provenance and provenance_label name who produced or supported the result (the colour is secondary to the label); credits give each role separately; versions are the direct choices shown on the entry, the first being the main one. format distinguishes a reader from a paper link. An entry with \"library\": true is built here from instances/<id>/ (or, with \"artifact\": true, exported into the library by its own repository) and can name a stand-alone reader in href until that edition arrives; its title, authors and counts come from its instance and edition. Any other entry keeps its current site's fields, read from the files named in counted_from. film names a short video in site/src/app/family.json; the entry offers it as its last version, with its running time. material names the underlying text. subjects can cross shelves. start describes a first action in this particular edition.",
  "papers": [
   {
    "id": "navier-stokes",
@@ -39,7 +39,14 @@
      "label": "Original PDF",
      "href": "/library/navier-stokes/pdf/paper.pdf"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "maths",
+    "physics"
+   ],
+   "start": "Follow the construction back to the inequalities required of the numerical certificate."
   },
   {
    "id": "euler",
@@ -78,38 +85,153 @@
      "label": "Original PDF",
      "href": "/library/euler/pdf/paper.pdf"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "maths",
+    "physics"
+   ],
+   "start": "Find where the vorticity becomes infinite and compare that step with the linked Lean statement."
   },
   {
    "id": "riemann-hypothesis",
    "library": true,
    "artifact": true,
-   "sentence": "An account of the argument in the Lean community’s Riemann Hypothesis project, with its passages linked to that Lean.",
+   "sentence": "Compare the steps in two accounts of a proposed proof with the linked Lean statements. The links do not establish the Riemann Hypothesis.",
    "tier": "research",
-   "kind": "Community account · Community Lean",
+   "kind": "Two outlines with Lean references",
    "provenance": "community",
-   "provenance_label": "Credit: the Lean community",
+   "provenance_label": "Two independent accounts",
    "credits": [
     [
-     "Account",
+     "First outline",
+     "Michael O. Rubinstein"
+    ],
+    [
+     "Second account",
      "Qui Vincit and Fable"
     ],
     [
      "Lean",
-     "The Lean community’s riemann-hypothesis project"
+     "Levent Alpöge with Claude and the Lean community project"
     ],
     [
      "Links and notes",
-     "Made with AI and not reviewed by the account’s authors"
+     "Made with AI and not reviewed by the authors"
     ]
    ],
    "versions": [
     {
-     "label": "Community account",
-     "href": "/library/riemann-hypothesis/",
-     "note": "linked to the Lean"
+     "label": "Rubinstein’s outline",
+     "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"
+    },
+    {
+     "label": "Qui Vincit and Fable’s account",
+     "href": "https://wcook04.github.io/riemann-hypothesis-reader/"
     }
-   ]
+   ],
+   "title": "The Riemann Hypothesis • two accounts of a proposed proof",
+   "authors": [
+    "Michael O. Rubinstein",
+    "Qui Vincit and Fable"
+   ],
+   "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/",
+   "format": "reader",
+   "material": "outline",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Choose an outline and check what its Lean references say about a particular step."
+  },
+  {
+   "id": "adriazola-arithmetic-criterion",
+   "title": "An Arithmetic Criterion for the Riemann Hypothesis",
+   "authors": [
+    "Jimmie Adriazola"
+   ],
+   "href": "https://wcook04.github.io/proof-reader/#/adriazola-arithmetic-criterion",
+   "format": "reader",
+   "tier": "research",
+   "kind": "Paper and Lean audit",
+   "provenance": "academic",
+   "provenance_label": "Credit: Jimmie Adriazola",
+   "sentence": "Follow the argument from the numbered results to Hypothesis 6.1, which remains open. The criterion is conditional.",
+   "credits": [
+    [
+     "Paper and Lean audit",
+     "Jimmie Adriazola"
+    ]
+   ],
+   "versions": [
+    {
+     "label": "Open in Proof Reader",
+     "href": "https://wcook04.github.io/proof-reader/#/adriazola-arithmetic-criterion"
+    }
+   ],
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Trace the criterion back to Hypothesis 6.1 and see which assumption is still open."
+  },
+  {
+   "id": "vp-vnp",
+   "title": "VP versus VNP",
+   "authors": [
+    "OpenAI",
+    "Anthropic"
+   ],
+   "href": "https://wcook04.github.io/vp-vnp-reader/",
+   "tier": "research",
+   "kind": "Paired papers with Lean",
+   "provenance_label": "Papers and Lean by OpenAI and Anthropic",
+   "sentence": "Compare two arguments about the size of arithmetic circuits. Switch papers at a linked passage to see how the other team approaches the same step.",
+   "credits": [
+    [
+     "Source",
+     "Papers and Lean by OpenAI and Anthropic"
+    ],
+    [
+     "Reader",
+     "Will Cook, with AI assistance"
+    ]
+   ],
+   "versions": [
+    {
+     "label": "Compare the papers",
+     "href": "https://wcook04.github.io/vp-vnp-reader/"
+    },
+    {
+     "label": "OpenAI",
+     "href": "https://wcook04.github.io/vp-vnp-reader/openai/"
+    },
+    {
+     "label": "Anthropic",
+     "href": "https://wcook04.github.io/vp-vnp-reader/anthropic/"
+    },
+    {
+     "label": "OpenAI argument map",
+     "href": "https://wcook04.github.io/vp-vnp-reader/openai/map/",
+     "role": "map",
+     "id": "openai",
+     "action": "Trace the quantitative lower bound through the OpenAI paper’s supporting results."
+    },
+    {
+     "label": "Anthropic argument map",
+     "href": "https://wcook04.github.io/vp-vnp-reader/anthropic/map/",
+     "role": "map",
+     "id": "anthropic",
+     "action": "Select the separation result and follow its dependencies in the Anthropic paper."
+    }
+   ],
+   "format": "reader",
+   "material": "comparison",
+   "subjects": [
+    "maths",
+    "computing"
+   ],
+   "start": "Open a linked passage in one paper and switch to its counterpart in the other."
   },
   {
    "id": "isp-hilbert-spaces",
@@ -120,14 +242,35 @@
    "provenance": "anthropic",
    "provenance_label": "Credit: Anthropic",
    "credits": [
-    ["Paper and Lean", "Claude (Anthropic)"],
-    ["Walkthrough", "Terence Tao. His live reading informed the annotations."]
+    [
+     "Paper and Lean",
+     "Claude (Anthropic)"
+    ],
+    [
+     "Walkthrough",
+     "Terence Tao. His live reading informed the annotations."
+    ]
    ],
    "versions": [
-    {"label": "Open reader", "href": "/library/isp-hilbert-spaces/"},
-    {"label": "Original PDF", "href": "/library/isp-hilbert-spaces/pdf/paper.pdf"},
-    {"label": "Terence Tao’s walkthrough", "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"}
-   ]
+    {
+     "label": "Open reader",
+     "href": "/library/isp-hilbert-spaces/"
+    },
+    {
+     "label": "Original PDF",
+     "href": "/library/isp-hilbert-spaces/pdf/paper.pdf"
+    },
+    {
+     "label": "Terence Tao’s walkthrough",
+     "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"
+    }
+   ],
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Find the operator on Hilbert space and follow the argument ruling out invariant subspaces."
   },
   {
    "id": "talagrand-parisi",
@@ -162,7 +305,14 @@
      "label": "Original PDF",
      "href": "/library/talagrand-parisi/pdf/paper.pdf"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "physics",
+    "maths"
+   ],
+   "start": "Follow the upper and lower bounds for the free energy to the Parisi formula."
   },
   {
    "id": "quantum-programs",
@@ -194,7 +344,14 @@
      "label": "Original PDF",
      "href": "/library/quantum-programs/pdf/paper.pdf"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "computing",
+    "verification"
+   ],
+   "start": "Choose one quantum algorithm and check which correctness or resource claims have Lean statements."
   },
   {
    "id": "contextual-embeddings",
@@ -240,7 +397,14 @@
      "href": "https://doi.org/10.1145/3808269"
     }
    ],
-   "film": "short-proof-reader"
+   "film": "short-proof-reader",
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "computing",
+    "verification"
+   ],
+   "start": "Open one direction of the translation and follow the Lean proof that the round trip recovers the input."
   },
   {
    "id": "smtlib",
@@ -283,7 +447,14 @@
      "label": "Original PDF",
      "href": "https://smt-lib.org/papers/smt-lib-reference-v2.7-r2026-09-09.pdf"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "standard",
+   "subjects": [
+    "computing",
+    "verification"
+   ],
+   "start": "Compare a rule in the SMT-LIB grammar with its representation in Lean."
   },
   {
    "id": "physlib-gauge-theory",
@@ -320,8 +491,19 @@
      "label": "API map",
      "href": "https://wcook04.github.io/proof-reader/#/physlib-gauge-theory",
      "note": "read beside the Lean it cites"
+    },
+    {
+     "label": "All papers in Proof Reader",
+     "href": "https://wcook04.github.io/proof-reader/"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "reference",
+   "subjects": [
+    "physics",
+    "maths"
+   ],
+   "start": "Choose a definition on the authors’ API map and open the file it comes from."
   },
   {
    "id": "pcp",
@@ -377,7 +559,14 @@
      "label": "Exposition",
      "href": "/library/pcp/exposition/"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "exposition",
+   "subjects": [
+    "maths",
+    "computing"
+   ],
+   "start": "Start with the short explanation of the random checks and follow a claim to Troy Lee’s proof."
   },
   {
    "id": "quartic",
@@ -416,7 +605,14 @@
      "href": "/library/quartic/exposition/"
     }
    ],
-   "film": "short-quartic"
+   "film": "short-quartic",
+   "format": "reader",
+   "material": "exposition",
+   "subjects": [
+    "computing",
+    "maths"
+   ],
+   "start": "Compare the paper’s query bound with the theorem checked by Lean."
   },
   {
    "id": "qaoa-sk",
@@ -454,7 +650,14 @@
      "href": "/library/qaoa-sk/exposition/"
     }
    ],
-   "film": "short-sk-no-gap"
+   "film": "short-sk-no-gap",
+   "format": "reader",
+   "material": "exposition",
+   "subjects": [
+    "maths",
+    "physics"
+   ],
+   "start": "Trace the no-gaps theorem to OpenAI’s Lean code and distinguish it from the companion results."
   },
   {
    "id": "coupled-spring",
@@ -496,7 +699,14 @@
      "href": "/library/coupled-spring/",
      "note": "linked to the Lean"
     }
-   ]
+   ],
+   "format": "reader",
+   "material": "exposition",
+   "subjects": [
+    "physics",
+    "maths"
+   ],
+   "start": "Open the proof that the two springs have a local energy minimum at the origin."
   },
   {
    "id": "frontier-essay-reader",
@@ -520,9 +730,97 @@
     {
      "label": "Open the reader",
      "href": "https://wcook04.github.io/frontier-essay-reader/"
+    },
+    {
+     "label": "Reasoning map",
+     "href": "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses",
+     "role": "map",
+     "id": "pauses",
+     "action": "Compare which activities each essay proposes pausing and inspect the passages behind those claims."
     }
    ],
-   "mark": "frontier-essay-reader.svg"
+   "mark": "frontier-essay-reader.svg",
+   "format": "reader",
+   "material": "essays",
+   "subjects": [
+    "ai-policy"
+   ],
+   "start": "Choose a sentence about pausing work and inspect its sources and the corresponding argument in the other essay."
+  },
+  {
+   "id": "faithformbench",
+   "title": "FaithformBench Reader",
+   "authors": [
+    "Cornish, Ghinassi and coauthors"
+   ],
+   "href": "https://wcook04.github.io/faithformbench-reader/",
+   "tier": "studies",
+   "kind": "Reasoning steps and formal statements",
+   "provenance_label": "FaithformBench by Cornish, Ghinassi and coauthors",
+   "sentence": "Pick a reasoning step and compare it with the Lean statement a model wrote. Check which numbers the statement kept or left out.",
+   "credits": [
+    [
+     "Source",
+     "FaithformBench by Cornish, Ghinassi and coauthors"
+    ],
+    [
+     "Reader",
+     "Will Cook, with AI assistance"
+    ]
+   ],
+   "versions": [
+    {
+     "label": "Read the examples",
+     "href": "https://wcook04.github.io/faithformbench-reader/"
+    }
+   ],
+   "format": "reader",
+   "material": "benchmark",
+   "subjects": [
+    "models",
+    "verification"
+   ],
+   "start": "Compare a changed number in a reasoning step with the statement the prover actually received."
+  },
+  {
+   "id": "medagentbench",
+   "title": "MedAgentBench • the potassium task",
+   "authors": [
+    "Will Cook",
+    "Jiang and coauthors"
+   ],
+   "href": "https://wcook04.github.io/medagentbench-reader/",
+   "tier": "studies",
+   "kind": "Study and worked cases",
+   "provenance_label": "MedAgentBench by Jiang and coauthors at Stanford",
+   "sentence": "Follow one page of lab results through the scoring rule. See how a script passed all 30 original cases while missing the latest result in 12.",
+   "credits": [
+    [
+     "Source",
+     "MedAgentBench by Jiang and coauthors at Stanford"
+    ],
+    [
+     "Reader",
+     "Will Cook, with AI assistance"
+    ]
+   ],
+   "versions": [
+    {
+     "label": "Short article",
+     "href": "https://wcook04.github.io/medagentbench-reader/"
+    },
+    {
+     "label": "Full study",
+     "href": "https://wcook04.github.io/medagentbench-reader/study.html"
+    }
+   ],
+   "format": "reader",
+   "material": "benchmark",
+   "subjects": [
+    "models",
+    "verification"
+   ],
+   "start": "Compare the most recent result with what appeared on the first page and see how the grader scored it."
   },
   {
    "id": "erdos-257",
@@ -565,7 +863,13 @@
      "href": "/library/erdos-257/pdf/short-paper.pdf"
     }
    ],
-   "film": "short-mathematics"
+   "film": "short-mathematics",
+   "format": "reader",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Find the condition on the exponents and compare it with the unrestricted question."
   },
   {
    "id": "erdos-1041",
@@ -611,7 +915,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_1041.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Check which wording of the path-length conjecture the degree-seven example refutes."
   },
   {
    "id": "erdos-243",
@@ -653,7 +963,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_243.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Find the rate of growth needed for the irrationality argument."
   },
   {
    "id": "erdos-249",
@@ -695,7 +1011,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_249.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Read how the modulus changes the classification of the binary totient series."
   },
   {
    "id": "erdos-1049",
@@ -737,7 +1059,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_1049.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Locate the region where the irrationality proof works and follow the determinant estimates."
   },
   {
    "id": "erdos-269",
@@ -779,7 +1107,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_269.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Compare what the cited theorem gives for two primes with what remains for three."
   },
   {
    "id": "erdos-68",
@@ -821,7 +1155,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_68.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Check the lower bound on a possible denominator and where the argument stops."
   },
   {
    "id": "erdos-251",
@@ -863,7 +1203,13 @@
      "label": "On the maths map",
      "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_251.html"
     }
-   ]
+   ],
+   "format": "paper",
+   "material": "research",
+   "subjects": [
+    "maths"
+   ],
+   "start": "See which proposed proof strategies the synthetic prime gaps rule out."
   },
   {
    "id": "erdos-synthesis",
@@ -898,7 +1244,13 @@
      "href": "https://wcook04.github.io/practical-formal-verification/map/#mathematics"
     }
    ],
-   "film": "short-mathematics-overview"
+   "film": "short-mathematics-overview",
+   "format": "paper",
+   "material": "survey",
+   "subjects": [
+    "maths"
+   ],
+   "start": "Choose one of eight problems and compare its main result with the original question."
   }
  ],
  "film": {

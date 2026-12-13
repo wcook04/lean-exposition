@@ -109,6 +109,23 @@ solutions; it has no accepted run for this example. The records retain those
 failed attempts. Checking that a source file is unchanged, running Lean
 successfully, and reviewing the mathematics answer different questions.
 
+## Update the reading library
+
+[The listing](scripts/build_library_index_assets/papers.json) gives every reader and
+paper a stable ID, a format, credit by role and a list of editions.
+`material` describes what the visitor reads, `subjects` allows more than one
+topic and `start` suggests a concrete thing to inspect in this edition. Use
+`/library/#<id>` for a link back to the entry. Give a reader hosted elsewhere
+an HTTPS link so that it stays listed while there is no local edition.
+A reader and its argument map share one entry.
+
+To update links or credits in a prepared checkout of the library, run
+`python3 scripts/build_library_index.py ../library --listing-only`.
+This keeps the published editions, counts and search files. Check the diff in
+the output checkout. Rebuild the edition and its search data when the underlying
+text changes, following the [build instructions](docs/library-architecture.md#7-build-deploy-and-ci).
+The home site can then refresh its copy of the public catalogue from `catalog.json`.
+
 ## Repository map
 
 | Location | What you will find |
