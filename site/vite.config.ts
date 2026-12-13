@@ -484,7 +484,7 @@ function firstScreen(base: string, facts: SiteFacts, build = false): Plugin {
         return [href, INSTANCE.readMenuNames?.[stage] ?? INSTANCE.paperNames[stage].short];
       })
     : undefined;
-  const frame = frameHtml(base, INSTANCE.siteName, library?.paper ?? INSTANCE.id, accounts);
+  const frame = frameHtml(base, INSTANCE.siteName, library?.paper ?? INSTANCE.id, accounts, !!library);
   const shell = (main: string) => `<div class="app">${frame}<main id="main" class="app__main">${main}</main></div>`;
   return {
     name: "first-screen",

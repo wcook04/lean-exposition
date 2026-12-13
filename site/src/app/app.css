@@ -66,7 +66,7 @@ html[data-view="map"] .app {
 }
 
 .topbar__title:hover,
-.topbar__brand:hover {
+.topbar__library:hover {
   text-decoration: underline;
 }
 
@@ -88,10 +88,17 @@ html[data-view="map"] .app {
   margin-inline-start: auto;
 }
 
-.topbar__brand {
+/* The lockup (docs/family.md in wcook04.github.io): the plait and "Will Cook" open the home
+   page, then the Reading library, then this paper. The paper's title gives way first. */
+.topbar__lockup {
+  flex: 0 1 auto;
+  gap: var(--space-3);
+}
+
+.topbar__library {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  flex: none;
   min-height: calc(var(--topbar-h) - 1px);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -99,10 +106,6 @@ html[data-view="map"] .app {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.topbar__brand img {
-  flex: none;
 }
 
 .menu-toggle {
@@ -114,9 +117,21 @@ html[data-view="map"] .app {
   .topbar,
   .topbar__right,
   .topbar__title,
-  .topbar__brand,
   .menu-toggle {
     gap: var(--space-1);
+  }
+
+  .topbar__lockup {
+    gap: var(--space-2);
+  }
+
+  /* On a phone the plait alone opens the home page; its link keeps the name "Will Cook, home page". */
+  .topbar__lockup .fam-lockup__owner {
+    display: none;
+  }
+
+  .topbar__lockup .fam-lockup__home {
+    padding-inline-end: 0.25rem;
   }
 
   .topbar__title {
