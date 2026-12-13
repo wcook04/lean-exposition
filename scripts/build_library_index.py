@@ -360,7 +360,7 @@ def film_html(film: dict | None) -> str:
 </figure>"""
 
 
-OWNER = """<a class="fam-lockup__home" href="https://wcook04.github.io/" rel="author" title="My websites and videos"><img src="{base}_index/plectis.svg" alt="" width="26" height="26"><span class="fam-lockup__owner" translate="no">Will Cook</span></a>"""
+OWNER = """<a class="fam-lockup__home" href="https://wcook04.github.io/" rel="author" aria-label="Will Cook, home page" title="My websites and videos"><img src="{base}_index/plectis.svg" alt="" width="26" height="26"><span class="fam-lockup__owner" translate="no">Will Cook</span></a>"""
 
 SCHEME = """<button type="button" class="scheme-toggle" aria-label="Switch to dark colours" data-scheme-toggle>
 <svg class="scheme-toggle__moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -441,8 +441,8 @@ def page_html(entries: list[dict], search_meta: dict, missing: bool, asset_hash:
 <header class="topbar">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="topbar__inner">
-<a class="fam-lockup__site lib-mark" href="{BASE}" aria-label="Reading library, front page" aria-current="page"><span class="fam-lockup__name" translate="no">Reading library</span></a>
-<div class="topbar__tools">{SCHEME}{OWNER.format(base=BASE)}</div>
+<span class="fam-lockup">{OWNER.format(base=BASE)}<span class="fam-lockup__rule" aria-hidden="true"></span><a class="fam-lockup__site lib-mark" href="{BASE}" aria-label="Reading library, front page" aria-current="page"><span class="fam-lockup__name" translate="no">Reading library</span></a></span>
+<div class="topbar__tools">{SCHEME}</div>
 </div>
 </header>
 <main id="main" tabindex="-1">

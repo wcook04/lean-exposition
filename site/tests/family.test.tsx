@@ -192,16 +192,34 @@ describe("the header's lockup", () => {
     host?.remove();
   });
 
-  it("uses the paper’s short title as a link in the header", async () => {
+  it("starts the header with the link home, then the paper’s short title", async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     const { TopBar } = await import("../src/app/TopBar");
     host = document.createElement("div");
     document.body.append(host);
     root = createRoot(host);
     await act(async () => root!.render(<TopBar route={{ view: "map" }} onSearch={() => undefined} />));
+    const links = [...host.querySelectorAll<HTMLAnchorElement>("header a:not(.skip-link)")];
+    expect(links[0].className).toBe("fam-lockup__home");
+    expect(links[0].getAttribute("href")).toBe(FAMILY.owner.home);
+    expect(links[0].getAttribute("aria-label")).toBe("Will Cook, home page");
+    expect(links[0].textContent).toBe("Will Cook");
     const title = host.querySelector<HTMLAnchorElement>(".topbar__title")!;
-    expect(title.getAttribute("href")).toBe(new URL("library/", FAMILY.owner.home).href);
+    expect(links.indexOf(title)).toBe(1);
+    expect(title.getAttribute("href")).toBe(import.meta.env.BASE_URL);
     expect(title.textContent).toBe("SK Reader");
+  });
+
+  it("puts the Reading library between the link home and a library paper’s title", async () => {
+    const { libraryHref } = await import("../src/app/TopBar");
+    const { frameHtml } = await import("../src/home/heroMarkup");
+    expect(libraryHref("euler")).toBe(new URL("library/#euler", FAMILY.owner.home).href);
+    const html = frameHtml("/library/euler/", "Euler singularity on the torus", "euler", [["", "Authors’ paper"]], true);
+    const order = ["fam-lockup__home", "topbar__library", "topbar__title", "site-menu"].map((name) => html.indexOf(`class="${name}"`));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(html).toContain(`class="topbar__library" href="${libraryHref("euler")}"`);
+    expect(frameHtml("/", "SK Reader", "qaoa-sk")).not.toContain("topbar__library");
   });
 
   it("serves the plait from beside the site, with nothing from another host", () => {

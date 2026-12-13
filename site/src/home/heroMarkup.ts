@@ -50,18 +50,18 @@ export function frameHtml(
   siteName: string,
   paperId: string,
   accounts: readonly [href: string, name: string][] = [["read/short/", "Short paper"], ["read/expository/", "Exposition"], ["read/long/", "Long record"]],
+  library = false,
 ): string {
   const link = (href: string, name: string) => `<li><a class="readmenu__item" href="${escapeHtml(`${base}${href}`)}">${escapeHtml(name)}</a></li>`;
   const mark = paperMarkHtml(paperId);
   const { home, name } = family.owner;
   return `<header class="topbar">
 <a class="skip-link" href="#main">Skip to content</a>
-<a class="topbar__title" href="${base}" translate="no">${mark ? `<span class="topbar__mark" aria-hidden="true">${mark}</span>` : ""}<span class="topbar__title-text">${escapeHtml(siteName)}</span></a>
+<span class="fam-lockup topbar__lockup"><a class="fam-lockup__home" href="${escapeHtml(home)}" rel="author" aria-label="${escapeHtml(name)}, home page" title="All of ${escapeHtml(name)}'s projects and videos"><img src="${base}plectis.svg" alt="" width="26" height="26"><span class="fam-lockup__owner" translate="no">${escapeHtml(name)}</span></a>${library ? `<span class="fam-lockup__rule" aria-hidden="true"></span><a class="topbar__library" href="${escapeHtml(`${new URL("library/", home).href}#${encodeURIComponent(paperId)}`)}" translate="no">Reading library</a>` : ""}<span class="fam-lockup__rule" aria-hidden="true"></span><a class="topbar__title" href="${base}" translate="no">${mark ? `<span class="topbar__mark" aria-hidden="true">${mark}</span>` : ""}<span class="topbar__title-text">${escapeHtml(siteName)}</span></a></span>
 <div class="topbar__right">
 <details class="site-menu"><summary class="control control--plain menu-toggle"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Menu</summary>
 <div class="site-menu__panel"><nav aria-label="Main"><p class="site-menu__label" id="static-read">Read</p><ul class="site-menu__list" aria-labelledby="static-read">${accounts.map(([href, title]) => link(href, title)).join("")}</ul><ul class="site-menu__list site-menu__routes">${link("map/", "Map")}${link("compare/", "Compare")}${link("lean/", "Lean index")}</ul></nav></div>
 </details>
-<a class="topbar__brand" href="${escapeHtml(home)}" rel="author" translate="no"><img src="${base}plectis.svg" alt="" width="22" height="22">${escapeHtml(name)}</a>
 </div>
 </header>`;
 }

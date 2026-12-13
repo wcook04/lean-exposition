@@ -42,26 +42,38 @@ const DESTINATIONS = [
 ] as const;
 
 export function TopBar({ route, onSearch }: { route: Route; onSearch(): void }) {
-  const titleHref = new URL("library/", FAMILY.owner.home).href;
-  const mark = paperMarkHtml(site.library?.paper ?? site.id);
+  const paper = site.library?.paper;
+  const mark = paperMarkHtml(paper ?? site.id);
   return (
     <header className="topbar">
       <a className="skip-link" href="#main">Skip to content</a>
-      <a className="topbar__title" href={titleHref} translate="no">
-        {mark && <span className="topbar__mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />}
-        <span className="topbar__title-text">{SITE_NAME}</span>
-      </a>
+      <span className="fam-lockup topbar__lockup">
+        <a className="fam-lockup__home" href={FAMILY.owner.home} rel="author" aria-label={`${FAMILY.owner.name}, home page`} title={`All of ${FAMILY.owner.name}'s projects and videos`}>
+          <img src={`${import.meta.env.BASE_URL}plectis.svg`} alt="" width={26} height={26} />
+          <span className="fam-lockup__owner" translate="no">{FAMILY.owner.name}</span>
+        </a>
+        {paper && <>
+          <span className="fam-lockup__rule" aria-hidden="true" />
+          <a className="topbar__library" href={libraryHref(paper)} translate="no">Reading library</a>
+        </>}
+        <span className="fam-lockup__rule" aria-hidden="true" />
+        <a className="topbar__title" href={import.meta.env.BASE_URL} translate="no">
+          {mark && <span className="topbar__mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />}
+          <span className="topbar__title-text">{SITE_NAME}</span>
+        </a>
+      </span>
       {route.view !== "read" && <BackControl />}
       {(route.view === "lean" || route.view === "compare") && <div id={BAR_LINE} className="topbar__line" />}
       <div className="topbar__right">
         <SiteMenu route={route} onSearch={onSearch} />
-        <a className="topbar__brand" href={FAMILY.owner.home} rel="author" translate="no">
-          <img src={`${import.meta.env.BASE_URL}plectis.svg`} alt="" width={22} height={22} />
-          {FAMILY.owner.name}
-        </a>
       </div>
     </header>
   );
+}
+
+/** The Reading library's front page, at this paper's entry. */
+export function libraryHref(paper: string) {
+  return `${new URL("library/", FAMILY.owner.home).href}#${encodeURIComponent(paper)}`;
 }
 
 function SiteMenu({ route, onSearch }: { route: Route; onSearch(): void }) {

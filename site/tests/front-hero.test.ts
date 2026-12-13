@@ -65,7 +65,8 @@ describe("the first screen", () => {
     const html = frameHtml("/");
     expect(html).toContain('<details class="site-menu">');
     expect(html).toContain('data-paper-mark="qaoa-sk"');
-    expect(html).toMatch(/class="topbar__brand"[^>]*href="https:\/\/wcook04\.github\.io\/"[^>]*><img src="\/plectis\.svg"[^>]*>Will Cook/);
+    expect(html).toMatch(/<span class="fam-lockup topbar__lockup"><a class="fam-lockup__home" href="https:\/\/wcook04\.github\.io\/"[^>]*aria-label="Will Cook, home page"[^>]*><img src="\/plectis\.svg"[^>]*><span class="fam-lockup__owner" translate="no">Will Cook<\/span><\/a>/);
+    expect(html.indexOf("fam-lockup__home")).toBeLessThan(html.indexOf("topbar__title"));
     for (const name of ["Short paper", "Exposition", "Long record", "Map", "Compare", "Lean index"]) expect(html).toContain(`>${name}</a>`);
     expect(html).not.toMatch(/What ran|About/);
   });

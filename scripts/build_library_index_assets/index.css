@@ -949,6 +949,10 @@ mark {
   .version {
     width: 100%;
   }
+}
+
+/* The plait stays first and stays the link home; its name gives way only where the bar would wrap. */
+@media (max-width: 22.5em) {
   .fam-lockup__owner {
     display: none;
   }
